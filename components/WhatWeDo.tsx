@@ -205,7 +205,7 @@ export default function WhatWeDo() {
           1. INTRO HEADER (Royal Rising Split Slide-in Animation)
           =================================================================== */}
       <div className="svc-intro w-full px-4 sm:px-6 lg:px-8 pt-16 sm:pt-28 lg:pt-44 pb-10 sm:pb-16 lg:pb-20 text-center flex flex-col items-center overflow-hidden">
-        <h2 className="title font-sans font-medium uppercase tracking-tight text-[#0F1114] text-xl sm:text-3xl md:text-4xl lg:text-[44px] mb-3 sm:mb-6">
+        <h2 className="title font-sans font-medium uppercase tracking-tight text-[#0F1114] text-2xl sm:text-3xl md:text-4xl lg:text-[48px] mb-3 sm:mb-6">
           OUR <span className="text-[#1E63D8]">SERVICES</span>
         </h2>
         <p className="para text-slate-600 text-xs sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed font-normal">

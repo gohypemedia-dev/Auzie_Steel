@@ -29,8 +29,8 @@ const features: FeatureItem[] = [
     title: "CUSTOMISABLE",
     quote: "We can manufacture any design created by an architect.",
     text: "Before anything gets drawn, locked in or priced, we work closely with your builder and design team to fabricate custom light gauge steel frames directly from CAD/BIM models with millimetre accuracy — enabling cantilevers, double-height ceiling voids, and expansive open-plan spans with complete structural confidence.",
-    imageSrc: "/why-choose-customisable-main.jpg",
-    imageAlt: "Auzie Steel Customisable Steel Framing",
+    imageSrc: "/why-choose-customisable-vibrant.jpg",
+    imageAlt: "Auzie Steel Custom Architectural Steel Framing with Cantilevers",
     linkText: "View Custom Specs",
     href: "/steel-frames",
   },
@@ -40,8 +40,8 @@ const features: FeatureItem[] = [
     title: "DURABLE",
     quote: "Our steel frames will not rot, warp, twist or attract termites.",
     text: "Manufactured exclusively from premium high-tensile BlueScope TRUECORE® steel, our structural framing will not shrink or sag over decades of building life, providing 100% immunity to moisture, termite infestation, and fungal decay.",
-    imageSrc: "/why-choose-durable-main.jpg",
-    imageAlt: "Durable termite-proof steel frames",
+    imageSrc: "/why-choose-durable-vibrant.jpg",
+    imageAlt: "Durable Truecore Steel site framing on fresh concrete slab",
     linkText: "View Durability Specs",
     href: "/steel-frames",
   },
@@ -51,8 +51,8 @@ const features: FeatureItem[] = [
     title: "FIRE RETARDANT",
     quote: "Steel is a naturally non-combustible material, ideal for housing frames, especially in fire-prone areas.",
     text: "Inherently non-combustible, it will not ignite or fuel flames, making it the premier structural framing choice for Australian domestic builds complying with strict AS 3959 BAL-FZ standards.",
-    imageSrc: "/why-choose-fire-main.jpg",
-    imageAlt: "Non-combustible steel framing",
+    imageSrc: "/why-choose-fire-vibrant.jpg",
+    imageAlt: "Non-combustible resilient steel framing in sunset bushland setting",
     linkText: "View Fire Resistance Specs",
     href: "/steel-frames",
   },
@@ -62,8 +62,8 @@ const features: FeatureItem[] = [
     title: "TRANSPORTATION",
     quote: "Our lightweight steel frames are easy to transport and need less manual labour to install.",
     text: "Sequenced, colour-coded framing packs arrive directly to site with complete crane-truck logistics, keeping your construction weeks ahead of schedule and eliminating on-site cutting waste.",
-    imageSrc: "/why-choose-transport-main.jpg",
-    imageAlt: "Transporting lightweight steel frames to site",
+    imageSrc: "/why-choose-transport-vibrant.jpg",
+    imageAlt: "Crane-truck delivery of light gauge steel truss packs directly to site",
     linkText: "View Transportation Specs",
     href: "/contact",
   },
@@ -232,7 +232,7 @@ export default function WhyChooseSteelFrames() {
           1. INTRO HEADER (Clean Architecture Editorial Entrance - Generous Space)
           ===================================================================== */}
       <div className="w-full px-4 sm:px-6 lg:px-8 pt-28 sm:pt-40 md:pt-48 lg:pt-56 pb-20 sm:pb-28 md:pb-36 lg:pb-44 text-center flex flex-col items-center justify-center overflow-hidden border-b border-[#E2E8F0]/60">
-        <h2 className="font-sans font-medium uppercase tracking-tight text-[#0F1114] text-xl sm:text-3xl md:text-4xl lg:text-[44px] mb-3 sm:mb-5">
+        <h2 className="font-sans font-medium uppercase tracking-tight text-[#0F1114] text-2xl sm:text-3xl md:text-4xl lg:text-[48px] mb-3 sm:mb-5">
           WHY CHOOSE <span className="text-[#1E63D8]">STEEL FRAMING?</span>
         </h2>
         <p className="text-slate-600 text-xs sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed font-normal">

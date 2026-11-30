@@ -236,20 +236,14 @@ export default function TestimonialBlockquote() {
       {/* ===================================================================
           1. HEADER (100% Ayya Tech typography & styling)
           =================================================================== */}
-      <header className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <header className="relative z-10 text-center px-4 max-w-6xl mx-auto">
         <h2
           id="reviews-heading"
-          className="text-[#121d50] font-bold tracking-[-0.055em] text-[32px] sm:text-[44px] md:text-[54px] lg:text-[64px] leading-[1.08] m-0"
+          className="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.1] m-0 xl:whitespace-nowrap"
         >
-          Trusted by Builders,
-          <br />
-          <em className="text-[#1f45e4] font-serif font-normal italic inline-block mt-2">
-            proven on site
-          </em>
+          WHAT OUR CUSTOMERS SAY ABOUT{" "}
+          <span className="text-[#1E63D8]">AUZIE STEEL</span>
         </h2>
-        <p className="mt-5 text-[#121d50] opacity-85 text-[16px] sm:text-[17px] leading-relaxed max-w-[560px] mx-auto font-normal">
-          Real feedback from South Australian builders, architects, and structural contractors who build with Auzie Steel
-        </p>
       </header>
 
       {/* ===================================================================

@@ -1,253 +1,261 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import AlphaFloorSlider from "@/components/AlphaFloorSlider";
+import AlphaFloorBenefitsCarousel from "@/components/AlphaFloorBenefitsCarousel";
+import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 export const metadata: Metadata = {
-  title: "Alpha Floor Joist System | Auzie Steel South Australia",
+  title: "ALPHA FLOOR | Auzie Steel — Exclusive Distributor SA & NT",
   description:
-    "The Alpha Floor engineered steel joist system delivers long clear spans, squeak-free acoustic performance, and large integrated service ducts.",
+    "ALPHA FLOOR is the only cost-effective, solid concrete floor system available in the Australian construction industry. Exclusive distributor for SA & NT.",
 };
 
+const keyFeatures = [
+  "32MPa solid concrete panel",
+  "Lower cost than fibre cement flooring",
+  "Strong, durable, impact and abrasion resistant",
+  "No need to protect from water, rain or traffic",
+  "Highly suitable for flood-prone areas",
+  "Real solid concrete feel and sound",
+  "Non-combustible",
+  "Australian made and owned",
+  "ISO 9001 accredited",
+];
+
+const benefits = [
+  {
+    title: "High performance concrete at the right price",
+    body: "ALPHAFLOOR is a solid, robust concrete with a strength of 32MPa, and far more affordable than lesser alternatives like fibre cement sheets and AAC panels. It is the only cost-effective substitute for concrete slabs.",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+        <rect x="4" y="28" width="8" height="8" rx="1.2" stroke="#1E63D8" strokeWidth="2" fill="none"/>
+        <rect x="16" y="20" width="8" height="16" rx="1.2" stroke="#1E63D8" strokeWidth="2" fill="none"/>
+        <rect x="28" y="12" width="8" height="24" rx="1.2" stroke="#1E63D8" strokeWidth="2" fill="none"/>
+        <polyline points="8,24 20,16 32,8" stroke="#1E63D8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="32" cy="8" r="2.5" fill="#1E63D8"/>
+      </svg>
+    ),
+  },
+  {
+    title: "Solid concrete floor feel and sound",
+    body: "ALPHAFLOOR gives the real feel and sound of a concrete slab. This 35mm thick panel is solid concrete with outstanding acoustic properties, plus impact and abrasion resistance.",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+        <rect x="4" y="22" width="32" height="10" rx="2" stroke="#1E63D8" strokeWidth="2" fill="none"/>
+        <line x1="4" y1="22" x2="36" y2="22" stroke="#1E63D8" strokeWidth="1.4" strokeDasharray="3 2" opacity="0.5"/>
+        <path d="M12 22V14M20 22V10M28 22V16" stroke="#1E63D8" strokeWidth="2" strokeLinecap="round"/>
+        <circle cx="12" cy="12" r="2" fill="#1E63D8" opacity="0.5"/>
+        <circle cx="20" cy="8" r="2" fill="#1E63D8" opacity="0.5"/>
+        <circle cx="28" cy="14" r="2" fill="#1E63D8" opacity="0.5"/>
+      </svg>
+    ),
+  },
+  {
+    title: "Durability provides peace of mind",
+    body: "ALPHAFLOOR's durability has been thoroughly tested and outperforms other flooring materials. It can stay exposed to the elements indefinitely without any negative effects.",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+        <path d="M20 4L34 10V20C34 28 27 34.5 20 37C13 34.5 6 28 6 20V10L20 4Z" stroke="#1E63D8" strokeWidth="2.1" strokeLinejoin="round" fill="none"/>
+        <polyline points="13,20 18,25 28,15" stroke="#1E63D8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ),
+  },
+  {
+    title: "Crystalline silica free",
+    body: "ALPHAFLOOR is free from crystalline silica, removing the risk of silicosis from inhaling dust.",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+        <circle cx="20" cy="20" r="14" stroke="#1E63D8" strokeWidth="2" fill="none"/>
+        <circle cx="20" cy="20" r="8" stroke="#1E63D8" strokeWidth="1.6" strokeDasharray="3 2" opacity="0.4" fill="none"/>
+        <line x1="10" y1="10" x2="30" y2="30" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round"/>
+        <line x1="30" y1="10" x2="10" y2="30" stroke="#1E63D8" strokeWidth="2.4" strokeLinecap="round"/>
+        <circle cx="20" cy="20" r="2.5" fill="#1E63D8" opacity="0.25"/>
+      </svg>
+    ),
+  },
+  {
+    title: "Fast",
+    body: "ALPHAFLOOR has a sleek off-form concrete finish, so no extra finishing is needed, making construction faster. It can be tiled directly onto.",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+        <circle cx="20" cy="20" r="14" stroke="#1E63D8" strokeWidth="2" fill="none"/>
+        <polyline points="20,10 20,20 27,25" stroke="#1E63D8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+        <line x1="6" y1="20" x2="10" y2="20" stroke="#1E63D8" strokeWidth="2" strokeLinecap="round" opacity="0.4"/>
+        <line x1="30" y1="20" x2="34" y2="20" stroke="#1E63D8" strokeWidth="2" strokeLinecap="round" opacity="0.4"/>
+      </svg>
+    ),
+  },
+  {
+    title: "Australian made & owned",
+    body: "ALPHAFLOOR is 100% Australian made and owned, produced at XCEM's advanced manufacturing plant in the Southern Highlands of New South Wales.",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+        <path d="M20 5C11.7 5 5 11.7 5 20C5 28.3 11.7 35 20 35C28.3 35 35 28.3 35 20C35 11.7 28.3 5 20 5Z" stroke="#1E63D8" strokeWidth="2" fill="none"/>
+        <path d="M5 20H35M20 5C20 5 14 12 14 20C14 28 20 35 20 35C20 35 26 28 26 20C26 12 20 5 20 5Z" stroke="#1E63D8" strokeWidth="1.6" strokeDasharray="3 2" opacity="0.5" fill="none"/>
+        <path d="M8 13H32M8 27H32" stroke="#1E63D8" strokeWidth="1.6" opacity="0.35" strokeLinecap="round"/>
+      </svg>
+    ),
+  },
+];
+
 export default function AlphaFloorPage() {
-  const advantages = [
-    {
-      step: "01",
-      title: "Expansive Clear Spans",
-      description:
-        "Eliminate expensive structural steel drop beams and intrusive internal load-bearing posts. Alpha Floor delivers unobstructed clear spans of 7+ metres with minimal deflection.",
-      image: "/why-choose-durable-main.jpg",
-      points: [
-        "Enables modern open-plan ground floor layouts",
-        "Significantly reduces structural engineer foundation costs",
-        "Higher stiffness-to-weight ratio than timber I-joists",
-      ],
-    },
-    {
-      step: "02",
-      title: "Permanently Squeak-Free",
-      description:
-        "Timber joists shrink as they dry, causing nails to pop and floorboards to squeak over time. Steel joists maintain dimensional stability forever with zero moisture contraction.",
-      image: "/what-we-do-fabrications.jpg",
-      points: [
-        "Zero warranty callbacks for floor squeaks",
-        "Rigid, silent, solid concrete-like underfoot feel",
-        "50 years of structural durability for peace of mind",
-      ],
-    },
-    {
-      step: "03",
-      title: "Integrated Service Pass-Through",
-      description:
-        "Large factory-punched openings in the joists let trades run pipes, ducts and cables through the floor zone without drilling.",
-      image: "/built-on-trust-delivery.jpg",
-      points: [
-        "Fits standard 150\u00a0mm and 200\u00a0mm air conditioning ducts",
-        "No need to cut or weaken joists on site",
-        "Cuts subfloor rough-in trade hours in half",
-      ],
-    },
-  ];
-
-  const specs = [
-    { depth: "200\u00a0mm", span: "Up to 5.2\u00a0m", weight: "4.8\u00a0kg/m", services: "140\u00a0mm circular & oblong" },
-    { depth: "250\u00a0mm", span: "Up to 6.4\u00a0m", weight: "5.6\u00a0kg/m", services: "180\u00a0mm circular & oblong" },
-    { depth: "300\u00a0mm", span: "Up to 7.8\u00a0m", weight: "6.4\u00a0kg/m", services: "220\u00a0mm circular & oblong" },
-  ];
-
   return (
-    <div className="bg-white text-[#0F1114] min-h-screen pt-20">
-      {/* ===================================================================
-          1. HERO HEADER SECTION
-          =================================================================== */}
-      <section className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1]">
-              <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-                ENGINEERED FLOORING INNOVATION
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.12]">
-              THE ALPHA FLOOR <span className="text-[#1E63D8]">JOIST SYSTEM</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Our engineered light gauge steel floor joists deliver long clear spans and squeak-free floors, with room for building services and quick installation by a two-person crew.
-            </p>
-          </div>
-
-          {/* Quick Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-[#CBD5E1]/70">
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#1E63D8] block">
-                7.8&nbsp;m
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Maximum Clear Span
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#0F1114] block">
-                ZERO
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Creaks, Squeaks &amp; Shrinkage
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#0F1114] block">
-                220&nbsp;mm
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                HVAC Service Apertures
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#1E63D8] block">
-                2-PERSON CREW
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Rapid Crane-Free Installation
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="bg-white text-[#0F1114] min-h-screen -mt-20">
 
       {/* ===================================================================
-          2. CORE ADVANTAGES (3 Cards Grid)
+          1. HERO SECTION WITH CINEMATIC ALPHA FLOOR BANNER (FULL SCREEN)
           =================================================================== */}
-      <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#CBD5E1]">
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1] mb-3">
-            <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-              STRUCTURAL ADVANTAGES
-            </span>
-          </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
-            BUILT FOR SILENT, <span className="text-[#1E63D8]">UNCOMPROMISED FLOORS</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-            Designed specifically to replace fragile timber I-joists and complex open-web trusses with a cleaner, faster steel framing solution.
-          </p>
+      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-12 sm:pb-16 lg:pb-20 bg-[#0F1114]">
+        {/* Background Banner Image */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/alpha-floor-hero-banner.jpg"
+            alt="ALPHA FLOOR - Solid Concrete Floor System over Precision Steel Framing"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center lg:object-[center_right] select-none"
+          />
+          {/* Focused vignette in bottom-left corner for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1114]/90 via-[#0F1114]/40 to-transparent z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1114]/85 via-[#0F1114]/30 to-transparent z-[1]" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {advantages.map((item) => (
-            <div
-              key={item.step}
-              className="group bg-white rounded-[14px] border border-[#CBD5E1] p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(15,17,20,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300"
-            >
-              <div>
-                <div className="relative w-full aspect-[16/10] rounded-[10px] overflow-hidden bg-slate-100 border border-[#CBD5E1]/60 mb-6">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-md bg-[#0F1114]/85 backdrop-blur-sm text-white text-[11px] font-mono font-bold tracking-wider">
-                    {item.step}
-                  </div>
-                </div>
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-10 lg:pb-14">
+          <div className="max-w-3xl text-left space-y-6 sm:-translate-x-4 md:-translate-x-8 lg:-translate-x-12 xl:-translate-x-16">
+            {/* Heading & Subtitle sliding smoothly from left and right */}
+            <SplitAnimatedHeading
+              align="left"
+              headingLevel="h1"
+              title={
+                <>
+                  ALPHA <span className="text-[#3B82F6]">FLOOR</span>
+                </>
+              }
+              titleClassName="text-4xl sm:text-5xl md:text-6xl lg:text-[70px] xl:text-[76px] font-bold text-white whitespace-nowrap leading-[1.05] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+              subtitle="ALPHA FLOOR is the only cost-effective, solid concrete floor system available in the Australian construction industry."
+              subtitleClassName="text-base sm:text-lg md:text-xl text-white font-medium leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-4"
+            />
 
-                <h3 className="font-sans font-medium text-lg sm:text-[19px] uppercase tracking-tight text-[#0F1114] group-hover:text-[#1E63D8] transition-colors leading-snug mb-2.5">
-                  {item.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5">
-                  {item.description}
-                </p>
-
-                <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 font-medium">
-                  {item.points.map((pt, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="text-[#1E63D8] font-bold">✓</span>
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===================================================================
-          3. TECHNICAL SPECIFICATIONS TABLE
-          =================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#FAF9F6] border-b border-[#CBD5E1] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
-              ALPHA FLOOR <span className="text-[#1E63D8]">TECHNICAL DATA</span>
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              High-tensile G550 galvanised steel profile specifications engineered to Australian Standards AS/NZS 4600.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-[14px] border border-[#CBD5E1] shadow-sm overflow-hidden">
-            <div className="grid grid-cols-4 bg-[#EEF0F2] border-b border-[#CBD5E1] p-4 text-xs font-sans font-medium uppercase text-[#0F1114]">
-              <div>Joist Profile</div>
-              <div>Typical Span</div>
-              <div>Weight</div>
-              <div>Service Apertures</div>
-            </div>
-
-            <div className="divide-y divide-[#E2E8F0] text-xs sm:text-sm">
-              {specs.map((row, idx) => (
-                <div key={idx} className="grid grid-cols-4 p-4 items-center hover:bg-slate-50/70 transition-colors">
-                  <div className="font-bold text-[#0F1114]">
-                    Alpha {row.depth}
-                  </div>
-                  <div className="text-slate-800 font-medium text-[#1E63D8]">
-                    {row.span}
-                  </div>
-                  <div className="text-slate-600">
-                    {row.weight}
-                  </div>
-                  <div className="text-slate-700">
-                    {row.services}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          4. CALL TO ACTION BANNER
-          =================================================================== */}
-      <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-slate-950 text-white rounded-[16px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
-          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight leading-tight text-white">
-              Upgrade Your Next Build To <span className="text-[#3B82F6]">Alpha Floor</span>
-            </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-              Our engineering team can review your architectural plans and provide a joist layout with complete span tables.
-            </p>
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            {/* CTA */}
+            <div className="pt-2 flex flex-wrap gap-4">
+              <a
+                href="https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-[0_8px_32px_rgba(30,99,216,0.45)] hover:shadow-[0_12px_40px_rgba(30,99,216,0.6)] hover:-translate-y-0.5"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
+                </svg>
+                Download Brochure
+              </a>
               <Link
                 href="/contact"
-                className="px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors shadow-lg"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-white/25 backdrop-blur-md hover:-translate-y-0.5"
               >
-                REQUEST ALPHA FLOOR QUOTE
-              </Link>
-              <Link
-                href="/steel-frames"
-                className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors border border-white/20"
-              >
-                VIEW STEEL FRAMES →
+                Get a Quote →
               </Link>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ===================================================================
+          2. KEY FEATURES
+          =================================================================== */}
+      <section className="py-16 sm:py-20 bg-[#FAF9F6] border-b border-[#CBD5E1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left: heading with smooth split-in animation */}
+            <div>
+              <SplitAnimatedHeading
+                align="left"
+                title={
+                  <>
+                    WHAT MAKES ALPHAFLOOR{" "}
+                    <span className="text-[#1E63D8]">DIFFERENT</span>
+                  </>
+                }
+                subtitle="A technically superior concrete panel system that redefines what cost-effective flooring can deliver on Australian building sites."
+                subtitleClassName="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg"
+              />
+            </div>
+
+            {/* Right: checklist */}
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+              {keyFeatures.map((feat, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-0.5 w-5 h-5 rounded-full bg-[#1E63D8]/10 border border-[#1E63D8]/30 flex items-center justify-center flex-shrink-0">
+                    <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none">
+                      <polyline points="2,6 5,9 10,3" stroke="#1E63D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </span>
+                  <span className="text-sm sm:text-[15px] text-[#0F1114] font-medium leading-snug">{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          3. BENEFITS — 6 CARDS
+          =================================================================== */}
+      <section className="py-20 sm:py-24 border-b border-[#CBD5E1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SplitAnimatedHeading
+            title={
+              <>
+                THE CONCRETE FLOOR SYSTEM{" "}
+                <span className="text-[#1E63D8]">THAT WORKS HARDER</span>
+              </>
+            }
+            className="max-w-3xl mb-14"
+          />
+
+          {/* 3-Cards Infinite Auto-Play Carousel */}
+          <AlphaFloorBenefitsCarousel benefits={benefits} />
+        </div>
+      </section>
+
+      {/* ===================================================================
+          4. APPLICATIONS IMAGE SLIDER
+          =================================================================== */}
+      <section className="py-20 sm:py-24 bg-[#FAF9F6] border-b border-[#CBD5E1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SplitAnimatedHeading
+            title={
+              <>
+                ALPHAFLOOR IN{" "}
+                <span className="text-[#1E63D8]">THE FIELD</span>
+              </>
+            }
+            subtitle="Real Australian builds delivering the solid feel and acoustic performance of poured concrete — at a fraction of the cost."
+            className="max-w-2xl mb-12"
+          />
+
+          {/* Slider component */}
+          <AlphaFloorSlider />
+
+          {/* Download CTA below slider */}
+          <div className="mt-10 flex justify-center">
+            <a
+              href="https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-colors shadow-[0_8px_32px_rgba(30,99,216,0.35)]"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
+              </svg>
+              Download Brochure
+            </a>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

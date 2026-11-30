@@ -54,7 +54,7 @@ export default function ContactCallToAction() {
               
               {/* Header */}
               <div>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase text-[#0F1114] tracking-tight leading-[1.14]">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-sans font-medium uppercase text-[#0F1114] tracking-tight leading-[1.14]">
                   Call Today To Enquire
                 </h2>
 
@@ -67,13 +67,13 @@ export default function ContactCallToAction() {
               <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 {/* Call Us Button (White background with brand blue text) */}
                 <a
-                  href="tel:+61434287537"
+                  href="tel:1300647833"
                   className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-blue-50/60 text-[#1E63D8] font-bold font-label text-xs sm:text-sm uppercase tracking-wider border border-[#1E63D8]/40 hover:border-[#1E63D8] shadow-md shadow-blue-900/5 hover:scale-[1.02] active:scale-[0.98] transition-all text-center"
                 >
                   <svg className="w-4 h-4 text-[#1E63D8] shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
                   </svg>
-                  <span>CALL US (+61 434 287 537)</span>
+                  <span>CALL US (1300 647 833)</span>
                 </a>
 
                 {/* Get a Quote Button */}

@@ -33,7 +33,7 @@ const openings = [
 
 export default function CareersPage() {
   return (
-    <div className="bg-white text-[#0F1114] min-h-screen pt-20">
+    <div className="bg-white text-[#0F1114] min-h-screen">
       {/* Header */}
       <section className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">

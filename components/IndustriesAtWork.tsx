@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 interface IndustryItem {
   id: string;
@@ -141,9 +142,11 @@ export default function IndustriesAtWork() {
             1. SECTION HEADLINE & "VIEW ALL PROJECTS" (Exact Varco Pruden)
             =================================================================== */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between items-start gap-3 sm:gap-6 mb-8 sm:mb-14 lg:mb-16">
-          <h2 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium tracking-tight leading-tight">
-            Industries at work.
-          </h2>
+          <SplitAnimatedHeading
+            align="left"
+            title="Industries at work."
+            titleClassName="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[48px] leading-tight"
+          />
 
           <Link
             href="/steel-frames"

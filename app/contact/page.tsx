@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -21,26 +22,41 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-white text-[#0F1114] min-h-screen pt-20">
+    <div className="bg-white text-[#0F1114] min-h-screen -mt-20">
       {/* ===================================================================
-          1. HERO HEADER SECTION
+          1. HERO HEADER SECTION (FULL SCREEN CINEMATIC BANNER)
           =================================================================== */}
-      <section className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1]">
-              <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-                DIRECT FACTORY COMMUNICATION
-              </span>
-            </div>
+      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-14 sm:pb-20 lg:pb-24">
+        {/* Background Banner Image (Unique to Contact Page) */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/contact-hero-banner.jpg"
+            alt="Contact Auzie Steel - Adelaide Structural Steel Framing Design & Engineering Facility"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center select-none"
+          />
+          {/* Subtle cinematic gradient overlays for pristine readability and contrast */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30 z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent z-[1]" />
+        </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.12]">
-              CONTACT <span className="text-[#1E63D8]">AUZIE STEEL</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Speak directly with our Adelaide structural engineering team, upload your plans for an obligation-free framing estimate, or visit our manufacturing facility.
-            </p>
+        {/* Foreground Content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white pb-4 sm:pb-8">
+          <div className="max-w-3xl space-y-6">
+            <SplitAnimatedHeading
+              align="left"
+              headingLevel="h1"
+              title={
+                <>
+                  CONTACT <span className="text-[#3B82F6]">AUZIE STEEL</span>
+                </>
+              }
+              titleClassName="text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-sans font-bold uppercase tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+              subtitle="Speak directly with our Adelaide structural engineering team, upload your plans for an obligation-free framing estimate, or visit our manufacturing facility."
+              subtitleClassName="text-base sm:text-lg md:text-xl text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-4"
+            />
           </div>
         </div>
       </section>
@@ -50,17 +66,20 @@ export default function ContactPage() {
           =================================================================== */}
       <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          
+
           {/* Left Column: Direct Factory Contacts */}
           <div className="lg:col-span-5 space-y-8">
             <div className="bg-white rounded-[16px] border border-[#CBD5E1] p-7 sm:p-8 shadow-[0_4px_24px_rgba(15,17,20,0.04)] space-y-7">
               <div>
                 <span className="text-xs font-mono font-bold text-[#1E63D8] uppercase tracking-wider block mb-1">
-                  DIRECT ACCESS
+                  DIRECT FACTORY ACCESS
                 </span>
                 <h2 className="text-xl sm:text-2xl font-sans font-medium uppercase tracking-tight text-[#0F1114]">
-                  SOUTH AUSTRALIA OFFICE
+                  Ask Us How We Can Help You
                 </h2>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed font-normal">
+                  The majority of our work comes from return clients and we love to establish lasting relationships. Call us today so we can find out how we can be of service.
+                </p>
               </div>
 
               <div className="space-y-5 text-sm">
@@ -72,8 +91,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-xs font-semibold uppercase text-slate-500 block">Phone</span>
-                    <a href="tel:+61434287537" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors">
-                      +61 434 287 537
+                    <a href="tel:1300647833" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors">
+                      1300 647 833
                     </a>
                     <span className="text-xs text-slate-500 block mt-0.5">Mon–Fri, 7 am to 5 pm (Adelaide time)</span>
                   </div>
@@ -87,10 +106,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-xs font-semibold uppercase text-slate-500 block">Email Quotes &amp; Plans</span>
-                    <a href="mailto:info@auziesteel.com.au" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors">
-                      info@auziesteel.com.au
+                    <a href="mailto:sales@auziesteel.com.au" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors block">
+                      sales@auziesteel.com.au
                     </a>
-                    <span className="text-xs text-slate-500 block mt-0.5">Estimated turnaround: 24–48 hours</span>
+                    <span className="text-xs text-slate-500 block mt-0.5">sales@ogsteel.com.au | Rapid 24–48 hour turnaround</span>
                   </div>
                 </div>
 
@@ -104,7 +123,7 @@ export default function ContactPage() {
                   <div>
                     <span className="text-xs font-semibold uppercase text-slate-500 block">Manufacturing Plant &amp; Office</span>
                     <span className="text-base font-bold text-[#0F1114] block">
-                      23B Humphries Tce, Kilkenny SA 5009, Australia
+                      14 Bishopstone Road, Davoren Park, South Australia 5113
                     </span>
                     <span className="text-xs text-slate-500 block mt-0.5">Serving Greater Adelaide &amp; Regional SA</span>
                   </div>
@@ -129,8 +148,8 @@ export default function ContactPage() {
             {/* Visual Photo Card */}
             <div className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-sm">
               <Image
-                src="/built-on-trust-delivery.jpg"
-                alt="Auzie Steel site delivery truck"
+                src="/who-we-are-building-crisp.jpg"
+                alt="Auzie Steel Adelaide Office and Operations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
@@ -274,11 +293,49 @@ export default function ContactPage() {
                     type="submit"
                     className="w-full py-4 rounded-xl bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors shadow-lg"
                   >
-                    SUBMIT PLANS FOR ESTIMATE →
+                    Send
                   </button>
                 </form>
               )}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          3. GOOGLE MAP OF ADDRESS
+          =================================================================== */}
+      <section className="pb-20 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-[16px] border border-[#CBD5E1] p-3 sm:p-4 shadow-[0_4px_24px_rgba(15,17,20,0.04)] overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 px-1 border-b border-slate-100 mb-3">
+            <div>
+              <span className="text-xs font-mono font-bold text-[#1E63D8] uppercase tracking-wider block">
+                FACILITY LOCATION
+              </span>
+              <h3 className="text-base sm:text-lg font-sans font-medium text-[#0F1114]">
+                14 Bishopstone Road, Davoren Park SA 5113
+              </h3>
+            </div>
+            <a
+              href="https://maps.google.com/?q=14+Bishopstone+Road,+Davoren+Park+SA+5113"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold font-label uppercase text-[#0F1114] transition-colors self-start sm:self-auto"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
+          <div className="w-full h-[360px] sm:h-[440px] rounded-[12px] overflow-hidden">
+            <iframe
+              title="Auzie Steel Adelaide Location - 14 Bishopstone Road, Davoren Park SA 5113"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=14+Bishopstone+Road,+Davoren+Park+SA+5113&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            />
           </div>
         </div>
       </section>

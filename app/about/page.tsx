@@ -1,247 +1,259 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import WhatWeDo from "@/components/WhatWeDo";
+import BuiltOnTrust from "@/components/BuiltOnTrust";
+import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 export const metadata: Metadata = {
-  title: "About Us | Auzie Steel South Australia",
+  title: "Steel Frame Manufacturer | About Auzie Steel Adelaide",
   description:
-    "Learn about Auzie Steel, South Australia's leading manufacturer of high-tensile light gauge steel frames and innovative Alpha Floor joist systems.",
+    "Auzie Steel is the leading manufacturer of customisable steel frames for the local building industry. Based in Adelaide, we provide comprehensive design-to-delivery light gauge steel framing.",
 };
 
 export default function AboutPage() {
-  const pillars = [
-    {
-      step: "01",
-      title: "Direct From Manufacturer",
-      description:
-        "When you work with Auzie Steel, you deal directly with the fabricator. This eliminates third-party broker markups, cuts communication delays, and gives builders immediate technical support.",
-      icon: (
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
-          <path d="M2 20h20M4 20V9l5 4V9l5 4V4l6 4v12" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-    },
-    {
-      step: "02",
-      title: "100% BlueScope TRUECORE® Steel",
-      description:
-        "We roll-form exclusively from genuine Australian high-tensile BlueScope TRUECORE® steel. Every framing stud delivers proven structural integrity backed by an eligible 50-year warranty.",
-      icon: (
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-    },
-    {
-      step: "03",
-      title: "Millimetre Precision in BIM",
-      description:
-        "We model every stud, truss and joist in 3D BIM software directly from your architectural plans. Machine-punched service holes make it easier to run wiring and pipes during rough-in.",
-      icon: (
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
-          <rect x="3" y="3" width="18" height="18" rx="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M3 9h18M9 21V9" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-    },
-    {
-      step: "04",
-      title: "End-to-End Delivery",
-      description:
-        "Our service encompasses design detailing, precision automated roll-forming, QA assembly, and sequenced flatbed crane delivery directly to your building site across South Australia.",
-      icon: (
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
-          <path d="M1 8h4M2 11h3M16 8h4l3 4.5v5.5h-2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="18" cy="18" r="2" />
-          <path d="M16 18H9" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="7" cy="18" r="2" />
-          <path d="M5 18H2v-7h14v7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-    },
-  ];
-
   return (
-    <div className="bg-white text-[#0F1114] min-h-screen pt-20">
+    <div className="bg-white text-[#0F1114] min-h-screen -mt-20">
       {/* ===================================================================
-          1. HERO HEADER SECTION
+          0. HERO BANNER: FULL-SCREEN CINEMATIC ABOUT HERO
           =================================================================== */}
-      <section className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1]">
-              <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-                OUR HERITAGE &amp; MISSION
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.12]">
-              PIONEERING PRECISION <span className="text-[#1E63D8]">STEEL ENGINEERING</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Based in Adelaide, Auzie Steel is transforming South Australia&apos;s residential and commercial building industry with millimetre-accurate light gauge steel framing and revolutionary Alpha Floor systems.
-            </p>
-          </div>
-
-          {/* Quick Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-[#CBD5E1]/70">
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#1E63D8] block">
-                100%
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Australian TRUECORE® Steel
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#0F1114] block">
-                ADELAIDE
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Locally Owned &amp; Fabricated
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#0F1114] block">
-                0&nbsp;mm
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Warping, Shrinkage or Sagging
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#1E63D8] block">
-                DIRECT
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Manufacturer To Builder
-              </span>
-            </div>
-          </div>
+      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-14 sm:pb-20 lg:pb-24">
+        {/* Background Banner Image (Unique to About Page) */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/about-hero-banner.jpg"
+            alt="Auzie Steel Adelaide Headquarters & Automated Light Gauge Steel Manufacturing Facility"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center select-none"
+          />
+          {/* Subtle cinematic gradient overlays for pristine readability and punch */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/30 z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent z-[1]" />
         </div>
-      </section>
 
-      {/* ===================================================================
-          2. COMPANY STORY & PRODUCTION EXCELLENCE
-          =================================================================== */}
-      <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#CBD5E1]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1]">
-              <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-                SOUTH AUSTRALIAN COMMITMENT
-              </span>
-            </div>
+        {/* Foreground Content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+          <div className="max-w-3xl space-y-6">
+            <SplitAnimatedHeading
+              align="left"
+              headingLevel="h1"
+              title={
+                <>
+                  BUILT ON TRUST.<br />
+                  <span className="text-[#3B82F6]">ENGINEERED</span> FOR EXCELLENCE.
+                </>
+              }
+              titleClassName="text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-sans font-bold uppercase tracking-tight text-white leading-[1.06] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+            />
 
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
-              TRANSFORMING CONSTRUCTION WITH <span className="text-[#1E63D8]">ROBOTIC ACCURACY</span>
-            </h2>
-
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Auzie Steel was founded to solve the costly frustrations that builders face every day: twisting and bowing timber, lengthy trade delays, rising insurance premiums, and post-handover callback expenses.
-            </p>
-
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Operating precision computer-controlled roll-forming equipment in Adelaide, our team translates your architectural designs directly into laser-straight structural frames, roof trusses, and Alpha Floor cassettes with zero guesswork.
-            </p>
-
-            <div className="pt-2 flex flex-wrap gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold">
-                ✓ AS 4600 / AS 3623 Certified
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold">
-                ✓ Licensed FRAMECAD Technology
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold">
-                ✓ Rapid Local Delivery
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-lg">
-              <Image
-                src="/who-we-are-modern-building.jpg"
-                alt="Auzie Steel Adelaide light gauge steel framing"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          3. OUR 4 CORE PILLARS
-          =================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#FAF9F6] border-b border-[#CBD5E1] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1] mb-3">
-              <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-                WHY BUILDERS CHOOSE US
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
-              THE 4 PILLARS OF <span className="text-[#1E63D8]">AUZIE STEEL</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map((pillar) => (
-              <div
-                key={pillar.step}
-                className="group bg-white rounded-[14px] border border-[#CBD5E1] p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(15,17,20,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300"
+            <div className="pt-2 flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-[0_8px_32px_rgba(30,99,216,0.45)] hover:shadow-[0_12px_40px_rgba(30,99,216,0.6)] hover:-translate-y-0.5"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#EEF0F2] text-[#1E63D8] border border-[#CBD5E1] flex items-center justify-center shrink-0 mb-5 transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#1E63D8] group-hover:text-white">
-                    {pillar.icon}
-                  </div>
+                Talk To Our Team →
+              </Link>
+              <a
+                href="#steel-frame-manufacturer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-white/25 backdrop-blur-md hover:-translate-y-0.5"
+              >
+                Discover Our Story ↓
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                  <div className="text-xs font-mono font-bold text-[#1E63D8] tracking-wider mb-1">
-                    {pillar.step}
-                  </div>
+      {/* ===================================================================
+          1. INTRODUCTION: STEEL FRAME MANUFACTURER
+          =================================================================== */}
+      <section
+        id="steel-frame-manufacturer"
+        className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column: Heading and 4 Core Statements */}
+            <div className="lg:col-span-7 space-y-6">
+              <SplitAnimatedHeading
+                align="left"
+                headingLevel="h2"
+                title={
+                  <>
+                    STEEL FRAME <span className="text-[#1E63D8]">MANUFACTURER</span>
+                  </>
+                }
+                titleClassName="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.08]"
+                className="w-full"
+              />
 
-                  <h3 className="font-sans font-medium text-lg uppercase tracking-tight text-[#0F1114] group-hover:text-[#1E63D8] transition-colors leading-snug mb-3">
-                    {pillar.title}
+              <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+                <p>
+                  Auzie Steel is the leading manufacturer of customisable steel frames for the local building industry. Based in Adelaide, we rely on the latest technologies to produce housing frames made from light gauge steel.
+                </p>
+                <p>
+                  Our comprehensive, design to delivery service is what sets us apart. We take care of every aspect of steel frame construction, from manufacturing the frame to delivery directly to site.
+                </p>
+                <p className="font-medium text-[#0F1114]">
+                  We understand the importance of precision, efficiency and budget in every domestic building project.
+                </p>
+                <p>
+                  The majority of our work comes from return clients, and we love to build lasting relationships.
+                </p>
+              </div>
+
+              {/* Action buttons */}
+              <div className="pt-3 flex flex-wrap gap-4">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-[0_8px_24px_rgba(30,99,216,0.35)] hover:-translate-y-0.5"
+                >
+                  Talk To Our Team
+                </Link>
+                <Link
+                  href="/steel-frames"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-[#CBD5E1] shadow-sm hover:-translate-y-0.5"
+                >
+                  Explore Steel Frames →
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column: Key Metrics & Feature Visual */}
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-[4/3] rounded-[20px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-xl">
+                <Image
+                  src="/framemac-c89-machine.jpg"
+                  alt="Auzie Steel Adelaide manufacturing facility and FrameMac roll-forming equipment"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent z-[1]" />
+                <div className="absolute bottom-4 left-4 right-4 z-10 text-white">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1E63D8] text-white text-[11px] font-mono font-bold tracking-wider uppercase mb-1.5">
+                    Adelaide Facility
+                  </div>
+                  <h3 className="font-sans font-bold text-base sm:text-lg leading-snug">
+                    State-of-the-Art Automated Roll-Forming
                   </h3>
-
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {pillar.description}
+                  <p className="text-xs text-slate-200 mt-1">
+                    Light gauge steel precision manufacturing direct to local builders.
                   </p>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ===================================================================
-          4. CALL TO ACTION BANNER
+          2. PHOTOS: FACTORY AND TEAM (Client to supply)
+          =================================================================== */}
+      <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#CBD5E1]">
+        <SplitAnimatedHeading
+          title={
+            <>
+              OUR FACTORY &amp; <span className="text-[#1E63D8]">TEAM</span>
+            </>
+          }
+          subtitle="Take a look inside our specialized Adelaide manufacturing plant and meet the crew committed to building lasting relationships with local Australian builders."
+          className="max-w-3xl mb-14"
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+          {/* Card 1: Factory */}
+          <div className="group bg-white rounded-[20px] border border-[#CBD5E1] overflow-hidden shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300 flex flex-col justify-between">
+            <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
+              <Image
+                src="/built-on-trust-manufacturer-hd.jpg"
+                alt="Auzie Steel Adelaide light gauge steel manufacturing factory"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+              />
+              <div className="absolute top-4 left-4 px-3 py-1 rounded-md bg-[#0F1114]/85 backdrop-blur-sm text-white text-[11px] font-mono font-bold tracking-wider uppercase">
+                Adelaide Factory
+              </div>
+            </div>
+            <div className="p-6 sm:p-7">
+              <h3 className="font-sans font-bold text-xl uppercase tracking-tight text-[#0F1114] group-hover:text-[#1E63D8] transition-colors leading-snug mb-2.5">
+                Automated Manufacturing Plant
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                Equipped with cutting-edge CNC roll-forming equipment to produce millimetre-accurate wall panels, roof trusses, and floor joists.
+              </p>
+            </div>
+          </div>
+
+          {/* Card 2: Team */}
+          <div className="group bg-white rounded-[20px] border border-[#CBD5E1] overflow-hidden shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300 flex flex-col justify-between">
+            <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
+              <Image
+                src="/built-on-trust-delivery-hd.jpg"
+                alt="Auzie Steel team and direct site logistics delivery in South Australia"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+              />
+              <div className="absolute top-4 left-4 px-3 py-1 rounded-md bg-[#0F1114]/85 backdrop-blur-sm text-white text-[11px] font-mono font-bold tracking-wider uppercase">
+                Dedicated Team
+              </div>
+            </div>
+            <div className="p-6 sm:p-7">
+              <h3 className="font-sans font-bold text-xl uppercase tracking-tight text-[#0F1114] group-hover:text-[#1E63D8] transition-colors leading-snug mb-2.5">
+                Design, Fabrication &amp; Delivery Crew
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                Our in-house 3D detailing technicians, CNC operators, and logistics specialists ensure seamless delivery directly to your building site.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          3. WHAT WE DO (Reused from Home Page)
+          =================================================================== */}
+      <WhatWeDo />
+
+      {/* ===================================================================
+          4. WHY CHOOSE AUZIE STEEL? (Reused from Home Page)
+          =================================================================== */}
+      <BuiltOnTrust />
+
+      {/* ===================================================================
+          5. BOTTOM CALL TO ACTION
           =================================================================== */}
       <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-slate-950 text-white rounded-[16px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+        <div className="bg-[#FAF9F6] text-[#0F1114] rounded-[20px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-lg border border-[#CBD5E1]">
+          {/* Subtle Ambient Radial Glow */}
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#1E63D8]/10 rounded-full blur-3xl pointer-events-none" />
+
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight leading-tight text-white">
-              Partner With South Australia&apos;s <span className="text-[#3B82F6]">Premier Fabricator</span>
-            </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-              Speak directly with our Adelaide engineering and detailing team. We provide fast, obligation-free framing take-offs and project consultations.
-            </p>
+            <SplitAnimatedHeading
+              title={
+                <>
+                  Build Lasting Relationships With <span className="text-[#1E63D8]">Auzie Steel</span>
+                </>
+              }
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] leading-tight text-[#0F1114]"
+              subtitle="From approved architectural plans to final site drop-off, our team delivers the precision, efficiency, and budget certainty your projects need."
+              subtitleClassName="text-sm sm:text-base text-slate-600 leading-relaxed font-normal"
+            />
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors shadow-lg"
+                className="px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5"
               >
-                TALK TO OUR TEAM
+                REQUEST A PROJECT QUOTE
               </Link>
               <Link
                 href="/steel-frames"
-                className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors border border-white/20"
+                className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-[#CBD5E1] hover:border-[#1E63D8] hover:text-[#1E63D8] shadow-sm hover:-translate-y-0.5"
               >
                 VIEW STEEL FRAMES →
               </Link>

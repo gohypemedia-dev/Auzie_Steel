@@ -14,11 +14,10 @@ export default function IntroSection() {
   const pinWrapperRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // Split doors & badge refs
+  // Split doors refs
   const doorLeftRef = useRef<HTMLDivElement>(null);
   const doorRightRef = useRef<HTMLDivElement>(null);
   const doorsContainerRef = useRef<HTMLDivElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
 
   // Revealed Who We Are content refs
   const whoWeAreContentRef = useRef<HTMLDivElement>(null);
@@ -33,7 +32,6 @@ export default function IntroSection() {
     const doorLeft = doorLeftRef.current;
     const doorRight = doorRightRef.current;
     const doorsContainer = doorsContainerRef.current;
-    const badge = badgeRef.current;
     const content = whoWeAreContentRef.current;
     const heading = headingRef.current;
     const subheading = subheadingRef.current;
@@ -59,7 +57,6 @@ export default function IntroSection() {
       gsap.set(doorLeft, { xPercent: 0 });
       gsap.set(doorRight, { xPercent: 0 });
       if (doorsContainer) gsap.set(doorsContainer, { opacity: 1, pointerEvents: "none" });
-      if (badge) gsap.set(badge, { opacity: 1, scale: 1 });
 
       // Who We Are content initial state: hidden underneath
       if (content) gsap.set(content, { opacity: 0, scale: 0.96 });
@@ -96,15 +93,6 @@ export default function IntroSection() {
         },
         "zoom"
       );
-
-      // Fade badge out smoothly as card expands
-      if (badge) {
-        tl.to(
-          badge,
-          { opacity: 0, scale: 0.85, duration: 0.35, ease: "power1.out" },
-          "zoom+=0.1"
-        );
-      }
 
       // ==============================================================
       // PHASE 2: Center Split Doors Part Horizontally (Left & Right)
@@ -267,17 +255,6 @@ export default function IntroSection() {
               {/* Central Dividing Seam (Left edge of right door) */}
               <div className="absolute top-0 left-0 w-[1px] h-full bg-white/40 shadow-[0_0_12px_rgba(255,255,255,0.8)]" />
             </div>
-
-            {/* Floating Badge on Initial Small Card (Hidden on phone view) */}
-            <div
-              ref={badgeRef}
-              className="hidden sm:flex absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 px-4 sm:px-5 py-2 rounded-full bg-slate-950/90 backdrop-blur-md border border-white/20 text-white items-center space-x-2.5 shadow-2xl pointer-events-none whitespace-nowrap"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#1E63D8] animate-pulse" />
-              <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase">
-                AUZIE STEEL FRAMING
-              </span>
-            </div>
           </div>
 
           {/* ================================================================
@@ -307,7 +284,7 @@ export default function IntroSection() {
               {/* Main Heading: WHO WE ARE */}
               <h2
                 ref={headingRef}
-                className="text-xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium tracking-tight text-[#0F1114] uppercase leading-tight mb-3 sm:mb-5"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-sans font-medium tracking-tight text-[#0F1114] uppercase leading-tight mb-3 sm:mb-5"
               >
                 WHO WE ARE
               </h2>

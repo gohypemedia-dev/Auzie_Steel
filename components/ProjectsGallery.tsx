@@ -195,7 +195,7 @@ export default function ProjectsGallery() {
 
           <h2
             ref={headingRef}
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.08]"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.08]"
           >
             <span className="block overflow-hidden pb-1">
               <span className="gallery-title-line block">

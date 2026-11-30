@@ -1,98 +1,56 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
+import { blogPosts } from "@/data/blogPosts";
 
 export const metadata: Metadata = {
-  title: "Blog & Industry Insights | Auzie Steel South Australia",
+  title: "Blog & Technical Guides | Auzie Steel South Australia",
   description:
-    "Explore engineering guides, builder cost comparisons, and technical insights on light gauge steel framing and Alpha Floor systems.",
+    "Explore engineering guides, steel framing insights, trusses, fabrication, and floor joist comparisons across Adelaide and South Australia.",
 };
 
-const articles = [
-  {
-    id: 1,
-    title: "Steel Framing vs Timber: Complete Builder Cost & Durability Breakdown",
-    category: "Cost & Durability",
-    date: "18\u00a0October 2026",
-    readTime: "5 min read",
-    image: "/why-choose-transport-main.jpg",
-    excerpt:
-      "A deep dive into initial framing costs vs total lifecycle savings, zero termite callbacks, rapid trade rough-ins, and the 50-year BlueScope TRUECORE® warranty advantage.",
-  },
-  {
-    id: 2,
-    title: "Why Alpha Floor Joists Are Replacing Engineered Timber I-Joists",
-    category: "Alpha Floor",
-    date: "2\u00a0October 2026",
-    readTime: "4 min read",
-    image: "/what-we-do-fabrications.jpg",
-    excerpt:
-      "Explore how 7-metre clear spans, squeak-free floors and large factory-punched openings for HVAC ducts are revolutionising double-storey residential construction.",
-  },
-  {
-    id: 3,
-    title: "Building in Bushfire Attack Zones: Achieving BAL-40 & BAL-FZ Compliance",
-    category: "Building Regulations",
-    date: "24\u00a0September 2026",
-    readTime: "6 min read",
-    image: "/why-choose-fire-main.jpg",
-    excerpt:
-      "How non-combustible light gauge steel framing helps builders meet National Construction Code (NCC) bushfire requirements and protect homes in the Adelaide Hills and regional South Australia.",
-  },
-  {
-    id: 4,
-    title: "Accelerating Rough-In: How Pre-Punched Service Holes Save Days on Site",
-    category: "Trade Efficiency",
-    date: "11\u00a0September 2026",
-    readTime: "3 min read",
-    image: "/built-on-trust-standards.jpg",
-    excerpt:
-      "Electricians and plumbers share their experience with factory-punched service holes that eliminate hole-saw drilling and preserve structural framing integrity.",
-  },
-  {
-    id: 5,
-    title: "Ending Floor Squeaks Permanently: The Science of Steel Joist Rigidity",
-    category: "Engineering Insights",
-    date: "28\u00a0August 2026",
-    readTime: "4 min read",
-    image: "/who-we-are-modern-building.jpg",
-    excerpt:
-      "Timber floor joists dry out, shrink, and loosen fasteners over time. Learn why high-tensile steel joists stay dimensionally unyielding for the lifetime of the home.",
-  },
-  {
-    id: 6,
-    title: "3D CAD/BIM Detailing: How Digital Twins Prevent Framing Clashes on Site",
-    category: "Digital Detailing",
-    date: "15\u00a0August 2026",
-    readTime: "5 min read",
-    image: "/what-we-do-custom-designs.jpg",
-    excerpt:
-      "Discover how automated FRAMECAD CNC roll-forming from digital architectural models prevents costly structural changes and rework on site.",
-  },
-];
-
 export default function BlogPage() {
+  const featured = blogPosts[0];
+  const remainingArticles = blogPosts;
+
   return (
-    <div className="bg-white text-[#0F1114] min-h-screen pt-20">
+    <div className="bg-white text-[#0F1114] min-h-screen -mt-20">
       {/* ===================================================================
-          1. HERO HEADER SECTION
+          1. HERO HEADER SECTION (FULL SCREEN CINEMATIC BANNER)
           =================================================================== */}
-      <section className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1]">
-              <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-                INDUSTRY INSIGHTS &amp; GUIDES
-              </span>
-            </div>
+      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-14 sm:pb-20 lg:pb-24">
+        {/* Background Banner Image (Unique to Blog Page) */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/blog-hero-banner.jpg"
+            alt="The Auzie Steel Knowledge Hub - Structural Steel Engineering Guides & Industry Insights"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center select-none"
+          />
+          {/* Subtle cinematic gradient overlays for pristine readability and contrast */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30 z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent z-[1]" />
+        </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.12]">
-              THE AUZIE STEEL <span className="text-[#1E63D8]">KNOWLEDGE HUB</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Practical construction advice, builder cost breakdowns, and technical engineering insights on light gauge steel framing and Alpha Floor systems across South Australia.
-            </p>
+        {/* Foreground Content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white pb-4 sm:pb-8">
+          <div className="max-w-3xl space-y-6">
+            <SplitAnimatedHeading
+              align="left"
+              headingLevel="h1"
+              title={
+                <>
+                  THE AUZIE STEEL<br />
+                  <span className="text-[#3B82F6]">KNOWLEDGE HUB</span>
+                </>
+              }
+              titleClassName="text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-sans font-bold uppercase tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+              subtitle="Practical construction advice, builder cost breakdowns, and technical engineering insights on light gauge steel framing, fabrication, and Alpha Floor systems across South Australia."
+              subtitleClassName="text-base sm:text-lg md:text-xl text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-4"
+            />
           </div>
         </div>
       </section>
@@ -101,11 +59,14 @@ export default function BlogPage() {
           2. FEATURED ARTICLE BANNER
           =================================================================== */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#CBD5E1]">
-        <div className="group bg-white rounded-[16px] border border-[#CBD5E1] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#1E63D8] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12">
+        <Link
+          href={`/blog/${featured.slug}`}
+          className="group bg-white rounded-[16px] border border-[#CBD5E1] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#1E63D8] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 block"
+        >
           <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[360px] lg:min-h-[420px] bg-slate-100">
             <Image
-              src="/call-to-enquire-steel-site.jpg"
-              alt="Featured Article: Steel Framing vs Timber"
+              src={featured.image}
+              alt={featured.title}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -119,19 +80,19 @@ export default function BlogPage() {
           <div className="lg:col-span-6 p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-xs text-slate-500 font-medium">
-                <span>COST &amp; DURABILITY</span>
+                <span className="uppercase text-[#1E63D8] font-bold">{featured.category}</span>
                 <span>•</span>
-                <span>{articles[0].date}</span>
+                <span>{featured.date}</span>
                 <span>•</span>
-                <span>{articles[0].readTime}</span>
+                <span>{featured.readTime}</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-sans font-medium uppercase tracking-tight text-[#0F1114] group-hover:text-[#1E63D8] transition-colors leading-snug">
-                Steel Framing vs Timber: Complete Builder Cost &amp; Durability Breakdown
+                {featured.title}
               </h2>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                Compare direct material pricing, trade rough-in speeds, termite eradication costs, and zero-callback warranties. Discover why more South Australian builders are switching to TRUECORE® steel.
+                {featured.excerpt}
               </p>
             </div>
 
@@ -141,7 +102,7 @@ export default function BlogPage() {
               </span>
             </div>
           </div>
-        </div>
+        </Link>
       </section>
 
       {/* ===================================================================
@@ -155,9 +116,10 @@ export default function BlogPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {articles.map((article) => (
-            <article
+          {remainingArticles.map((article) => (
+            <Link
               key={article.id}
+              href={`/blog/${article.slug}`}
               className="group bg-white rounded-[14px] border border-[#CBD5E1] p-5 sm:p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(15,17,20,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300"
             >
               <div>
@@ -184,7 +146,7 @@ export default function BlogPage() {
                   {article.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5 line-clamp-3">
                   {article.excerpt}
                 </p>
               </div>
@@ -194,29 +156,32 @@ export default function BlogPage() {
                   READ ARTICLE →
                 </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
 
       {/* ===================================================================
-          4. CALL TO ACTION BANNER
+          4. CALL TO ACTION BANNER (OFF-WHITE THEME)
           =================================================================== */}
       <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-slate-950 text-white rounded-[16px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+        <div className="bg-[#FAF9F6] text-[#0F1114] rounded-[20px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-lg border border-[#CBD5E1]">
+          {/* Subtle Ambient Radial Glow */}
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#1E63D8]/10 rounded-full blur-3xl pointer-events-none" />
+
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight leading-tight text-white">
-              Have A Custom Project <span className="text-[#3B82F6]">In Mind</span>?
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight leading-tight text-[#0F1114]">
+              Have A Custom Project <span className="text-[#1E63D8]">In Mind</span>?
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               Send your CAD or PDF building plans to our engineering team for a detailed estimate for structural framing and Alpha Floor.
             </p>
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors shadow-lg"
+                className="px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-all shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5"
               >
-                SUBMIT PLANS FOR ESTIMATE
+                SUBMIT PLANS FOR ESTIMATE →
               </Link>
             </div>
           </div>

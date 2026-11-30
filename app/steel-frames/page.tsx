@@ -1,267 +1,262 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import SteelSolutionsHangingCards from "@/components/SteelSolutionsHangingCards";
+import OurProcessTimeline from "@/components/OurProcessTimeline";
+import BuildingJourneyCategories from "@/components/BuildingJourneyCategories";
+import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 export const metadata: Metadata = {
-  title: "Precision Steel Frames | Auzie Steel South Australia",
+  title: "Steel Frames for Domestic Building Projects | Auzie Steel",
   description:
-    "Engineered light gauge steel wall framing, roof trusses, and modular floor cassettes roll-formed from Australian BlueScope TRUECORE® steel.",
+    "Lightweight, durable steel frame homes bespoke for Australian domestic builds. Precision cold formed and hot rolled steel frames manufactured with state-of-the-art FrameMac C89.",
 };
 
 export default function SteelFramesPage() {
-  const systems = [
+  const solutions = [
     {
-      step: "01",
-      title: "Prefabricated Wall Frames",
+      title: "Steel floor joists",
       description:
-        "Factory-assembled wall panels are made to exact CAD/BIM tolerances. Pre-punched service holes eliminate the need to drill on site, reducing rough-in time by up to 40%.",
-      image: "/why-choose-customisable-main.jpg",
+        "Engineered for high load-bearing capacity and rigidity. Factory-punched service openings eliminate on-site drilling, giving trades fast pass-through for plumbing and electrical services while providing squeak-free underfoot performance.",
+      image: "/built-on-trust-card3.jpg",
       points: [
-        "Load-bearing and non-load-bearing assemblies",
-        "Pre-punched wiring and plumbing conduits",
-        "Guaranteed against twisting, warping, shrinkage and rot",
+        "Rigid, squeak-free floor systems",
+        "Factory-punched service conduits",
+        "Seamless integration with concrete slabs or piers",
       ],
     },
     {
-      step: "02",
-      title: "Engineered Roof Trusses",
+      title: "Steel roof trusses",
       description:
-        "High-tensile lightweight roof trusses engineered to span expansive open-plan living areas without sagging or requiring costly internal load-bearing columns.",
-      image: "/hero-construction.jpg",
+        "High-strength, lightweight roof trusses designed to span wide open-plan living areas without sagging or requiring costly internal load-bearing walls. Non-combustible for full compliance with Australian bushfire standards.",
+      image: "/why-choose-customisable-sub.jpg",
       points: [
-        "Lightweight for fast crane or manual hoisting",
-        "High strength-to-weight structural capacity",
-        "Non-combustible AS 3959 bushfire compliant",
+        "Clear spans for expansive living areas",
+        "Lightweight for rapid crane or manual hoisting",
+        "100% termite proof & non-combustible (AS 3959)",
       ],
     },
     {
-      step: "03",
-      title: "Floor Cassettes & Lintels",
+      title: "Steel wall frames",
       description:
-        "Fully pre-engineered modular floor framing cassettes and structural lintels ready to crane directly into place, accelerating second-storey construction timelines.",
-      image: "/built-on-trust-standards.jpg",
+        "Factory-assembled precision wall panels made to exact CAD/BIM tolerances. Perfectly straight and true, guaranteed not to warp, bow, twist, or shrink over decades of building life.",
+      image: "/3d-steel-frame-zoomout-2.jpg",
       points: [
-        "Integrates seamlessly with Alpha Floor systems",
-        "Squeak-free rigid underfoot stiffness",
-        "Accelerated build schedules with minimal crew",
+        "Load-bearing & non-load-bearing assemblies",
+        "Millimetre-accurate CNC fabrication",
+        "Pre-dimpled and pre-punched for rapid erection",
       ],
-    },
-  ];
-
-  const comparisonFeatures = [
-    {
-      feature: "Termite & Borer Resistance",
-      steel: "100% Immune — zero chemical poisons needed",
-      timber: "Susceptible to infestation and structural decay",
-    },
-    {
-      feature: "Moisture & Fungal Rot",
-      steel: "Will not absorb moisture, rot, warp, or sag",
-      timber: "Can shrink, bow, twist or develop mould",
-    },
-    {
-      feature: "Bushfire Safety (AS 3959)",
-      steel: "Non-combustible — certified for BAL-40 & BAL-FZ",
-      timber: "Combustible fuel that catches fire easily",
-    },
-    {
-      feature: "Dimensional Stability",
-      steel: "Precision-engineered to within 0.5\u00a0mm",
-      timber: "Varies with humidity and natural grain imperfections",
-    },
-    {
-      feature: "Structural Warranty",
-      steel: "50-Year BlueScope TRUECORE® Warranty*",
-      timber: "Standard builder warranty (typically 7–10 years)",
     },
   ];
 
   return (
-    <div className="bg-white text-[#0F1114] min-h-screen pt-20">
+    <div className="bg-white text-[#0F1114] min-h-screen -mt-20">
       {/* ===================================================================
-          1. HERO HEADER SECTION (Clean Architectural Luxury)
+          1. HERO SECTION WITH IMAGE OVERLAY BANNER
           =================================================================== */}
-      <section className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1]">
-              <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-                STRUCTURAL FRAMING SYSTEMS
-              </span>
-            </div>
+      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-12 sm:pb-16 lg:pb-20">
+        {/* Background Banner Image */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/Untitled Design.png"
+            alt="Steel Frames for Domestic Building Projects - Cold Formed and Hot Rolled Framing"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center sm:object-bottom select-none"
+          />
+          {/* Soft light vignette only at the bottom-left corner so the sunny sky & steel frames stay bright and clear */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-transparent z-[1]" />
+        </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.12]">
-              HIGH-TENSILE <span className="text-[#1E63D8]">STEEL FRAMES</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              We manufacture frames to millimetre precision from Australian high-tensile BlueScope TRUECORE® steel. The frames form straight walls, do not rot, are non-combustible and can be assembled quickly on site across South Australia.
-            </p>
-          </div>
-
-          {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-[#CBD5E1]/70">
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#1E63D8] block">
-                50 YR
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                BlueScope Warranty*
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#0F1114] block">
-                100%
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Termite &amp; Rot Proof
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#0F1114] block">
-                BAL-FZ
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                Bushfire Compliant
-              </span>
-            </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-sans font-medium text-[#1E63D8] block">
-                0.5&nbsp;mm
-              </span>
-              <span className="text-xs sm:text-sm font-sans text-slate-600 font-medium">
-                CNC Fabrication Tolerance
-              </span>
-            </div>
+        {/* Foreground Heading (Left Bottom Corner) */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 lg:pb-16 text-white">
+          <div className="max-w-2xl text-left sm:-translate-x-6 md:-translate-x-12 lg:-translate-x-16 xl:-translate-x-20">
+            <SplitAnimatedHeading
+              align="left"
+              headingLevel="h1"
+              title={
+                <>
+                  STEEL FRAMES FOR<br />
+                  <span className="text-[#3B82F6]">DOMESTIC BUILDING</span><br />
+                  PROJECTS
+                </>
+              }
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] uppercase tracking-tight text-white leading-[1.15] font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            />
           </div>
         </div>
       </section>
 
       {/* ===================================================================
-          2. CORE FRAMING SYSTEMS (3 Clean Luxury Cards)
+          FEATURE SHOWCASE: BESPOKE DOMESTIC STEEL FRAME HOMES
+          =================================================================== */}
+      <section className="pt-16 sm:pt-20 lg:pt-24 pb-6 sm:pb-8 bg-[#FAF9F6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-6xl mx-auto flex justify-center">
+            <Image
+              src="/Bespoke Steel Frame Home Showcase.png"
+              alt="Bespoke Domestic Steel Frame Homes - Cold Formed and Hot Rolled Manufacturing Showcase"
+              width={1727}
+              height={613}
+              priority
+              className="w-full h-auto block select-none"
+              sizes="(max-width: 1280px) 100vw, 1152px"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          2. IF YOU ARE BUILDING (Building Journey Categories)
+          =================================================================== */}
+      <BuildingJourneyCategories />
+
+      {/* ===================================================================
+          3. STEEL SOLUTIONS FOR ANY PROJECT (3 Cards)
           =================================================================== */}
       <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#CBD5E1]">
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#EEF0F2] border border-[#CBD5E1] mb-3">
-            <span className="text-[11px] font-bold font-label tracking-widest text-[#0F1114] uppercase">
-              FABRICATION CAPABILITIES
-            </span>
-          </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
-            COMPLETE RESIDENTIAL &amp; <span className="text-[#1E63D8]">COMMERCIAL SYSTEMS</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-            We engineer the frames to your architectural plans and pre-punch service holes to simplify installation on site.
-          </p>
+        <SplitAnimatedHeading
+          title={
+            <>
+              STEEL SOLUTIONS FOR <span className="text-[#1E63D8]">ANY PROJECT</span>
+            </>
+          }
+          subtitle="We have the capability to provide any framing solution for your building project."
+          className="max-w-4xl mb-14 sm:mb-16"
+        />
+
+        {/* 3 Interactive Steel Solution Cards */}
+        <SteelSolutionsHangingCards solutions={solutions} />
+      </section>
+
+      {/* ===================================================================
+          4. OUR PROCESS (5 Steps)
+          =================================================================== */}
+      <section className="py-20 sm:py-24 lg:py-28 bg-[#FAF9F6] border-b border-[#CBD5E1] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <SplitAnimatedHeading
+            title={
+              <>
+                OUR <span className="text-[#1E63D8]">PROCESS</span>
+              </>
+            }
+            subtitle="From approved architectural drawings to on-site installation, our streamlined workflow keeps your build on track."
+            className="max-w-3xl mb-14 sm:mb-18"
+          />
+
+          {/* Interactive Scroll-Driven Alternating Timeline */}
+          <OurProcessTimeline />
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {systems.map((system) => (
-            <div
-              key={system.step}
-              className="group bg-white rounded-[14px] border border-[#CBD5E1] p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(15,17,20,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300"
-            >
-              <div>
-                <div className="relative w-full aspect-[16/10] rounded-[10px] overflow-hidden bg-slate-100 border border-[#CBD5E1]/60 mb-6">
-                  <Image
-                    src={system.image}
-                    alt={system.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-md bg-[#0F1114]/85 backdrop-blur-sm text-white text-[11px] font-mono font-bold tracking-wider">
-                    {system.step}
-                  </div>
-                </div>
-
-                <h3 className="font-sans font-medium text-lg sm:text-[19px] uppercase tracking-tight text-[#0F1114] group-hover:text-[#1E63D8] transition-colors leading-snug mb-2.5">
-                  {system.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5">
-                  {system.description}
+      {/* ===================================================================
+          5. OUR COMMITMENT (With FrameMac Machine Photo)
+          =================================================================== */}
+      <section className="py-20 sm:py-24 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#CBD5E1]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Image of FrameMac machine */}
+          <div className="lg:col-span-6">
+            <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-xl group">
+              <Image
+                src="/framemac-c89-machine.jpg"
+                alt="State-of-the-art FrameMac C89 automated roll-forming steel framing machine in Auzie Steel factory"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 right-4 text-white">
+                <span className="inline-block px-2.5 py-1 rounded-md bg-[#1E63D8] text-[11px] font-mono font-bold uppercase tracking-wider mb-1">
+                  FRAMEMAC C89 AUTOMATION
+                </span>
+                <p className="text-xs sm:text-sm text-slate-200 font-medium">
+                  State-of-the-art computer-controlled roll forming &amp; diverse assembly line.
                 </p>
-
-                <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 font-medium">
-                  {system.points.map((pt, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="text-[#1E63D8] font-bold">✓</span>
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Right Column: Commitment Text */}
+          <div className="lg:col-span-6 space-y-6">
+            <SplitAnimatedHeading
+              align="left"
+              title={
+                <>
+                  OUR <span className="text-[#1E63D8]">COMMITMENT</span>
+                </>
+              }
+              className="w-full"
+            />
+
+            <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+              <p className="p-4 rounded-xl bg-blue-50/60 border border-blue-100 text-slate-800 font-medium">
+                All our manufacturing work comes with an Australian Standards warranty, as we stand behind each frame we build.
+              </p>
+              <p>
+                Our objective is to minimise manufacturing wait times while producing accurate steel frames that are customisable to suit any home design.
+              </p>
+            </div>
+
+            {/* Trust Highlights */}
+            <div className="grid grid-cols-2 gap-4 pt-2">
+              <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#CBD5E1]">
+                <span className="block text-xl sm:text-2xl font-bold font-sans text-[#1E63D8]">
+                  AS 3623 / 4600
+                </span>
+                <span className="text-xs text-slate-600 font-medium mt-1 block">
+                  Australian Standards Certified
+                </span>
+              </div>
+              <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#CBD5E1]">
+                <span className="block text-xl sm:text-2xl font-bold font-sans text-[#0F1114]">
+                  1 WEEK
+                </span>
+                <span className="text-xs text-slate-600 font-medium mt-1 block">
+                  Rapid Manufacturing Turnaround
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ===================================================================
-          3. COMPARISON SECTION: STEEL VS TIMBER (Clean Table)
+          6. CALL TO ACTION
           =================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#FAF9F6] border-b border-[#CBD5E1] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
-              WHY STEEL OUTPERFORMS <span className="text-[#1E63D8]">TIMBER</span>
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Compare structural reliability, maintenance costs, and builder program timelines.
-            </p>
-          </div>
+      <section className="py-20 sm:py-24 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="bg-[#FAF9F6] text-[#0F1114] rounded-[20px] p-8 sm:p-14 lg:p-18 relative overflow-hidden shadow-lg border border-[#CBD5E1]">
+          {/* Subtle Ambient Radial Glow */}
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#1E63D8]/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="bg-white rounded-[14px] border border-[#CBD5E1] shadow-sm overflow-hidden">
-            <div className="grid grid-cols-12 bg-[#EEF0F2] border-b border-[#CBD5E1] p-4 text-xs font-sans font-medium uppercase text-[#0F1114]">
-              <div className="col-span-4 sm:col-span-4">Performance Criteria</div>
-              <div className="col-span-4 sm:col-span-4 text-[#1E63D8]">Auzie Steel TRUECORE®</div>
-              <div className="col-span-4 sm:col-span-4 text-slate-500">Traditional Timber</div>
-            </div>
+          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+            <SplitAnimatedHeading
+              title={
+                <>
+                  Call Today <span className="text-[#1E63D8]">To Enquire</span>
+                </>
+              }
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] leading-tight"
+              subtitle="We deliver high-quality and innovative solutions for residential projects and are a customer-centric organisation committed to building relationships. Don't hesitate to contact us."
+              subtitleClassName="text-base sm:text-lg text-slate-700 leading-relaxed font-normal"
+            />
 
-            <div className="divide-y divide-[#E2E8F0] text-xs sm:text-sm">
-              {comparisonFeatures.map((row, idx) => (
-                <div key={idx} className="grid grid-cols-12 p-4 items-center hover:bg-slate-50/70 transition-colors">
-                  <div className="col-span-4 font-semibold text-[#0F1114] pr-2">
-                    {row.feature}
-                  </div>
-                  <div className="col-span-4 text-slate-800 font-medium flex items-center gap-1.5 pr-2">
-                    <span className="text-[#1E63D8] font-bold">✓</span>
-                    <span>{row.steel}</span>
-                  </div>
-                  <div className="col-span-4 text-slate-500 pr-2">
-                    {row.timber}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          4. CALL TO ACTION BANNER (Matching Home Page Style)
-          =================================================================== */}
-      <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-slate-950 text-white rounded-[16px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
-          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-sans font-medium uppercase tracking-tight leading-tight text-white">
-              Ready To Build With <span className="text-[#3B82F6]">TRUECORE® Steel</span>?
-            </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-              Send us your architectural plans for a fast, millimetre-accurate take-off and framing quote from our South Australian engineering team.
-            </p>
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="tel:+61434287537"
+                className="px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-all shadow-xl hover:shadow-blue-500/25 flex items-center gap-2.5 active:scale-95"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+                </svg>
+                CALL US
+              </a>
               <Link
                 href="/contact"
-                className="px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors shadow-lg"
+                className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-all border border-[#CBD5E1] hover:border-[#1E63D8] hover:text-[#1E63D8] shadow-sm"
               >
-                REQUEST A FRAMING QUOTE
-              </Link>
-              <Link
-                href="/alpha-floor"
-                className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors border border-white/20"
-              >
-                EXPLORE ALPHA FLOOR →
+                REQUEST A QUOTE ONLINE →
               </Link>
             </div>
           </div>

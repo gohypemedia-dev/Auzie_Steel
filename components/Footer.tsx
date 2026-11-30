@@ -152,10 +152,10 @@ export default function Footer() {
                     Phone
                   </span>
                   <a
-                    href="tel:+61434287537"
+                    href="tel:1300647833"
                     className="hover:underline text-base font-bold text-white tracking-wide block"
                   >
-                    +61 434 287 537
+                    1300 647 833
                   </a>
                 </div>
 
@@ -178,9 +178,9 @@ export default function Footer() {
                     Factory &amp; Office
                   </span>
                   <p className="text-white/90 leading-snug font-normal">
-                    23B Humphries Tce,
+                    14 Bishopstone Road,
                     <br />
-                    Kilkenny SA 5009, Australia
+                    Davoren Park, South Australia 5113
                   </p>
                 </div>
               </div>
@@ -244,6 +244,7 @@ export default function Footer() {
         {/* ===================================================================
             4. FULL-WIDTH TRUE END-TO-END WATERMARK: "AUZIE STEEL"
             (Spans 100% of screen width from far left edge to right edge, with 'L' 5px from screen edge)
+            With Continuous Luxury Steel Shimmer Animation (Reference: delan.in)
             =================================================================== */}
         <div
           className="w-full overflow-hidden select-none pointer-events-none mt-10 sm:mt-14 mb-6 sm:mb-8 pr-[5px]"
@@ -253,6 +254,52 @@ export default function Footer() {
             viewBox="0 0 1000 125"
             className="w-full h-auto block overflow-visible"
           >
+            <defs>
+              {/* Shimmer light beam: angled sweep across the steel typography */}
+              <linearGradient
+                id="auzie-footer-shimmer-beam"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="25%"
+              >
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="25%" stopColor="#ffffff" stopOpacity="0.05" />
+                <stop offset="45%" stopColor="#ffffff" stopOpacity="0.45" />
+                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.85" />
+                <stop offset="55%" stopColor="#ffffff" stopOpacity="0.45" />
+                <stop offset="75%" stopColor="#ffffff" stopOpacity="0.05" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
+
+              {/* Exact text mask - keeps exact typography, size, and glyph spacing */}
+              <mask
+                id="auzie-footer-text-mask"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="1000"
+                height="125"
+              >
+                <text
+                  x="0"
+                  y="108"
+                  textLength="1000"
+                  lengthAdjust="spacingAndGlyphs"
+                  className="font-sans font-black uppercase"
+                  fill="#ffffff"
+                  style={{
+                    fontSize: "135px",
+                    fontWeight: 900,
+                    fontFamily: "var(--font-inter), sans-serif",
+                  }}
+                >
+                  AUZIE STEEL
+                </text>
+              </mask>
+            </defs>
+
+            {/* Base Watermark Text (Untouched appearance, color & 135px size) */}
             <text
               x="0"
               y="108"
@@ -268,6 +315,25 @@ export default function Footer() {
             >
               AUZIE STEEL
             </text>
+
+            {/* Continuous Shimmer Light Sweep Layer */}
+            <g mask="url(#auzie-footer-text-mask)">
+              <rect
+                x="-500"
+                y="0"
+                width="500"
+                height="125"
+                fill="url(#auzie-footer-shimmer-beam)"
+              >
+                <animate
+                  attributeName="x"
+                  from="-500"
+                  to="1000"
+                  dur="4.5s"
+                  repeatCount="indefinite"
+                />
+              </rect>
+            </g>
           </svg>
         </div>
 

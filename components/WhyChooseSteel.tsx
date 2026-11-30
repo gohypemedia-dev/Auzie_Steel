@@ -480,7 +480,7 @@ export default function WhyChooseSteel() {
               className="max-w-md xl:max-w-lg space-y-4 will-change-transform"
             >
               {/* Center Main Editorial Heading */}
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.06]">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.06]">
                 Why light
                 <br />
                 <span className="text-[#1E63D8]">gauge steel?</span>
@@ -548,7 +548,7 @@ export default function WhyChooseSteel() {
         
         {/* Mobile Header */}
         <div className="text-center max-w-xl mx-auto space-y-3">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.14]">
             Why light <span className="text-[#1E63D8]">gauge steel?</span>
           </h2>
 

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 interface FeatureBlock {
   number: string;
@@ -54,13 +55,12 @@ export default function BuiltOnTrust() {
     >
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-20">
         {/* ===================================================================
-            1. SECTION HEADER: Centered Main Heading
+            1. SECTION HEADER: Centered Main Heading with Slide Animation
             =================================================================== */}
-        <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-16 lg:mb-24">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-sans font-medium uppercase tracking-tight text-[#0F1114] leading-[1.1]">
-            WHY CHOOSE AUZIE STEEL?
-          </h2>
-        </div>
+        <SplitAnimatedHeading
+          title="WHY CHOOSE AUZIE STEEL?"
+          className="max-w-4xl mb-10 sm:mb-16 lg:mb-24"
+        />
 
         {/* ===================================================================
             2. THREE ALTERNATING VISUAL BLOCKS (Exact Varco Pruden Left-Right)
@@ -81,7 +81,7 @@ export default function BuiltOnTrust() {
                   }`}
                 >
                   {/* Title (Exact Varco Pruden h3 style) */}
-                  <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] font-sans font-medium uppercase text-[#202020] leading-[1.14] tracking-tight mb-3 sm:mb-5">
+                  <h3 className="text-xl sm:text-2xl md:text-[28px] lg:text-[32px] xl:text-[36px] font-sans font-medium uppercase text-[#202020] leading-[1.14] tracking-tight mb-3 sm:mb-5 sm:whitespace-nowrap">
                     {block.title}
                   </h3>
 
