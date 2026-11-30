@@ -99,6 +99,44 @@ const benefits = [
   },
 ];
 
+const brochureCards = [
+  {
+    title: "Architectural Design Guide",
+    subtitle: "Complete technical & structural specification guide for designers and engineers.",
+    image: "/who-we-are-building-crisp.jpg",
+    alt: "ALPHAFLOOR Architectural Design and Engineering Guide PDF",
+    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+  },
+  {
+    title: "Steel Joist & Frame Integration",
+    subtitle: "Detailed framing layout, span tables, and joist connection specifications.",
+    image: "/hero-steel-frame-3d.jpg",
+    alt: "Steel Joist and Framing Integration Manual PDF",
+    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+  },
+  {
+    title: "Acoustic & Vibration Test Report",
+    subtitle: "Independent laboratory test results for airborne and impact sound transmission.",
+    image: "/Galvanized Steel Frames in Modern Factory.png",
+    alt: "Acoustic and Vibration Test Report PDF",
+    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+  },
+  {
+    title: "Installation & Fastening Manual",
+    subtitle: "Contractor handling, screw pattern layouts, tongue-and-groove jointing details.",
+    image: "/why-choose-durable-main.jpg",
+    alt: "Installation and Fastening Manual PDF",
+    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+  },
+  {
+    title: "Fire Compliance Certificate",
+    subtitle: "AS 1530.4 fire resistance level (FRL) and NCC non-combustibility certification.",
+    image: "/what-we-do-fabrications.jpg",
+    alt: "Fire Compliance Certificate AS 1530.4 PDF",
+    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+  },
+];
+
 export default function AlphaFloorPage() {
   return (
     <div className="bg-white text-[#0F1114] min-h-screen -mt-20">
@@ -130,12 +168,12 @@ export default function AlphaFloorPage() {
               headingLevel="h1"
               title={
                 <>
-                  ALPHA <span className="text-[#3B82F6]">FLOOR</span>
+                  ALPHA <span className="text-[#3B82F6] font-medium">FLOOR</span>
                 </>
               }
-              titleClassName="text-4xl sm:text-5xl md:text-6xl lg:text-[70px] xl:text-[76px] font-bold text-white whitespace-nowrap leading-[1.05] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px] font-sans font-medium tracking-tight text-white uppercase whitespace-nowrap leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
               subtitle="ALPHA FLOOR is the only cost-effective, solid concrete floor system available in the Australian construction industry."
-              subtitleClassName="text-base sm:text-lg md:text-xl text-white font-medium leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-4"
+              subtitleClassName="text-xs sm:text-sm md:text-base font-normal text-white tracking-wide leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-3 sm:mt-4"
             />
 
             {/* CTA */}
@@ -144,7 +182,7 @@ export default function AlphaFloorPage() {
                 href="https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-[0_8px_32px_rgba(30,99,216,0.45)] hover:shadow-[0_12px_40px_rgba(30,99,216,0.6)] hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
@@ -238,20 +276,80 @@ export default function AlphaFloorPage() {
 
           {/* Slider component */}
           <AlphaFloorSlider />
+        </div>
+      </section>
 
-          {/* Download CTA below slider */}
-          <div className="mt-10 flex justify-center">
-            <a
-              href="https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-colors shadow-[0_8px_32px_rgba(30,99,216,0.35)]"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
-              </svg>
-              Download Brochure
-            </a>
+      {/* ===================================================================
+          5. DOWNLOAD BROCHURE — 5 INTERACTIVE CARDS
+          =================================================================== */}
+      <section className="py-20 sm:py-24 bg-[#323232] border-b border-[#404040]">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
+          <SplitAnimatedHeading
+            title={
+              <>
+                <span className="text-white">DOWNLOAD BROCHURE </span>
+                <span className="text-[#3B82F6]">FROM HERE</span>
+              </>
+            }
+            titleClassName="whitespace-nowrap text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] !text-white"
+            className="max-w-5xl mb-12 mx-auto"
+          />
+
+          {/* 5 Interactive Cards Grid - End to End */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5">
+            {brochureCards.map((card, index) => (
+              <div
+                key={index}
+                className="group relative bg-white rounded-lg border border-white/10 hover:border-[#3B82F6] shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
+              >
+                {/* Image with Prominent PDF Document Badge */}
+                <div className="relative w-full aspect-[16/11] overflow-hidden bg-slate-100">
+                  <Image
+                    src={card.image}
+                    alt={card.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  {/* PDF Document Visual Badge */}
+                  <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#1E63D8] text-white text-[10px] font-bold tracking-wider uppercase shadow-md">
+                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM8 13.5A1.5 1.5 0 0 1 9.5 12h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-1zm4.5 0a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1z"/>
+                    </svg>
+                    <span>PDF</span>
+                  </div>
+                </div>
+
+                {/* Card Content */}
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    {/* Card Title */}
+                    <h3 className="font-bold text-[#0F1114] text-sm sm:text-[15px] leading-snug group-hover:text-[#1E63D8] transition-colors mb-2">
+                      {card.title}
+                    </h3>
+                    {/* Card Description */}
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {card.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Dedicated Download Brochure Button */}
+                  <div className="pt-4 mt-4 border-t border-slate-100">
+                    <a
+                      href={card.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-[#1E63D8] hover:bg-[#1650B5] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors shadow-sm"
+                    >
+                      <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
+                      </svg>
+                      <span>DOWNLOAD BROCHURE</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

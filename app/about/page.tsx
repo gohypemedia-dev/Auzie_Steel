@@ -41,17 +41,18 @@ export default function AboutPage() {
               headingLevel="h1"
               title={
                 <>
-                  BUILT ON TRUST.<br />
-                  <span className="text-[#3B82F6]">ENGINEERED</span> FOR EXCELLENCE.
+                  BUILT ON TRUST.<br className="hidden sm:inline" />{" "}
+                  <span className="text-[#3B82F6] font-medium">ENGINEERED</span>{" "}
+                  <span className="text-white font-medium">FOR EXCELLENCE.</span>
                 </>
               }
-              titleClassName="text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-sans font-bold uppercase tracking-tight text-white leading-[1.06] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px] font-sans font-medium tracking-tight text-white uppercase leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
             />
 
             <div className="pt-2 flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-[0_8px_32px_rgba(30,99,216,0.45)] hover:shadow-[0_12px_40px_rgba(30,99,216,0.6)] hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
               >
                 Talk To Our Team →
               </Link>

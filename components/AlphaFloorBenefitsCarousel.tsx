@@ -63,8 +63,44 @@ export default function AlphaFloorBenefitsCarousel({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
+      {/* Left Navigation Arrow (Positioned on Left Edge of Section) */}
+      <button
+        onClick={prevSlide}
+        aria-label="Previous Benefit"
+        className="absolute left-0 sm:left-1 lg:-left-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+      >
+        <svg
+          className="w-4 h-4 sm:w-5 sm:h-5 fill-none stroke-current stroke-2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M15.75 19.5L8.25 12l7.5-7.5"
+          />
+        </svg>
+      </button>
+
+      {/* Right Navigation Arrow (Positioned on Right Edge of Section) */}
+      <button
+        onClick={nextSlide}
+        aria-label="Next Benefit"
+        className="absolute right-0 sm:right-1 lg:-right-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+      >
+        <svg
+          className="w-4 h-4 sm:w-5 sm:h-5 fill-none stroke-current stroke-2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M8.25 4.5l7.5 7.5-7.5 7.5"
+          />
+        </svg>
+      </button>
+
       {/* 3-Cards Carousel Stage */}
-      <div className="relative overflow-visible px-2 sm:px-4">
+      <div className="relative overflow-visible px-8 sm:px-12 lg:px-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-7 items-center">
           {visibleCards.map(({ item, originalIndex, position }) => {
             const isCenter = position === "center";
@@ -118,61 +154,6 @@ export default function AlphaFloorBenefitsCarousel({
               </div>
             );
           })}
-        </div>
-      </div>
-
-      {/* Navigation Controls: Prev / Next Buttons & Pagination Dots */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-10 pt-4 px-2">
-        {/* Navigation Buttons */}
-        <div className="flex items-center gap-3 order-2 sm:order-1">
-          <button
-            onClick={prevSlide}
-            aria-label="Previous Benefit"
-            className="w-11 h-11 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200 active:scale-95"
-          >
-            <svg
-              className="w-4 h-4 fill-none stroke-current stroke-2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15.75 19.5L8.25 12l7.5-7.5"
-              />
-            </svg>
-          </button>
-          <button
-            onClick={nextSlide}
-            aria-label="Next Benefit"
-            className="w-11 h-11 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200 active:scale-95"
-          >
-            <svg
-              className="w-4 h-4 fill-none stroke-current stroke-2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M8.25 4.5l7.5 7.5-7.5 7.5"
-              />
-            </svg>
-          </button>
-        </div>
-
-        {/* 6 Dot Indicators */}
-        <div className="flex items-center gap-2 order-1 sm:order-2">
-          {benefits.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                idx === activeIndex
-                  ? "w-8 bg-[#1E63D8] shadow-[0_0_10px_rgba(30,99,216,0.5)]"
-                  : "w-2.5 bg-[#CBD5E1] hover:bg-slate-400"
-              }`}
-            />
-          ))}
         </div>
       </div>
     </div>

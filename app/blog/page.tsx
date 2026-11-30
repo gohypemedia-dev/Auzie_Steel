@@ -43,13 +43,13 @@ export default function BlogPage() {
               headingLevel="h1"
               title={
                 <>
-                  THE AUZIE STEEL<br />
-                  <span className="text-[#3B82F6]">KNOWLEDGE HUB</span>
+                  THE AUZIE STEEL<br className="hidden sm:inline" />{" "}
+                  <span className="text-[#3B82F6] font-medium">KNOWLEDGE HUB</span>
                 </>
               }
-              titleClassName="text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-sans font-bold uppercase tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px] font-sans font-medium tracking-tight text-white uppercase leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
               subtitle="Practical construction advice, builder cost breakdowns, and technical engineering insights on light gauge steel framing, fabrication, and Alpha Floor systems across South Australia."
-              subtitleClassName="text-base sm:text-lg md:text-xl text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-4"
+              subtitleClassName="text-xs sm:text-sm md:text-base font-normal text-white tracking-wide leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-3 sm:mt-4"
             />
           </div>
         </div>

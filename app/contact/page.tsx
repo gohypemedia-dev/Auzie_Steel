@@ -50,12 +50,12 @@ export default function ContactPage() {
               headingLevel="h1"
               title={
                 <>
-                  CONTACT <span className="text-[#3B82F6]">AUZIE STEEL</span>
+                  CONTACT <span className="text-[#3B82F6] font-medium">AUZIE STEEL</span>
                 </>
               }
-              titleClassName="text-3xl sm:text-4xl md:text-5xl lg:text-[62px] font-sans font-bold uppercase tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px] font-sans font-medium tracking-tight text-white uppercase leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
               subtitle="Speak directly with our Adelaide structural engineering team, upload your plans for an obligation-free framing estimate, or visit our manufacturing facility."
-              subtitleClassName="text-base sm:text-lg md:text-xl text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-4"
+              subtitleClassName="text-xs sm:text-sm md:text-base font-normal text-white tracking-wide leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-3 sm:mt-4"
             />
           </div>
         </div>

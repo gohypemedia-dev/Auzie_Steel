@@ -79,11 +79,11 @@ export default function SteelFramesPage() {
               title={
                 <>
                   STEEL FRAMES FOR<br />
-                  <span className="text-[#3B82F6]">DOMESTIC BUILDING</span><br />
+                  <span className="text-[#3B82F6] font-medium">DOMESTIC BUILDING</span><br />
                   PROJECTS
                 </>
               }
-              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] uppercase tracking-tight text-white leading-[1.15] font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px] font-sans font-medium tracking-tight text-white uppercase leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
             />
           </div>
         </div>

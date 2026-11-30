@@ -12,7 +12,7 @@ const slides = [
     caption: "Residential Ground Floor",
   },
   {
-    src: "/3d-steel-frame-zoomout-1.jpg",
+    src: "/hero-steel-frame-3d.jpg",
     alt: "ALPHAFLOOR application — steel frame home with concrete floor panel",
     caption: "Steel Frame Home Build",
   },
@@ -42,7 +42,7 @@ export default function AlphaFloorSlider() {
   return (
     <div className="relative w-full">
       {/* Main image */}
-      <div className="relative w-full aspect-[16/8] rounded-[20px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-[0_8px_40px_rgba(15,23,42,0.08)]">
+      <div className="relative w-full aspect-[16/9] sm:aspect-[16/8.5] rounded-[20px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-[0_8px_40px_rgba(15,23,42,0.08)]">
         {slides.map((slide, i) => (
           <div
             key={i}
