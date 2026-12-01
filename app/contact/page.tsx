@@ -26,7 +26,7 @@ export default function ContactPage() {
       {/* ===================================================================
           1. HERO HEADER SECTION (FULL SCREEN CINEMATIC BANNER)
           =================================================================== */}
-      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-14 sm:pb-20 lg:pb-24">
+      <section className="relative w-full min-h-[75svh] sm:min-h-[82svh] lg:min-h-[88dvh] flex items-end justify-start overflow-hidden pt-28 pb-12 sm:pb-16 lg:pb-20">
         {/* Background Banner Image (Unique to Contact Page) */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -91,8 +91,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-xs font-semibold uppercase text-slate-500 block">Phone</span>
-                    <a href="tel:1300647833" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors">
-                      1300 647 833
+                    <a href="tel:+61434287537" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors">
+                      +61 434 287 537
                     </a>
                     <span className="text-xs text-slate-500 block mt-0.5">Mon–Fri, 7 am to 5 pm (Adelaide time)</span>
                   </div>
@@ -106,10 +106,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-xs font-semibold uppercase text-slate-500 block">Email Quotes &amp; Plans</span>
-                    <a href="mailto:sales@auziesteel.com.au" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors block">
-                      sales@auziesteel.com.au
+                    <a href="mailto:auziesteel@gmail.com" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors block">
+                      auziesteel@gmail.com
                     </a>
-                    <span className="text-xs text-slate-500 block mt-0.5">sales@ogsteel.com.au | Rapid 24–48 hour turnaround</span>
+                    <span className="text-xs text-slate-500 block mt-0.5">Rapid 24–48 hour turnaround</span>
                   </div>
                 </div>
 
@@ -123,7 +123,7 @@ export default function ContactPage() {
                   <div>
                     <span className="text-xs font-semibold uppercase text-slate-500 block">Manufacturing Plant &amp; Office</span>
                     <span className="text-base font-bold text-[#0F1114] block">
-                      14 Bishopstone Road, Davoren Park, South Australia 5113
+                      23B Humphries Tce, Kilkenny SA 5009, Australia
                     </span>
                     <span className="text-xs text-slate-500 block mt-0.5">Serving Greater Adelaide &amp; Regional SA</span>
                   </div>
@@ -313,11 +313,11 @@ export default function ContactPage() {
                 FACILITY LOCATION
               </span>
               <h3 className="text-base sm:text-lg font-sans font-medium text-[#0F1114]">
-                14 Bishopstone Road, Davoren Park SA 5113
+                23B Humphries Tce, Kilkenny SA 5009, Australia
               </h3>
             </div>
             <a
-              href="https://maps.google.com/?q=14+Bishopstone+Road,+Davoren+Park+SA+5113"
+              href="https://maps.google.com/?q=23B+Humphries+Tce,+Kilkenny+SA+5009,+Australia"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold font-label uppercase text-[#0F1114] transition-colors self-start sm:self-auto"
@@ -327,14 +327,14 @@ export default function ContactPage() {
           </div>
           <div className="w-full h-[360px] sm:h-[440px] rounded-[12px] overflow-hidden">
             <iframe
-              title="Auzie Steel Adelaide Location - 14 Bishopstone Road, Davoren Park SA 5113"
+              title="Auzie Steel Adelaide Location - 23B Humphries Tce, Kilkenny SA 5009, Australia"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=14+Bishopstone+Road,+Davoren+Park+SA+5113&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=23B+Humphries+Tce,+Kilkenny+SA+5009,+Australia&t=&z=15&ie=UTF8&iwloc=&output=embed"
             />
           </div>
         </div>

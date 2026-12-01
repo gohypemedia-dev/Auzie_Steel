@@ -105,35 +105,35 @@ const brochureCards = [
     subtitle: "Complete technical & structural specification guide for designers and engineers.",
     image: "/who-we-are-building-crisp.jpg",
     alt: "ALPHAFLOOR Architectural Design and Engineering Guide PDF",
-    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+    href: "/contact?doc=architectural-design-guide",
   },
   {
     title: "Steel Joist & Frame Integration",
     subtitle: "Detailed framing layout, span tables, and joist connection specifications.",
     image: "/alpha-floor-steel-home.jpg",
     alt: "Steel Joist and Framing Integration Manual PDF",
-    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+    href: "/contact?doc=steel-joist-frame-integration",
   },
   {
     title: "Acoustic & Vibration Test Report",
     subtitle: "Independent laboratory test results for airborne and impact sound transmission.",
     image: "/Galvanized Steel Frames in Modern Factory.png",
     alt: "Acoustic and Vibration Test Report PDF",
-    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+    href: "/contact?doc=acoustic-vibration-test-report",
   },
   {
     title: "Installation & Fastening Manual",
     subtitle: "Contractor handling, screw pattern layouts, tongue-and-groove jointing details.",
     image: "/why-choose-durable-main.jpg",
     alt: "Installation and Fastening Manual PDF",
-    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+    href: "/contact?doc=installation-fastening-manual",
   },
   {
     title: "Fire Compliance Certificate",
     subtitle: "AS 1530.4 fire resistance level (FRL) and NCC non-combustibility certification.",
     image: "/what-we-do-fabrications.jpg",
     alt: "Fire Compliance Certificate AS 1530.4 PDF",
-    href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
+    href: "/contact?doc=fire-compliance-certificate",
   },
 ];
 
@@ -144,7 +144,7 @@ export default function AlphaFloorPage() {
       {/* ===================================================================
           1. HERO SECTION WITH CINEMATIC ALPHA FLOOR BANNER (FULL SCREEN)
           =================================================================== */}
-      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-12 sm:pb-16 lg:pb-20 bg-[#0F1114]">
+      <section className="relative w-full min-h-[75svh] sm:min-h-[82svh] lg:min-h-[88dvh] flex items-end justify-start overflow-hidden pt-28 pb-12 sm:pb-16 lg:pb-20 bg-[#0F1114]">
         {/* Background Banner Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -178,17 +178,15 @@ export default function AlphaFloorPage() {
 
             {/* CTA */}
             <div className="pt-2 flex flex-wrap gap-4">
-              <a
-                href="https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/contact?doc=alpha-floor-brochure"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
                 </svg>
-                Download Brochure
-              </a>
+                Request Brochure
+              </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-white/25 backdrop-blur-md hover:-translate-y-0.5"

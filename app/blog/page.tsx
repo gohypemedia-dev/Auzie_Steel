@@ -19,7 +19,7 @@ export default function BlogPage() {
       {/* ===================================================================
           1. HERO HEADER SECTION (FULL SCREEN CINEMATIC BANNER)
           =================================================================== */}
-      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-14 sm:pb-20 lg:pb-24">
+      <section className="relative w-full min-h-[75svh] sm:min-h-[82svh] lg:min-h-[88dvh] flex items-end justify-start overflow-hidden pt-28 pb-12 sm:pb-16 lg:pb-20">
         {/* Background Banner Image (Unique to Blog Page) */}
         <div className="absolute inset-0 z-0">
           <Image

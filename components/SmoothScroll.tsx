@@ -24,11 +24,11 @@ export default function SmoothScroll() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // 2. High-Performance Butter-Smooth Lenis configuration (Exact Royal Rising physics: lerp 0.085)
+    // 2. High-Performance Butter-Smooth Lenis configuration
     const lenis = new Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
+      lerp: 0.075,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.6,
       smoothWheel: true,
       autoResize: true,
     });

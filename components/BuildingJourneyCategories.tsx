@@ -133,7 +133,7 @@ const categories = [
   {
     id: 1,
     title: "INVESTMENT PROPERTIES",
-    desc: "High ROI builds with rapid turnaround to maximize rental yields.",
+    desc: "High ROI builds with rapid turnaround to maximise rental yields.",
     href: "/contact",
   },
   {

@@ -62,7 +62,7 @@ const reviewsData: ReviewItem[] = [
     avatar: "/builder-david-demaio.jpg",
     rating: 5,
     content:
-      "The engineering team's ability to analyze framing loads and provide instant structural CAD insights is unmatched. It's like having a master structural engineer on site 24/7.",
+      "The engineering team's ability to analyse framing loads and provide instant structural CAD insights is unmatched. It's like having a master structural engineer on site 24/7.",
   },
   {
     id: "rev-5",

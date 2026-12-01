@@ -152,10 +152,10 @@ export default function Footer() {
                     Phone
                   </span>
                   <a
-                    href="tel:1300647833"
+                    href="tel:+61434287537"
                     className="hover:underline text-base font-bold text-white tracking-wide block"
                   >
-                    1300 647 833
+                    +61 434 287 537
                   </a>
                 </div>
 
@@ -165,10 +165,10 @@ export default function Footer() {
                     Email
                   </span>
                   <a
-                    href="mailto:sales@auziesteel.com.au"
+                    href="mailto:auziesteel@gmail.com"
                     className="hover:underline text-white block break-all font-medium"
                   >
-                    sales@auziesteel.com.au
+                    auziesteel@gmail.com
                   </a>
                 </div>
 
@@ -178,9 +178,9 @@ export default function Footer() {
                     Factory &amp; Office
                   </span>
                   <p className="text-white/90 leading-snug font-normal">
-                    14 Bishopstone Road,
+                    23B Humphries Tce,
                     <br />
-                    Davoren Park, South Australia 5113
+                    Kilkenny SA 5009, Australia
                   </p>
                 </div>
               </div>
@@ -363,14 +363,14 @@ export default function Footer() {
               {/* Pipe Separated Legal Links */}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-white/80">
                 <Link
-                  href="/contact"
+                  href="/privacy-policy"
                   className="hover:underline hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </Link>
                 <span className="text-white/40">|</span>
                 <Link
-                  href="/contact"
+                  href="/terms-and-conditions"
                   className="hover:underline hover:text-white transition-colors"
                 >
                   Terms &amp; Conditions

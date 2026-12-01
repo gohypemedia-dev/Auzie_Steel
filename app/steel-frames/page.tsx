@@ -18,7 +18,7 @@ export default function SteelFramesPage() {
       title: "Steel floor joists",
       description:
         "Engineered for high load-bearing capacity and rigidity. Factory-punched service openings eliminate on-site drilling, giving trades fast pass-through for plumbing and electrical services while providing squeak-free underfoot performance.",
-      image: "/built-on-trust-card3.jpg",
+      image: "/why-choose-durable-main.jpg",
       points: [
         "Rigid, squeak-free floor systems",
         "Factory-punched service conduits",
@@ -54,7 +54,7 @@ export default function SteelFramesPage() {
       {/* ===================================================================
           1. HERO SECTION WITH IMAGE OVERLAY BANNER
           =================================================================== */}
-      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-12 sm:pb-16 lg:pb-20">
+      <section className="relative w-full min-h-[75svh] sm:min-h-[82svh] lg:min-h-[88dvh] flex items-end justify-start overflow-hidden pt-28 pb-12 sm:pb-16 lg:pb-20">
         {/* Background Banner Image */}
         <div className="absolute inset-0 z-0">
           <Image

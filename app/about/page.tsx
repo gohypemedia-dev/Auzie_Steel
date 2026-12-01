@@ -17,7 +17,7 @@ export default function AboutPage() {
       {/* ===================================================================
           0. HERO BANNER: FULL-SCREEN CINEMATIC ABOUT HERO
           =================================================================== */}
-      <section className="relative w-full min-h-screen lg:min-h-[100dvh] flex items-end justify-start overflow-hidden pt-24 pb-14 sm:pb-20 lg:pb-24">
+      <section className="relative w-full min-h-[75svh] sm:min-h-[82svh] lg:min-h-[88dvh] flex items-end justify-start overflow-hidden pt-28 pb-12 sm:pb-16 lg:pb-20">
         {/* Background Banner Image (Unique to About Page) */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -95,7 +95,7 @@ export default function AboutPage() {
                   Auzie Steel is the leading manufacturer of customisable steel frames for the local building industry. Based in Adelaide, we rely on the latest technologies to produce housing frames made from light gauge steel.
                 </p>
                 <p>
-                  Our comprehensive, design to delivery service is what sets us apart. We take care of every aspect of steel frame construction, from manufacturing the frame to delivery directly to site.
+                  Our comprehensive design-to-delivery service is what sets us apart. We take care of every aspect of steel frame construction, from manufacturing the frame to delivery directly to site.
                 </p>
                 <p className="font-medium text-[#0F1114]">
                   We understand the importance of precision, efficiency and budget in every domestic building project.

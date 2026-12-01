@@ -16,7 +16,7 @@ export const defaultSolutions: SolutionItem[] = [
     title: "Steel floor joists",
     description:
       "Engineered for high load-bearing capacity and rigidity. Factory-punched service openings eliminate on-site drilling, giving trades fast pass-through for plumbing and electrical services while providing squeak-free underfoot performance.",
-    image: "/built-on-trust-card3.jpg",
+    image: "/why-choose-durable-main.jpg",
     points: [
       "Rigid, squeak-free floor systems",
       "Factory-punched service conduits",

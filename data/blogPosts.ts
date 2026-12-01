@@ -29,23 +29,19 @@ export const blogPosts: BlogPost[] = [
     "blocks": [
       {
         "type": "h1",
-        "text": "Light Gauge steel framing Adelaide​"
+        "text": "Light Gauge Steel Framing in Adelaide"
       },
       {
         "type": "p",
-        "text": "The Adelaide region has many attractions that draw people from all over the world. One of these attractions is the light gauge steel framing industry. This industry is a growing sector in Adelaide and there are many opportunities for those who want to be involve."
+        "text": "The Adelaide region continues to see strong growth in residential and commercial construction, with light gauge steel framing leading the shift toward faster, more durable builds. This industry is a growing sector in South Australia, offering strong opportunities for builders, architects, and developers who want to be involved."
       },
       {
         "type": "p",
-        "text": "If you’re looking for a lightweight Steel framing Adelaide system that can hold up to the rigors of northern Australia’s harsh climate, then light gauge steel framing Adelaide is the perfect option. This type of framing is typically made of thinner metal than traditional framing, making it much easier to work with and install."
+        "text": "If you’re looking for a lightweight steel framing system that can hold up to the rigours of South Australia’s harsh climate, light gauge steel framing is the ideal option. Manufactured from high-tensile cold-formed steel rather than heavy timber, it is much easier to handle, transport, and install on site."
       },
       {
         "type": "p",
-        "text": "If you’re looking for a new way to add stability and protection to your home, consider steel framing Adelaide. With its durability and cost-effective features, light gauge steel framing Adelaide is a great choice for Adelaide homeowners. Here’s more information on this innovative construction method."
-      },
-      {
-        "type": "p",
-        "text": "Light gauge steel framing Adelaide is a popular choice for homes in Adelaide because of its durability and cost-effective features."
+        "text": "With its long-term durability, termite resistance, and cost-effective precision, light gauge steel framing is a smart choice for Adelaide homeowners and builders seeking lasting structural stability."
       },
       {
         "type": "h2",
@@ -53,51 +49,35 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "1. Roof trusses Adelaide and floor trusses Adelaide are two popular types of structural members use in buildings. Each has its own set of advantages and disadvantages, so it’s important to know what each is best suited for before choosing one over the other."
+        "text": "Roof trusses and floor trusses are two essential structural members used in modern buildings. Roof trusses are engineered to support the roof structure and allow wide, open-plan spans, while floor trusses support upper-storey floors with pre-punched service openings for plumbing and electrical conduits."
       },
       {
         "type": "p",
-        "text": "2. Roof trusses Adelaide and floor trusses Adelaide are two common types of trusses found in buildings. Roof trusses Adelaide are typically use to support the roof of a building, while floor trusses Adelaide are used to support the floors of a building. Both roof and floor trusses have several advantages over other types of trusses."
-      },
-      {
-        "type": "p",
-        "text": "3. Roof trusses Adelaide and floor trusses Adelaide are two types of trusses that are use in residential and commercial buildings. They are strong and provide a stable structure for a building."
+        "text": "Used across both residential and commercial projects, precision-manufactured steel trusses remain straight, true, and resistant to warping or sagging over the life of the building."
       },
       {
         "type": "h2",
-        "text": "Steel Fabrication Adelaide"
+        "text": "Steel Fabrication in Adelaide"
       },
       {
         "type": "p",
-        "text": "If you’re looking for a steel fabrication company in Adelaide, then you’ll be intereste in Melbourne Steel Fabrications. This company has been manufacturing high-quality steel products since 1984 and offers a wide range of services, including fabrication, machining, and welding."
+        "text": "If you’re looking for a trusted steel fabrication partner in Adelaide, look no further than Auzie Steel. With years of experience in the industry, we know what it takes to engineer and manufacture high-quality steel frames—from custom residential builds to large-scale commercial projects. Contact our team today to discuss your plans."
       },
       {
         "type": "p",
-        "text": "If you’re looking for a top-quality steel fabrication company in Adelaide, then look no further than Auzie Steel. With years of experience in the industry, we know exactly what it takes to produce high-quality products. From wire rod to finished products, we can handle everything from small orders to massive projects. Contact us today to learn more!"
-      },
-      {
-        "type": "p",
-        "text": "Steel fabrication Adelaide is an important part of the local economy, providing jobs for many people. The industry is growing, and new technologies are being developed all the time, which means that there are always opportunities for skilled workers."
+        "text": "Local steel fabrication is an important part of the South Australian economy, supporting skilled trades and continuous innovation in precision CAD detailing and automated roll-forming."
       },
       {
         "type": "h2",
-        "text": "Steel construction Adelaide"
+        "text": "Steel Construction"
       },
       {
         "type": "p",
-        "text": "Steel construction Adelaide is a popular choice for buildings because it is strong and can last for a long time. There are many different types of steel, so the right one for a building depends on its purpose ."
+        "text": "Steel construction is a popular choice for modern buildings because it is strong, non-combustible, and built to last. There are many different grades and profiles of steel, so selecting the right system for a building depends on its purpose."
       },
       {
         "type": "p",
-        "text": "Steel is one of the most common materials used for construction. It is strong and durable, which makes it a good choice for buildings and other structures."
-      },
-      {
-        "type": "p",
-        "text": "Steel construction Adelaide is the most common type of construction in the world. It is strong, reliable, and affordable. Steel is also a versatile material that can be used for many different types of projects."
-      },
-      {
-        "type": "p",
-        "text": "."
+        "text": "As one of the most reliable and versatile materials in modern construction, structural steel framing delivers consistent quality, predictable timelines, and long-term value for a wide range of projects."
       }
     ],
     "id": "1"
@@ -125,46 +105,46 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Residential Light Gauge steel framing construction for single-family or multifamily homes is a product performed by established professionals and ready to use when you need it to the site. This makes the project both more cost effective and avoids wasted time compared to manufacturing the residential steel structure on site. Steel houses do not suffer from the usual problems of warping, twisting, rotting and shrinking. All Light Gauge steel framing structures provide both strength and performance"
+        "text": "Residential light gauge steel framing for single-family or multi-family homes is engineered by experienced specialists and delivered to site ready for installation. This makes the project more cost-effective and avoids wasted time compared to fabricating a residential structure on site. Steel frames do not suffer from warping, twisting, rotting, or shrinking, delivering lasting strength and dimensional stability."
       },
       {
         "type": "h2",
-        "text": "Here at Auzie Steel, solidly manufactured residential steel is always manufactured in-house."
+        "text": "In-House Residential Steel Manufacturing at AUZIE STEEL"
       },
       {
         "type": "p",
-        "text": "Our framing division supplies Light Gauge steel framing for all of our clients’ projects. Our steel construction team produces the steel you need. This means we can manage every step of the process, from initial idea and 3D BIM modelling to on-site delivery."
+        "text": "Our framing division supplies light gauge steel framing for residential and multi-storey projects across South Australia. Our team manages every step of the process, from initial concept and 3D BIM modelling through to precision fabrication and on-site delivery."
       },
       {
         "type": "p",
-        "text": "When you first contact us about your Light Gauge steel framing needs, we take the time to fully understand your project and key requirements. Only then will we provide a detailed and non-binding offer. It has no hidden extras that may appear later. This offer includes delivery to your site as well as working connections and clear, accessible assembly drawings. All products manufactured by Auzie Steels experienced team."
+        "text": "When you first contact us about your light gauge steel framing needs, we take the time to understand your project requirements before providing a detailed, transparent quote with no hidden extras. This includes site delivery, engineered connections, and clear assembly drawings. All products are manufactured by AUZIE STEEL's experienced team."
       },
       {
         "type": "h2",
-        "text": "Residential Light Gauge steel framing Key Benefits:"
+        "text": "Residential Light Gauge Steel Framing Key Benefits:"
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "Light Gauge steel framing is a much lighter option than traditional wood",
-          "Light Gauge steel framing has been used successfully in construction projects since the early 1950s",
-          "Light Gauge steel framing are manufactured and assembled",
-          "It stays square during shipping",
-          "Light Gauge steel framing offers an excellent combination of strength and durability.",
-          "It offers the best strength-to-weight ratio of any structural frame.",
-          "Light Gauge steel framing is a positive conductor to the earth and effective in Victoria’s changing climate",
-          "Light Gauge steel girder installed",
-          "Light Gauge steel framing by Auzie Steels"
+          "Light gauge steel framing is significantly lighter and easier to handle than traditional timber.",
+          "Cold-formed steel framing has been proven in residential construction for decades.",
+          "Light gauge steel frames are manufactured and assembled off-site to millimetre precision.",
+          "Frames remain straight and square during transport and installation.",
+          "Offers an exceptional combination of structural strength, termite resistance, and long-term durability.",
+          "Delivers the highest strength-to-weight ratio of any residential structural framing material.",
+          "Non-combustible and engineered to perform reliably in South Australia’s demanding climate.",
+          "Precision-engineered steel girders and trusses allow wide, open-plan living spaces.",
+          "Backed by AUZIE STEEL's dedicated local engineering and customer support team."
         ]
       },
       {
         "type": "p",
-        "text": "The importance of excellent customer service. We will keep you updated throughout the process and always happy to provide information."
+        "text": "We prioritise clear communication and responsive customer service, keeping you updated throughout every stage of manufacturing and delivery."
       },
       {
         "type": "p",
-        "text": "Many customers use our services regularly and suggest others to use our services. We work with industry leaders such as Bluescope’s Truecore Steels to ensure the quality of the Residential Light Gauge steels framing structures we perform."
+        "text": "Many builders return to us project after project and recommend our services. We partner with industry leaders such as BlueScope's TRUECORE® steel to ensure the highest structural quality in every residential frame we manufacture."
       },
       {
         "type": "h2",
@@ -188,83 +168,44 @@ export const blogPosts: BlogPost[] = [
     "blocks": [
       {
         "type": "p",
-        "text": "Choosing Steel Fabrication Adelaide to support your upcoming commercial or industrial project is a fundamental step in any business. The strength and reliability of steel make it ideal for structural and other architectural applications. At the same time, these attributes and the extensive reliance on steel in construction make a hands-on engineering approach even more important."
+        "text": "Choosing the right steel fabrication partner in Adelaide to support your upcoming commercial or residential project is a fundamental step for any builder. The strength and reliability of steel make it ideal for structural and architectural applications, making a hands-on engineering approach even more important."
       },
       {
         "type": "p",
-        "text": "When choosing Steel Fabrication Adelaide , project managers need to understand the project constraints such as: Budget caps with knowledge and skill requirements. At Auzie Steels, we provide our customers with decades of reliable work and offer a complete service including on-site installation for all steel mills. Use this guide to explore how to choose a wise fabricator and learn how to make a successful project today."
+        "text": "When selecting a steel fabricator, project managers need to balance budget constraints, technical requirements and the expertise needed for the project. At AUZIE STEEL, we provide our customers with decades of reliable experience and a complete design-to-delivery service. Use this guide to choose a reliable steel fabricator for your next build."
       },
       {
         "type": "h2",
-        "text": "Find Proven Steel Fabrication Adelaide Easily"
+        "text": "Advantages of Using an Established Steel Fabricator"
       },
       {
         "type": "p",
-        "text": "With plants of varying sizes supplying steel to Adelaide, the choice can be a daunting task. Also, evaluating multiple companies may take longer if you are unable to fully meet your needs. What are the direct benefits of choosing a company like ours to manufacture your building steel?"
-      },
-      {
-        "type": "h3",
-        "text": "Advantages of using an established steel fabricator for your project"
-      },
-      {
-        "type": "p",
-        "text": "With so many different sized factories supplying Steel Fabrication Adelaide , it can be difficult to choose. It may also take longer if you evaluate multiple companies and cannot fully meet your needs. What are the direct benefits of choosing a company like ours to manufacture your building steel?"
+        "text": "With many fabrication workshops supplying steel across Adelaide, evaluating multiple providers can take time. Working with an established, local manufacturer offers clear advantages for your build:"
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "Solutions developed from experience. More experience at work means more than faster results. When you have a challenging project involving modern architectural design, you’ll want to work with an established team that understands the challenges."
-        ]
-      },
-      {
-        "type": "list",
-        "tag": "ul",
-        "items": [
-          "Quality, safety and uncompromising reliability. Reliability, a very important attribute, means safety in the field and construction that conforms exactly to the blueprints and specifications."
-        ]
-      },
-      {
-        "type": "list",
-        "tag": "ul",
-        "items": [
-          "Clear end-to-end communication. Is your project on track? What production speed can you expect? Better communication comes from working with teams who have time to talk to you."
-        ]
-      },
-      {
-        "type": "list",
-        "tag": "ul",
-        "items": [
-          "Advanced technology for fast and accurate manufacturing. Companies providing metalworking services in Adelaide need to show their customers that they have the latest equipment needed to form steel into the complex shapes required by modern engineering best practices."
+          "Solutions developed from experience: When you have a challenging project involving modern architectural design, you want to work with an established team that understands complex engineering requirements.",
+          "Quality, safety and uncompromising reliability: Proven manufacturing processes mean safer site installation and framing that conforms accurately to your blueprints and specifications.",
+          "Clear end-to-end communication: Dedicated project coordination keeps you informed on production timelines, engineering sign-offs, and scheduled crane-truck delivery.",
+          "Advanced technology for fast and accurate manufacturing: Modern steel fabrication requires computer-aided design (CAD) and automated roll-forming equipment to form steel to exact tolerances."
         ]
       },
       {
         "type": "h3",
-        "text": "What makes Steel Fabrication Adelaide different?"
+        "text": "What Makes AUZIE STEEL Different?"
       },
       {
         "type": "p",
-        "text": "We believe it is the clear choice among Steel Fabrication Adelaide. With a deep understanding of project management and a team of dozens of experts on site, we are ready to provide 5-star service to help you avoid delays. How we stand out from the crowd."
+        "text": "With a deep understanding of construction project management and an experienced local team, we deliver dependable service that helps you avoid costly site delays."
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "We have decades of experience to deliver flawless results for your projects. our company began with a wealth of industry knowledge already supporting our team and has grown in proficiency over time. From large and sophisticated commercial projects to specialized residential construction, we have we know how to do everything."
-        ]
-      },
-      {
-        "type": "list",
-        "tag": "ul",
-        "items": [
-          "Our technology is second to none. Today, we are a highly computerized manufacturer, relying on computer-aided design for precise tolerances. Our technology also includes laser cutting for extreme precision and robotic elements for production lines, increasing your throughput."
-        ]
-      },
-      {
-        "type": "list",
-        "tag": "ul",
-        "items": [
-          "We have decades of experience to use in steel frames."
+          "Decades of industry experience: From sophisticated commercial developments to custom residential builds, we have the engineering and manufacturing capability to deliver end-to-end framing solutions.",
+          "Computerised precision: Today, we operate as a manufacturer using computerised technology, relying on 3D CAD detailing and automated roll-forming for millimetre-accurate tolerances and faster turnaround."
         ]
       }
     ],
@@ -285,15 +226,15 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Our residential steel construction framing service can create precise, durable and strong metal home framing from scratch. From steel ceiling beams, wall frames and roof trusses to innovative facades and railings. Auzie Steel has manufactured a wide range of residential frames from complex duplexes and townhouses to high quality boutique homes. Built with a Auzie Steel, the house represents the future of home frames. Our professional engineering and precise design result in a fire-proof home. Resistant to termites, borers and fungi. It will not shrink or warp."
+        "text": "Our residential steel construction framing service creates precise, durable, and strong metal home framing from the ground up—from steel ceiling beams, wall frames, and roof trusses to custom facades and architectural features. AUZIE STEEL has manufactured a wide range of residential frames, from complex duplexes and townhouses to high-quality custom homes. Built with AUZIE STEEL framing, your home benefits from professional engineering and precision design, delivering a non-combustible structural frame that is resistant to termites, borers, and fungi, and will not shrink or warp."
       },
       {
         "type": "p",
-        "text": "Over time, your home will maintain the same excellent quality it was delivered with, reducing upkeep and maintenance costs. In addition, LGS has a larger span, which makes it easier to design homes compared to wood. degree of freedom. A steel house frame does not sink like a wooden frame, which greatly reduces cracks in the plaster and cornices. After I installed it, it didn’t work."
+        "text": "Over time, your home will maintain the same structural integrity it was delivered with, reducing ongoing upkeep and maintenance costs. In addition, light gauge steel (LGS) allows larger clear spans, giving architects greater design freedom compared to timber. A steel house frame does not settle or shrink like a timber frame, which greatly reduces cracking in plaster and cornices."
       },
       {
         "type": "p",
-        "text": "Auzie Steel is Adelaide’s leading-edge supplier of residential steel construction structures and he is the only LGS frame manufacturer in Australia to have produced a four-story apartment structure."
+        "text": "AUZIE STEEL is Adelaide’s leading supplier of residential steel framing structures, with proven capability across complex multi-storey builds including four-storey apartment buildings."
       },
       {
         "type": "h2",
@@ -301,49 +242,49 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "There’s a reason steel frames are emerging as the future avenue for home framing. Auzie Steel framing’s superior standard provides long-term security and quality. With LGS house frames you are guaranteed to have a house that:"
+        "text": "There’s a reason steel frames are emerging as the preferred choice for modern home framing. AUZIE STEEL's customisable steel frames provide long-term security and quality, ensuring a home with:"
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "Improved finish – precision steel framing means no ripples or bumps on walls, ceilings or roofs and not a single sign of “nail popping” in gypsum board cladding."
+          "Improved finish – precision steel framing means no ripples or bumps on walls, ceilings or roofs and no “nail popping” in plasterboard cladding."
         ]
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "Durable Quality – Steel is he one of the most durable building materials. Unlike wood, a steel house frame will not warp, shrink, rot, or sink over time. As a result, as your home ages, you experience fewer stuck doors and windows."
+          "Durable Quality – Steel is one of the most durable building materials. Unlike timber, a steel house frame will not warp, shrink, rot, or settle over time. As a result, as your home ages, you experience fewer stuck doors and windows."
         ]
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "Termite resistance – Almost a third of Australian homes now show some termite activity. Steel he is 100% termite resistant and does not attract or retain termites. Therefore, the main foundation of the house remains pristine for decades."
+          "Termite resistance – Almost a third of Australian homes show some termite activity. Steel is 100% termite resistant and does not attract or sustain termites, keeping the primary structure of your home protected for decades."
         ]
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "Fire Resistance – Wooden houses are highly susceptible to damage from fire and extreme heat. Metal house frames, on the other hand, are non-combustible. For wildfires and house fires, a steel frame can mean the difference between repairing a home or completely rebuilding it."
+          "Fire Resistance – Timber houses are highly susceptible to damage from fire and extreme heat. Steel house frames, on the other hand, are non-combustible, offering superior protection in bushfire-prone areas."
         ]
       },
       {
         "type": "h3",
-        "text": "Why Choose Auzie Steel"
+        "text": "Why Choose AUZIE STEEL"
       },
       {
         "type": "p",
-        "text": "Auzie Steel has delivered distinctive residential steel construction innovations throughout Adelaide. Starting a residential project with Auzie Steel ensures:"
+        "text": "AUZIE STEEL has delivered distinctive residential steel construction solutions throughout Adelaide. Starting a residential project with AUZIE STEEL ensures:"
       },
       {
         "type": "list",
         "tag": "ul",
         "items": [
-          "Ultimate assurance that Adelaide ‘s most advanced steel home frame team is in control of the durable primary structure of your new home."
+          "Complete confidence that Adelaide’s experienced steel home frame team is engineering and manufacturing the durable primary structure of your new home."
         ]
       },
       {
@@ -385,7 +326,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Residential steel trusses offer many advantages for both builders and customers. They are lightweight, making them easy to handle in the field, but they are stiff, allowing for longer spans with less material. The use of steel roof trusses enhances the fire protection of the roof area as combustible material in the roof cavity is significantly reduce. Residential steel trusses can be manufacture to accommodate a variety of roofing materials, providing flexibility in building design. Since steel truss is a recyclable material, it offers both environmental and cost benefits."
+        "text": "Residential steel trusses offer many advantages for both builders and customers. They are lightweight, making them easy to handle on site, yet stiff enough to allow longer spans with less material. The use of steel roof trusses enhances the fire protection of the roof area as combustible material in the roof cavity is significantly reduced. Residential steel trusses can be manufactured to accommodate a variety of roofing materials, providing flexibility in building design. As steel is a recyclable material, it offers both environmental and cost benefits."
       },
       {
         "type": "h2",
@@ -393,11 +334,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Prefabricating residential steel trusses in our factory can significantly reduce construction time on site. Australian Steel Framing uses only T grade steel and also comes with a 50 year warranty."
+        "text": "Prefabricating residential steel trusses in our factory can significantly reduce construction time on site. AUZIE STEEL uses high-tensile BlueScope TRUECORE® steel, backed by a 50-year warranty (subject to applicable terms)."
       },
       {
         "type": "p",
-        "text": "Trusses are the most economical construction method for all types of roofs. A truss can be thought of as a beam. We manufacture ordinary trusses that are most commonly use in roof structures. Lattice trusses reduce construction time as only the surrounding walls need to be designed as bearing walls. The most beneficial part of trusses is reducing the amount of work on site and the impact of wet weather on construction programs. In half-timbered roof structures, only the outer walls are load-bearing, which makes the floor structure design simple and inexpensive. Our trusses are use to create gable roofs, hip roofs and Dutch hip roofs."
+        "text": "Trusses are the most economical construction method for all types of roofs. A truss can be thought of as an engineered structural beam. We manufacture trusses that are most commonly used in roof structures. Lattice trusses reduce construction time as only the external walls need to be designed as load-bearing walls. The most beneficial part of trusses is reducing on-site work and the impact of wet weather on construction programs, making floor structure design simpler and more cost-effective. Our trusses are used to create gable roofs, hip roofs and Dutch hip roofs."
       },
       {
         "type": "h2",
@@ -454,7 +395,7 @@ export const blogPosts: BlogPost[] = [
         "type": "list",
         "tag": "ul",
         "items": [
-          "With our bespoke products that are pre-engineered and ready to install, you benefit from reduced field tradesmen and faster installation times."
+          "With our bespoke products that are pre-engineered and ready to install, you benefit from reduced on-site labour requirements and faster installation times."
         ]
       },
       {
@@ -490,7 +431,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Steel joists, also known as steel beams or steel girders, are horizontal structural members use to support the weight of a building’s roof, floor, or walls. They are made of steel, which is known for its strength, durability, and resistance to corrosion. Steel joists come in various shapes and sizes, including I-beams, H-beams, and T-beams, and can be customize to fit the specific needs of your construction project"
+        "text": "Steel joists are horizontal structural members used to support the weight of a building’s floor or roof. While heavy commercial builds often use hot-rolled structural steel beams and girders (such as I-beams and H-beams), residential and light commercial projects typically use cold-formed light gauge steel joists and open-web trusses. These precision-engineered joists can be customised to fit the exact span and service-opening requirements of your project."
       },
       {
         "type": "h4",
@@ -498,11 +439,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "If you’re building a structure in Adelaide, steel joists are an excellent choice for a number of reasons. First and foremost, steel is one of the strongest building materials available, making it ideal for structures that need to withstand heavy loads or extreme weather conditions."
+        "text": "If you’re building a structure in Adelaide, light gauge steel joists are an excellent choice for several reasons. Steel offers one of the highest strength-to-weight ratios of any building material, making it ideal for structures that need to support heavy loads or perform reliably in demanding weather conditions."
       },
       {
         "type": "p",
-        "text": "Steel joists are also lightweight, which can save on construction costs and make them easier to install. Additionally, they are fire-resistant, which is especially important in areas that are prone to bushfires or other types of wildfires."
+        "text": "Light gauge steel joists are also lightweight, which can help reduce on-site handling time and installation costs. Additionally, steel is non-combustible, making it well-suited for bushfire-prone areas when specified as part of a compliant building system."
       },
       {
         "type": "h4",
@@ -510,23 +451,23 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Durability: Steel joists are incredibly strong and durable, making them ideal for withstanding the harsh weather conditions that Adelaide can experience. They are also resistant to fire, pests, and rot, which means they will last longer than other types of joists"
+        "text": "Durability: Steel joists are strong and dimensionally stable, resisting warping, shrinking, and termite attack so they maintain structural performance over the life of the building."
       },
       {
         "type": "p",
-        "text": "Versatility: Steel joists are versatile used in a wide range of construction projects. They can be used to support roofs, walls, floors, and even bridges."
+        "text": "Versatility: Steel joists are versatile and used across a wide range of residential and commercial construction projects, from upper-storey floors to suspended decks and roof structures."
       },
       {
         "type": "p",
-        "text": "Cost-effectiveness: While steel joists may have a higher upfront cost than other materials, they are more cost-effective in the long run. Steel joists require minimal maintenance and have a long lifespan, which means you will save money on repairs and replacements"
+        "text": "Cost-effectiveness: While material costs vary by project, steel joists can be more cost-effective over the long term due to minimal maintenance, pre-punched service conduits, and reduced on-site labour."
       },
       {
         "type": "p",
-        "text": "Environmentally-friendly: Steel is one of the most environmentally-friendly building materials available. It is 100% recyclable, which means it can be reuse again and again without losing its quality or strength."
+        "text": "Environmentally friendly: Steel is 100% recyclable, meaning it can be reused again and again without losing its structural quality or strength."
       },
       {
         "type": "p",
-        "text": "Lightweight: Steel joists are lightweight compare to other building materials, which can save on construction costs and make them easier to install."
+        "text": "Lightweight: Light gauge steel joists are lightweight compared with other building materials, making them easier to transport, crane, and install on site."
       },
       {
         "type": "h4",
@@ -534,7 +475,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "If you are looking for a strong, durable, and cost-effective material for your construction project, then steel joists are the way to go. Steel joists are versatile, environmentally friendly, and will last longer than other types of joists. They can also be customize to fit the specific needs of your project, making them an ideal choice for any construction project in Adelaide"
+        "text": "If you are looking for a strong, durable, and reliable flooring or roofing solution, steel joists are a proven choice. They can be customised to fit the specific engineering requirements of your project, delivering straight, squeak-free performance."
       },
       {
         "type": "h5",
@@ -542,31 +483,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Steel joists are an excellent choice for anyone looking to make a strong, durable, and protean structure in Adelaide. They’re strong, durable, cost-effective, and environmentally friendly, making them the ideal choice for any construction project. However, also communicate us a moment to know further about our products and services. If you’re interested in using steel joists for your coming construction design"
-      },
-      {
-        "type": "p",
-        "text": "Your email address will not be published. Required fields are marked *"
-      },
-      {
-        "type": "p",
-        "text": "Comment *"
-      },
-      {
-        "type": "p",
-        "text": "Name *"
-      },
-      {
-        "type": "p",
-        "text": "Email *"
-      },
-      {
-        "type": "p",
-        "text": "Website"
-      },
-      {
-        "type": "p",
-        "text": "Save my name, email, and website in this browser for the next time I comment."
+        "text": "Steel joists are an excellent choice for anyone looking to build a strong, durable and versatile structure in Adelaide. If you’re planning an upcoming residential or commercial build and would like to learn more about our steel framing and joist solutions, contact us to learn more."
       }
     ],
     "id": "6"

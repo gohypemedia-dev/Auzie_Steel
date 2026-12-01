@@ -77,7 +77,7 @@ export const defaultProcessSteps: ProcessStepItem[] = [
       "We deliver your frame to site, ready for installation. Nationwide delivery options are available with coordinated crane-truck drop-off.",
     highlights: [
       "Coordinated crane-truck delivery",
-      "Color-coded tagged bundles",
+      "Colour-coded tagged bundles",
       "Fast & straightforward erection",
     ],
   },

@@ -107,22 +107,26 @@ export default function WhyChooseSteelFrames() {
       });
 
       // 2. Master Scrubbed Timeline for 100% Buttery Smooth Scrolling Transitions
+      const isMobile = window.innerWidth < 1024;
       const tl = gsap.timeline({
         scrollTrigger: {
           id: "whyChooseSteelFramesSmoothTrigger",
           trigger: pinWrapper,
           start: "top top",
-          end: () => `+=${(features.length - 1) * window.innerHeight * 1.4}`,
+          end: () =>
+            `+=${(features.length - 1) * window.innerHeight * (window.innerWidth < 1024 ? 0.65 : 1.4)}`,
           pin: pinWrapper,
           pinSpacing: true,
           anticipatePin: 1,
-          scrub: 1.2, // Silk-smooth inertia damping
-          snap: {
-            snapTo: 1 / (features.length - 1),
-            duration: { min: 0.35, max: 0.65 },
-            delay: 0.2,
-            ease: "power2.out",
-          },
+          scrub: isMobile ? 0.6 : 1.2, // Faster, responsive feel on mobile touch
+          snap: isMobile
+            ? undefined
+            : {
+                snapTo: 1 / (features.length - 1),
+                duration: { min: 0.35, max: 0.65 },
+                delay: 0.2,
+                ease: "power2.out",
+              },
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const currentStep = Math.min(
@@ -254,7 +258,7 @@ export default function WhyChooseSteelFrames() {
               LEFT: ARCHITECTURAL IMAGE STAGE (50% desktop + 1px subpixel overlap)
               Zorge 9 imageClipIn wipe reveal
               ================================================================= */}
-          <div className="relative w-full lg:w-[calc(50%+1px)] lg:-mr-[1px] h-[45vh] lg:h-full overflow-hidden bg-transparent flex-none z-10">
+          <div className="relative w-full lg:w-[calc(50%+1px)] lg:-mr-[1px] h-[38vh] sm:h-[42vh] lg:h-full overflow-hidden bg-transparent flex-none z-10">
             {features.map((item, idx) => (
               <div
                 key={item.id}
@@ -291,14 +295,14 @@ export default function WhyChooseSteelFrames() {
               RIGHT: ELECTRIC BLUE INFORMATION STAGE (50% desktop, full-height)
               Editorial Content: Category Kicker + Title + Quote + Description + CTA
               ================================================================= */}
-          <div className="relative w-full lg:w-1/2 h-[55vh] lg:h-full bg-[#1E63D8] text-white flex flex-col justify-center items-center p-6 sm:p-10 lg:p-14 xl:p-16 2xl:p-20 box-border overflow-hidden z-20">
+          <div className="relative w-full lg:w-1/2 h-[62vh] sm:h-[58vh] lg:h-full bg-[#1E63D8] text-white flex flex-col justify-center items-center p-5 sm:p-8 lg:p-12 xl:p-16 2xl:p-20 box-border overflow-hidden z-20">
             {features.map((item, idx) => (
               <div
                 key={item.id}
                 ref={(el) => {
                   textRefs.current[idx] = el;
                 }}
-                className="absolute inset-0 p-6 sm:p-10 lg:p-14 xl:p-16 2xl:p-20 flex flex-col justify-center items-start gap-4 sm:gap-6 will-change-transform max-w-xl mx-auto lg:mx-0"
+                className="absolute inset-0 p-5 sm:p-8 lg:p-12 xl:p-16 2xl:p-20 flex flex-col justify-center items-start gap-3 sm:gap-5 will-change-transform max-w-xl mx-auto lg:mx-0"
                 style={{
                   zIndex: idx + 1,
                   pointerEvents: idx === 0 ? "auto" : "none",
@@ -308,25 +312,25 @@ export default function WhyChooseSteelFrames() {
               >
 
                 {/* Title */}
-                <h3 className="text-white font-sans font-medium uppercase tracking-tight text-[clamp(2.2rem,3.6vw,3.8rem)] leading-[1.06]">
+                <h3 className="text-white font-sans font-medium uppercase tracking-tight text-[clamp(1.65rem,3.2vw,3.6rem)] leading-[1.06]">
                   {item.title}
                 </h3>
 
                 {/* Quote / Tagline */}
-                <p className="text-white font-light text-[clamp(1.15rem,1.45vw,1.55rem)] leading-[1.38] max-w-[36ch]">
+                <p className="text-white font-light text-[clamp(1rem,1.35vw,1.5rem)] leading-[1.35] max-w-[36ch]">
                   {item.quote}
                 </p>
 
                 {/* Detailed Description */}
-                <p className="text-blue-50/90 font-light text-[clamp(14px,0.95vw,15.5px)] leading-[1.75] max-w-[48ch]">
+                <p className="text-blue-50/90 font-light text-[clamp(13px,0.95vw,15.5px)] leading-[1.6] sm:leading-[1.75] max-w-[48ch]">
                   {item.text}
                 </p>
 
                 {/* Action Button */}
-                <div className="pt-2 sm:pt-4">
+                <div className="pt-1 sm:pt-3">
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-[10px] bg-white hover:bg-blue-50 text-[#1E63D8] hover:text-[#1650B5] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 shadow-lg shadow-black/15 hover:-translate-y-0.5 active:translate-y-0"
+                    className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-[10px] bg-white hover:bg-blue-50 text-[#1E63D8] hover:text-[#1650B5] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 shadow-lg shadow-black/15 hover:-translate-y-0.5 active:translate-y-0"
                   >
                     <span>{item.linkText}</span>
                     <span aria-hidden="true" className="text-base font-bold">↗</span>

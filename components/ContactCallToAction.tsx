@@ -6,6 +6,7 @@ import Link from "next/link";
 
 export default function ContactCallToAction() {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [attachedFile, setAttachedFile] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -67,13 +68,13 @@ export default function ContactCallToAction() {
               <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 {/* Call Us Button (White background with brand blue text) */}
                 <a
-                  href="tel:1300647833"
+                  href="tel:+61434287537"
                   className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-blue-50/60 text-[#1E63D8] font-bold font-label text-xs sm:text-sm uppercase tracking-wider border border-[#1E63D8]/40 hover:border-[#1E63D8] shadow-md shadow-blue-900/5 hover:scale-[1.02] active:scale-[0.98] transition-all text-center"
                 >
                   <svg className="w-4 h-4 text-[#1E63D8] shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
                   </svg>
-                  <span>CALL US (1300 647 833)</span>
+                  <span>CALL US (+61 434 287 537)</span>
                 </a>
 
                 {/* Get a Quote Button */}
@@ -168,7 +169,29 @@ export default function ContactCallToAction() {
                       />
                     </div>
 
-                    <div className="pt-3">
+                    {/* Plan Upload (PDF, DWG, DXF) */}
+                    <label className="block border-2 border-dashed border-[#CBD5E1] hover:border-[#1E63D8] rounded-xl p-4 text-center cursor-pointer transition-colors bg-slate-50/70">
+                      <input
+                        type="file"
+                        accept=".pdf,.dwg,.dxf"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          setAttachedFile(file ? file.name : null);
+                        }}
+                      />
+                      <svg className="w-6 h-6 mx-auto text-slate-400 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                      </svg>
+                      <span className="text-xs font-semibold text-[#0F1114] block">
+                        {attachedFile ? `Attached: ${attachedFile}` : "Attach Architectural Plans (PDF, DWG, DXF)"}
+                      </span>
+                      <span className="text-[11px] text-slate-500 block mt-0.5">
+                        Click to browse or drag files here (maximum 50 MB)
+                      </span>
+                    </label>
+
+                    <div className="pt-2">
                       <button
                         type="submit"
                         className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white font-bold font-label text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
