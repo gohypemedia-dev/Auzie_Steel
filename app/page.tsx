@@ -1,14 +1,17 @@
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import IntroSection from "@/components/IntroSection";
 import PartnerBrandsStrip from "@/components/PartnerBrandsStrip";
 import WhatWeDo from "@/components/WhatWeDo";
-import SteelFrameSequence from "@/components/SteelFrameSequence";
-import WhyChooseSteelFrames from "@/components/WhyChooseSteelFrames";
-import WhyChooseSteel from "@/components/WhyChooseSteel";
-import BuiltOnTrust from "@/components/BuiltOnTrust";
-import IndustriesAtWork from "@/components/IndustriesAtWork";
-import TestimonialBlockquote from "@/components/TestimonialBlockquote";
-import ContactCallToAction from "@/components/ContactCallToAction";
+
+// Lazy-load below-the-fold heavy interactive sections for fast initial page load
+const SteelFrameSequence = dynamic(() => import("@/components/SteelFrameSequence"));
+const WhyChooseSteelFrames = dynamic(() => import("@/components/WhyChooseSteelFrames"));
+const WhyChooseSteel = dynamic(() => import("@/components/WhyChooseSteel"));
+const BuiltOnTrust = dynamic(() => import("@/components/BuiltOnTrust"));
+const IndustriesAtWork = dynamic(() => import("@/components/IndustriesAtWork"));
+const TestimonialBlockquote = dynamic(() => import("@/components/TestimonialBlockquote"));
+const ContactCallToAction = dynamic(() => import("@/components/ContactCallToAction"));
 
 export default function Home() {
   return (
