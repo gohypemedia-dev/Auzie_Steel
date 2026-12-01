@@ -88,25 +88,28 @@ export default function OurProcessTimeline({
 }: OurProcessTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const beadRef = useRef<HTMLDivElement>(null);
   const markerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeStep, setActiveStep] = useState<number>(0);
-  const [progressPercent, setProgressPercent] = useState<number>(0);
+  const [passedStep, setPassedStep] = useState<number>(0);
   const [trackTop, setTrackTop] = useState<number>(0);
   const [trackHeight, setTrackHeight] = useState<number>(0);
 
-  // Smooth scroll handler with exponential decay LERP
+  // Measure track geometry on mount/resize and drive progress via GPU transforms on scroll
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let animId: number;
-    let smoothProgress = 0;
-    let lastPaint = 0;
+    let totalDistance = 0;
+    let rafId = 0;
+    let rafPending = false;
+    let lastActiveIdx = -1;
+    let lastPassedIdx = -1;
 
-    const updateTimeline = () => {
+    const measureTrack = () => {
       const markers = markerRefs.current.filter(Boolean) as HTMLDivElement[];
       if (markers.length < 2) return;
 
@@ -114,19 +117,22 @@ export default function OurProcessTimeline({
       const firstMarker = markers[0].getBoundingClientRect();
       const lastMarker = markers[markers.length - 1].getBoundingClientRect();
 
-      // Measure exact center-to-center vertical distance
       const firstCenterY = firstMarker.top - containerRect.top + firstMarker.height / 2;
       const lastCenterY = lastMarker.top - containerRect.top + lastMarker.height / 2;
 
-      const totalDistance = lastCenterY - firstCenterY;
+      totalDistance = Math.max(0, lastCenterY - firstCenterY);
       if (totalDistance <= 0) return;
 
       setTrackTop(firstCenterY);
       setTrackHeight(totalDistance);
+    };
 
-      // Trigger point: When a step reaches 62% down the viewport (comfortable focal reading level)
-      // When Step 1 center reaches triggerY -> progress = 0.0
-      // When Step 5 center reaches triggerY -> progress = 1.0 (fully connects into circle 5!)
+    const updateProgress = () => {
+      rafPending = false;
+      const markers = markerRefs.current.filter(Boolean) as HTMLDivElement[];
+      if (markers.length < 2 || totalDistance <= 0) return;
+
+      const firstMarker = markers[0].getBoundingClientRect();
       const triggerY = window.innerHeight * 0.62;
       const firstMarkerCenter = firstMarker.top + firstMarker.height / 2;
 
@@ -134,57 +140,60 @@ export default function OurProcessTimeline({
         0,
         Math.min(1, (triggerY - firstMarkerCenter) / totalDistance)
       );
+      const finalProgress = rawProgress >= 0.985 ? 1 : rawProgress;
 
-      const now = performance.now();
-      const elapsed = lastPaint ? Math.min(64, now - lastPaint) : 16;
-      lastPaint = now;
-
-      if (motion.matches) {
-        smoothProgress = rawProgress;
-      } else {
-        smoothProgress += (rawProgress - smoothProgress) * (1 - Math.exp(-elapsed / 160));
-        if (Math.abs(rawProgress - smoothProgress) < 0.0005) {
-          smoothProgress = rawProgress;
-        }
+      // Direct GPU-composited DOM updates (zero React re-renders, zero layout reflow)
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleY(${finalProgress})`;
+      }
+      if (beadRef.current) {
+        const yPx = finalProgress * totalDistance;
+        beadRef.current.style.transform = `translate3d(-50%, ${yPx}px, 0) translateY(-50%)`;
       }
 
-      // If very close to complete (>= 98.5%), snap to 100% so it hits circle 5 completely
-      const finalProgress = smoothProgress >= 0.985 ? 1 : smoothProgress;
-      setProgressPercent(finalProgress);
+      // Only trigger React state updates when a discrete step threshold is crossed
+      const stepsCount = markers.length - 1;
+      const position = finalProgress * stepsCount;
+      const activeIdx = Math.min(stepsCount, Math.max(0, Math.floor(position + 0.15)));
+      const passedIdx = Math.min(stepsCount, Math.max(0, Math.floor((finalProgress + 0.04) * stepsCount)));
 
-      // Active step index calculation based on arrival at each step threshold
-      const position = finalProgress * (markers.length - 1);
-      const activeIdx = Math.min(
-        markers.length - 1,
-        Math.max(0, Math.floor(position + 0.15))
-      );
-      setActiveStep(activeIdx);
+      if (activeIdx !== lastActiveIdx) {
+        lastActiveIdx = activeIdx;
+        setActiveStep(activeIdx);
+      }
+      if (passedIdx !== lastPassedIdx) {
+        lastPassedIdx = passedIdx;
+        setPassedStep(passedIdx);
+      }
     };
 
-    const handleScrollOrResize = () => {
-      cancelAnimationFrame(animId);
-      animId = requestAnimationFrame(updateTimeline);
+    const scheduleUpdate = () => {
+      if (!rafPending) {
+        rafPending = true;
+        rafId = requestAnimationFrame(updateProgress);
+      }
     };
 
-    // Initial measurement
-    updateTimeline();
-
-    window.addEventListener("scroll", handleScrollOrResize, { passive: true });
-    window.addEventListener("resize", handleScrollOrResize, { passive: true });
-
-    // Smooth animation loop
-    let rafLoop: number;
-    const loop = () => {
-      updateTimeline();
-      rafLoop = requestAnimationFrame(loop);
+    const handleResize = () => {
+      measureTrack();
+      scheduleUpdate();
     };
-    rafLoop = requestAnimationFrame(loop);
+
+    // Initial measurement & sync
+    measureTrack();
+    updateProgress();
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
-      cancelAnimationFrame(animId);
-      cancelAnimationFrame(rafLoop);
-      window.removeEventListener("scroll", handleScrollOrResize);
-      window.removeEventListener("resize", handleScrollOrResize);
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", handleResize);
     };
   }, [steps.length]);
 
@@ -210,16 +219,18 @@ export default function OurProcessTimeline({
           height: trackHeight > 0 ? `${trackHeight}px` : "calc(100% - 140px)",
         }}
       >
-        {/* Active Filling Progress Line */}
+        {/* Active Filling Progress Line (GPU transform: scaleY) */}
         <div
-          className="w-full bg-gradient-to-b from-[#1E63D8] via-[#2563EB] to-[#3B82F6] rounded-full transition-[height] duration-75 ease-out shadow-[0_0_12px_rgba(30,99,216,0.5)]"
-          style={{ height: `${progressPercent * 100}%` }}
+          ref={fillRef}
+          className="w-full h-full bg-gradient-to-b from-[#1E63D8] via-[#2563EB] to-[#3B82F6] rounded-full shadow-[0_0_12px_rgba(30,99,216,0.5)] origin-top will-change-transform"
+          style={{ transform: "scaleY(0)" }}
         />
 
-        {/* Glowing Head Bead following scroll progress */}
+        {/* Glowing Head Bead following scroll progress (GPU translate3d) */}
         <div
-          className="absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#1E63D8] border-2 border-white shadow-[0_0_14px_rgba(30,99,216,0.8)] -translate-y-1/2 pointer-events-none transition-transform duration-75"
-          style={{ top: `${progressPercent * 100}%` }}
+          ref={beadRef}
+          className="absolute top-0 left-1/2 w-3.5 h-3.5 rounded-full bg-[#1E63D8] border-2 border-white shadow-[0_0_14px_rgba(30,99,216,0.8)] pointer-events-none will-change-transform"
+          style={{ transform: "translate3d(-50%, 0px, 0) translateY(-50%)" }}
         />
       </div>
 
@@ -229,9 +240,8 @@ export default function OurProcessTimeline({
       <div className="relative">
         {steps.map((item, idx) => {
           const isRight = idx % 2 === 0; // idx 0 = Right, 1 = Left, 2 = Right, 3 = Left, 4 = Right
-          const stepThreshold = idx / Math.max(1, steps.length - 1);
           // Turn active when the progress line touches or reaches this step
-          const isPassed = progressPercent >= Math.max(0, stepThreshold - 0.04);
+          const isPassed = idx <= passedStep;
           const isCurrent = idx === activeStep;
 
           return (

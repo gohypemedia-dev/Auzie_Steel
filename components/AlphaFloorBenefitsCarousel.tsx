@@ -59,7 +59,7 @@ export default function AlphaFloorBenefitsCarousel({
 
   return (
     <div
-      className="relative w-full max-w-7xl mx-auto py-6 select-none"
+      className="relative w-full py-6 select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -67,7 +67,7 @@ export default function AlphaFloorBenefitsCarousel({
       <button
         onClick={prevSlide}
         aria-label="Previous Benefit"
-        className="absolute left-0 sm:left-1 lg:-left-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+        className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer"
       >
         <svg
           className="w-4 h-4 sm:w-5 sm:h-5 fill-none stroke-current stroke-2"
@@ -85,7 +85,7 @@ export default function AlphaFloorBenefitsCarousel({
       <button
         onClick={nextSlide}
         aria-label="Next Benefit"
-        className="absolute right-0 sm:right-1 lg:-right-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+        className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-[#1E63D8] text-[#0F1114] hover:text-white border border-[#CBD5E1] hover:border-[#1E63D8] flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer"
       >
         <svg
           className="w-4 h-4 sm:w-5 sm:h-5 fill-none stroke-current stroke-2"
@@ -100,7 +100,7 @@ export default function AlphaFloorBenefitsCarousel({
       </button>
 
       {/* 3-Cards Carousel Stage */}
-      <div className="relative overflow-visible px-8 sm:px-12 lg:px-14">
+      <div className="relative overflow-visible px-10 sm:px-14 lg:px-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-7 items-center">
           {visibleCards.map(({ item, originalIndex, position }) => {
             const isCenter = position === "center";

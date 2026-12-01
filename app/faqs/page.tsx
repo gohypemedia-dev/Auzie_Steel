@@ -87,7 +87,7 @@ export default function FaqsPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-block px-7 py-3 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors shadow-md"
+            className="inline-block px-7 py-3 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors"
           >
             CONTACT OUR TEAM
           </Link>

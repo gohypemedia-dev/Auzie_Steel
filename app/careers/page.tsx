@@ -91,7 +91,7 @@ export default function CareersPage() {
               <div className="shrink-0">
                 <Link
                   href="/contact"
-                  className="inline-block px-6 py-3 rounded-xl bg-[#0F1114] hover:bg-[#1E63D8] text-white text-xs font-bold font-label tracking-wider uppercase transition-colors shadow-sm"
+                  className="inline-block px-6 py-3 rounded-xl bg-[#0F1114] hover:bg-[#1E63D8] text-white text-xs font-bold font-label tracking-wider uppercase transition-colors"
                 >
                   APPLY NOW →
                 </Link>

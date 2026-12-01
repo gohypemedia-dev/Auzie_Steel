@@ -65,14 +65,14 @@ export default function SteelFramesPage() {
             sizes="100vw"
             className="object-cover object-center sm:object-bottom select-none"
           />
-          {/* Soft light vignette only at the bottom-left corner so the sunny sky & steel frames stay bright and clear */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent z-[1]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-transparent z-[1]" />
+          {/* Minimal bottom-left vignette so the sunny sky & steel frames stay bright and clear */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-transparent z-[1]" />
         </div>
 
         {/* Foreground Heading (Left Bottom Corner) */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 lg:pb-16 text-white">
-          <div className="max-w-2xl text-left sm:-translate-x-6 md:-translate-x-12 lg:-translate-x-16 xl:-translate-x-20">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 pb-8 sm:pb-12 lg:pb-16 text-white">
+          <div className="max-w-2xl text-left">
             <SplitAnimatedHeading
               align="left"
               headingLevel="h1"
@@ -226,35 +226,46 @@ export default function SteelFramesPage() {
           6. CALL TO ACTION
           =================================================================== */}
       <section className="py-20 sm:py-24 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-[#FAF9F6] text-[#0F1114] rounded-[20px] p-8 sm:p-14 lg:p-18 relative overflow-hidden shadow-lg border border-[#CBD5E1]">
+        <div className="bg-gradient-to-r from-[#1E63D8] via-[#17469B] to-[#0F172A] text-white rounded-[20px] p-8 sm:p-14 lg:p-18 relative overflow-hidden shadow-xl border border-[#3B82F6]/30">
+          {/* Subtle Steel Site Texture */}
+          <Image
+            src="/call-to-enquire-steel-site.jpg"
+            alt=""
+            fill
+            aria-hidden="true"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover opacity-[0.14] mix-blend-luminosity pointer-events-none select-none"
+          />
+
           {/* Subtle Ambient Radial Glow */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#1E63D8]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-16 -left-16 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -right-16 w-96 h-96 bg-[#3B82F6]/20 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
             <SplitAnimatedHeading
               title={
                 <>
-                  Call Today <span className="text-[#1E63D8]">To Enquire</span>
+                  Call Today <span className="text-[#93C5FD]">To Enquire</span>
                 </>
               }
-              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] leading-tight"
+              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[48px] leading-tight !text-white"
               subtitle="We deliver high-quality and innovative solutions for residential projects and are a customer-centric organisation committed to building relationships. Don't hesitate to contact us."
-              subtitleClassName="text-base sm:text-lg text-slate-700 leading-relaxed font-normal"
+              subtitleClassName="text-base sm:text-lg !text-white leading-relaxed font-normal"
             />
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="tel:+61434287537"
-                className="px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-all shadow-xl hover:shadow-blue-500/25 flex items-center gap-2.5 active:scale-95"
+                className="px-8 py-4 rounded-full bg-white hover:bg-blue-50 text-[#0F1114] text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-all flex items-center gap-2.5 active:scale-95"
               >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 fill-current text-[#1E63D8]" viewBox="0 0 24 24">
                   <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
                 </svg>
                 CALL US
               </a>
               <Link
                 href="/contact"
-                className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-all border border-[#CBD5E1] hover:border-[#1E63D8] hover:text-[#1E63D8] shadow-sm"
+                className="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-all border border-white/30 backdrop-blur-sm"
               >
                 REQUEST A QUOTE ONLINE →
               </Link>

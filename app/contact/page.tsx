@@ -37,14 +37,14 @@ export default function ContactPage() {
             sizes="100vw"
             className="object-cover object-center select-none"
           />
-          {/* Subtle cinematic gradient overlays for pristine readability and contrast */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30 z-[1]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent z-[1]" />
+          {/* Light bottom-left vignette for text readability while keeping the banner vivid */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-transparent z-[1]" />
         </div>
 
         {/* Foreground Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white pb-4 sm:pb-8">
-          <div className="max-w-3xl space-y-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 text-white pb-4 sm:pb-8">
+          <div className="max-w-3xl text-left space-y-6">
             <SplitAnimatedHeading
               align="left"
               headingLevel="h1"
@@ -291,7 +291,7 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-xl bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors shadow-lg"
+                    className="w-full py-4 rounded-xl bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors"
                   >
                     Send
                   </button>

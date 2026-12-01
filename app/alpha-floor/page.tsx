@@ -110,7 +110,7 @@ const brochureCards = [
   {
     title: "Steel Joist & Frame Integration",
     subtitle: "Detailed framing layout, span tables, and joist connection specifications.",
-    image: "/hero-steel-frame-3d.jpg",
+    image: "/alpha-floor-steel-home.jpg",
     alt: "Steel Joist and Framing Integration Manual PDF",
     href: "https://ogsteel.nubevest.net/wp-content/uploads/2023/04/ALPHAFLOOR%E2%84%A2%EF%B8%8F-DESIGN-GUIDE-2023-Final_compressed-1.pdf",
   },
@@ -155,13 +155,13 @@ export default function AlphaFloorPage() {
             sizes="100vw"
             className="object-cover object-center lg:object-[center_right] select-none"
           />
-          {/* Focused vignette in bottom-left corner for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1114]/90 via-[#0F1114]/40 to-transparent z-[1]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1114]/85 via-[#0F1114]/30 to-transparent z-[1]" />
+          {/* Light bottom-left vignette for text readability while keeping the banner vivid */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1114]/45 via-[#0F1114]/10 to-transparent z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1114]/35 via-transparent to-transparent z-[1]" />
         </div>
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-10 lg:pb-14">
-          <div className="max-w-3xl text-left space-y-6 sm:-translate-x-4 md:-translate-x-8 lg:-translate-x-12 xl:-translate-x-16">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 pb-6 sm:pb-10 lg:pb-14">
+          <div className="max-w-3xl text-left space-y-6">
             {/* Heading & Subtitle sliding smoothly from left and right */}
             <SplitAnimatedHeading
               align="left"
@@ -242,7 +242,7 @@ export default function AlphaFloorPage() {
           3. BENEFITS — 6 CARDS
           =================================================================== */}
       <section className="py-20 sm:py-24 border-b border-[#CBD5E1]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
           <SplitAnimatedHeading
             title={
               <>
@@ -250,7 +250,7 @@ export default function AlphaFloorPage() {
                 <span className="text-[#1E63D8]">THAT WORKS HARDER</span>
               </>
             }
-            className="max-w-3xl mb-14"
+            className="max-w-3xl mb-14 mx-auto"
           />
 
           {/* 3-Cards Infinite Auto-Play Carousel */}
@@ -339,7 +339,7 @@ export default function AlphaFloorPage() {
                       href={card.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-[#1E63D8] hover:bg-[#1650B5] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors shadow-sm"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-[#1E63D8] hover:bg-[#1650B5] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors"
                     >
                       <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />

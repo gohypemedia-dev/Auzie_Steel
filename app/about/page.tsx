@@ -28,14 +28,14 @@ export default function AboutPage() {
             sizes="100vw"
             className="object-cover object-center select-none"
           />
-          {/* Subtle cinematic gradient overlays for pristine readability and punch */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/30 z-[1]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-transparent z-[1]" />
+          {/* Light bottom-left vignette for text readability while keeping the banner vivid */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-transparent z-[1]" />
         </div>
 
         {/* Foreground Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-          <div className="max-w-3xl space-y-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 text-white">
+          <div className="max-w-3xl text-left space-y-6">
             <SplitAnimatedHeading
               align="left"
               headingLevel="h1"
@@ -109,13 +109,13 @@ export default function AboutPage() {
               <div className="pt-3 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-[0_8px_24px_rgba(30,99,216,0.35)] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
                 >
                   Talk To Our Team
                 </Link>
                 <Link
                   href="/steel-frames"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-[#CBD5E1] shadow-sm hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-[#CBD5E1] hover:-translate-y-0.5"
                 >
                   Explore Steel Frames →
                 </Link>
@@ -124,7 +124,7 @@ export default function AboutPage() {
 
             {/* Right Column: Key Metrics & Feature Visual */}
             <div className="lg:col-span-5">
-              <div className="relative w-full aspect-[4/3] rounded-[20px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-xl">
+              <div className="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-xl">
                 <Image
                   src="/framemac-c89-machine.jpg"
                   alt="Auzie Steel Adelaide manufacturing facility and FrameMac roll-forming equipment"
@@ -135,15 +135,9 @@ export default function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent z-[1]" />
                 <div className="absolute bottom-4 left-4 right-4 z-10 text-white">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1E63D8] text-white text-[11px] font-mono font-bold tracking-wider uppercase mb-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#1E63D8] text-white text-[11px] font-mono font-bold tracking-wider uppercase">
                     Adelaide Facility
                   </div>
-                  <h3 className="font-sans font-bold text-base sm:text-lg leading-snug">
-                    State-of-the-Art Automated Roll-Forming
-                  </h3>
-                  <p className="text-xs text-slate-200 mt-1">
-                    Light gauge steel precision manufacturing direct to local builders.
-                  </p>
                 </div>
               </div>
             </div>
@@ -230,31 +224,49 @@ export default function AboutPage() {
           5. BOTTOM CALL TO ACTION
           =================================================================== */}
       <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-[#FAF9F6] text-[#0F1114] rounded-[20px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-lg border border-[#CBD5E1]">
-          {/* Subtle Ambient Radial Glow */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#1E63D8]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-gradient-to-br from-[#FAF9F6] via-[#EAF1FF] to-[#CFE0FF] text-[#0F1114] rounded-[20px] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-lg border border-[#1E63D8]/20">
+          {/* Galvanized Steel Texture Layer */}
+          <Image
+            src="/galvanized-steel-texture.jpg"
+            alt=""
+            fill
+            aria-hidden="true"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover opacity-[0.08] mix-blend-multiply pointer-events-none select-none"
+          />
 
-          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+          {/* Subtle Architectural Blueprint Grid Texture */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(to_right,rgba(30,99,216,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(30,99,216,0.06)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"
+          />
+
+          {/* Subtle Ambient Radial Glow */}
+          <div className="absolute -top-12 -right-12 w-96 h-96 bg-[#1E63D8]/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -left-12 w-80 h-80 bg-[#3B82F6]/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 max-w-4xl mx-auto space-y-5">
             <SplitAnimatedHeading
               title={
                 <>
-                  Build Lasting Relationships With <span className="text-[#1E63D8]">Auzie Steel</span>
+                  Build Lasting Relationships<br className="hidden sm:inline" />{" "}
+                  With <span className="text-[#1E63D8]">Auzie Steel</span>
                 </>
               }
-              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] leading-tight text-[#0F1114]"
+              titleClassName="text-xl sm:text-3xl md:text-4xl lg:text-[40px] leading-tight text-[#0F1114]"
               subtitle="From approved architectural plans to final site drop-off, our team delivers the precision, efficiency, and budget certainty your projects need."
-              subtitleClassName="text-sm sm:text-base text-slate-600 leading-relaxed font-normal"
+              subtitleClassName="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto"
             />
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5"
+                className="px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
               >
                 REQUEST A PROJECT QUOTE
               </Link>
               <Link
                 href="/steel-frames"
-                className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-[#CBD5E1] hover:border-[#1E63D8] hover:text-[#1E63D8] shadow-sm hover:-translate-y-0.5"
+                className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-[#0F1114] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-[#CBD5E1] hover:border-[#1E63D8] hover:text-[#1E63D8] hover:-translate-y-0.5"
               >
                 VIEW STEEL FRAMES →
               </Link>

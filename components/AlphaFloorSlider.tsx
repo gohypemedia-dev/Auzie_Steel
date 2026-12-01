@@ -12,7 +12,7 @@ const slides = [
     caption: "Residential Ground Floor",
   },
   {
-    src: "/hero-steel-frame-3d.jpg",
+    src: "/alpha-floor-steel-home.jpg",
     alt: "ALPHAFLOOR application — steel frame home with concrete floor panel",
     caption: "Steel Frame Home Build",
   },
@@ -71,7 +71,7 @@ export default function AlphaFloorSlider() {
         <button
           onClick={prev}
           aria-label="Previous slide"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#0F1114] flex items-center justify-center shadow-md transition-all duration-200 hover:scale-105"
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#0F1114] flex items-center justify-center transition-all duration-200 hover:scale-105"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 18l-6-6 6-6" />
@@ -80,7 +80,7 @@ export default function AlphaFloorSlider() {
         <button
           onClick={next}
           aria-label="Next slide"
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#0F1114] flex items-center justify-center shadow-md transition-all duration-200 hover:scale-105"
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#0F1114] flex items-center justify-center transition-all duration-200 hover:scale-105"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 18l6-6-6-6" />

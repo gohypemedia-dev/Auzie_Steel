@@ -72,21 +72,10 @@ export default async function BlogPostPage({ params }: Props) {
             </span>
           </nav>
 
-          {/* Category & Metadata Pill */}
+          {/* Category Pill */}
           <div className="flex flex-wrap items-center gap-3">
             <span className="px-3.5 py-1 rounded-full bg-[#1E63D8] text-white text-xs font-bold font-label tracking-widest uppercase">
               {post.category}
-            </span>
-            <span className="text-xs text-slate-500 font-medium">
-              {post.date}
-            </span>
-            <span className="text-slate-300">•</span>
-            <span className="text-xs text-slate-500 font-medium">
-              {post.readTime}
-            </span>
-            <span className="text-slate-300">•</span>
-            <span className="text-xs text-slate-500 font-medium">
-              Auzie Steel Adelaide
             </span>
           </div>
 
@@ -219,7 +208,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
             <Link
               href="/contact"
-              className="px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-[0_8px_24px_rgba(30,99,216,0.35)] shrink-0"
+              className="px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shrink-0"
             >
               Request A Quote →
             </Link>
@@ -254,10 +243,10 @@ export default async function BlogPostPage({ params }: Props) {
               <Link
                 key={article.id}
                 href={`/blog/${article.slug}`}
-                className="group bg-white rounded-[16px] border border-[#CBD5E1] p-5 sm:p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(15,17,20,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300"
+                className="group bg-white rounded-md border border-[#CBD5E1] p-5 sm:p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(15,17,20,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300"
               >
                 <div>
-                  <div className="relative w-full aspect-[16/10] rounded-[10px] overflow-hidden bg-slate-100 border border-[#CBD5E1]/60 mb-5">
+                  <div className="relative w-full aspect-[16/10] rounded-[4px] overflow-hidden bg-slate-100 border border-[#CBD5E1]/60 mb-5">
                     <Image
                       src={article.image}
                       alt={article.title}
@@ -265,15 +254,9 @@ export default async function BlogPostPage({ params }: Props) {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-[#0F1114]/85 backdrop-blur-sm text-white text-[11px] font-mono font-bold tracking-wider">
+                    <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[4px] bg-[#0F1114]/85 backdrop-blur-sm text-white text-[11px] font-mono font-bold tracking-wider">
                       {article.category}
                     </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-2">
-                    <span>{article.date}</span>
-                    <span>•</span>
-                    <span>{article.readTime}</span>
                   </div>
 
                   <h3 className="font-sans font-medium text-base sm:text-[17px] uppercase tracking-tight text-[#0F1114] group-hover:text-[#1E63D8] transition-colors leading-snug mb-3">
@@ -297,24 +280,24 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
 
       {/* ===================================================================
-          5. BOTTOM CTA BANNER (OFF-WHITE THEME)
+          5. BOTTOM CTA BANNER (BRAND GRADIENT THEME)
           =================================================================== */}
       <section className="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="bg-[#FAF9F6] text-[#0F1114] rounded-[20px] p-8 sm:p-14 lg:p-18 relative overflow-hidden shadow-lg border border-[#CBD5E1]">
+        <div className="bg-gradient-to-br from-[#0F1114] via-[#132642] to-[#1E63D8] text-white rounded-[20px] p-8 sm:p-14 lg:p-18 relative overflow-hidden shadow-lg border border-[#1E63D8]/30">
           {/* Subtle Ambient Radial Glow */}
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#1E63D8]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#3B82F6]/20 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-sans font-medium uppercase tracking-tight leading-tight text-[#0F1114]">
-              Have A Custom Project <span className="text-[#1E63D8]">In Mind</span>?
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-sans font-medium uppercase tracking-tight leading-tight text-white">
+              Have A Custom Project <span className="text-[#60A5FA]">In Mind</span>?
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
               Send your CAD or PDF building plans to our Adelaide engineering team for a detailed estimate for structural steel framing and Alpha Floor panels.
             </p>
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="px-8 py-4 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5"
+                className="px-8 py-4 rounded-full bg-white hover:bg-blue-50 text-[#0F1114] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
               >
                 SUBMIT PLANS FOR ESTIMATE →
               </Link>
