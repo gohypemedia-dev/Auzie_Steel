@@ -25,7 +25,7 @@ export const blogPosts: BlogPost[] = [
     "date": "20 April 2023",
     "readTime": "3 min read",
     "image": "/blog/steel-framing-adelaide.jpg",
-    "excerpt": "The Adelaide region has many attractions that draw people from all over the world. One of these attractions is the light gauge steel framing industry. This industry is a growing se...",
+    "excerpt": "Discover how light gauge steel framing in Adelaide delivers faster, more durable residential and commercial builds engineered for South Australia’s demanding climate.",
     "blocks": [
       {
         "type": "h1",
@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
     "date": "20 April 2023",
     "readTime": "3 min read",
     "image": "/blog/residential-light-gauge-steel-framing.jpg",
-    "excerpt": "Residential Light Gauge steel framing is a construction technique that uses cold formed steel as the primary material of construction. It can be used not only for whole buildings,...",
+    "excerpt": "Residential light gauge steel framing uses cold-formed BlueScope TRUECORE® steel to deliver straight, termite-proof, and non-combustible frames ready for rapid site installation.",
     "blocks": [
       {
         "type": "h1",
@@ -97,7 +97,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "p",
-        "text": "Residential Light Gauge steel framing is a construction technique that uses cold formed steel as the primary material of construction. It can be used not only for whole buildings, but also for roof systems, floor systems, wall systems, roof panels and decks. Cold-formed steel (CFS) has a high strength-to-weight ratio, low weight, easy handling, cost-effectiveness, pest resistance, dimensional stability, and is easily cut into a variety of profiles and sizes. It is also manufactured with very little material waste, not to mention the sustainable nature of the material, whose properties do not change over time."
+        "text": "Residential Light Gauge steel framing is a construction technique that uses cold-formed steel as the primary material of construction. It can be used not only for whole buildings, but also for roof systems, floor systems, wall systems, roof panels and decks. Cold-formed steel (CFS) has a high strength-to-weight ratio, low weight, easy handling, cost-effectiveness, pest resistance, dimensional stability, and is easily cut into a variety of profiles and sizes. It is also manufactured with very little material waste, not to mention the sustainable nature of the material, whose properties do not change over time."
       },
       {
         "type": "h2",
@@ -148,11 +148,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "h2",
-        "text": "Adelaide Smartest and Best Value Light Gauge steel framing Company"
+        "text": "Adelaide Light Gauge Steel Framing Specialists"
       },
       {
         "type": "p",
-        "text": "We strive to do our best and that is why service and professionalism are our priorities. We offer fast and professional service in many areas of Adelaide. Our experienced team offers in-house light and mild steel services, with the advantage of getting the job done faster, allowing you to complete your project faster. Fast follow-up Contact us today for more information."
+        "text": "We strive to deliver exceptional service and professionalism on every build across Adelaide. Our experienced team provides in-house light and mild steel fabrication, helping you complete your project faster and with greater precision. Contact AUZIE STEEL to discuss light gauge steel framing options for your project."
       }
     ],
     "id": "2"
@@ -164,7 +164,7 @@ export const blogPosts: BlogPost[] = [
     "date": "20 April 2023",
     "readTime": "3 min read",
     "image": "/blog/steel-fabrication-adelaide.jpg",
-    "excerpt": "Choosing Steel Fabrication Adelaide to support your upcoming commercial or industrial project is a fundamental step in any business. The strength and reliability of steel make it i...",
+    "excerpt": "Learn how to choose a reliable steel fabricator in Adelaide with computerised CAD/BIM precision, consistent quality, and end-to-end project coordination.",
     "blocks": [
       {
         "type": "p",
@@ -218,11 +218,11 @@ export const blogPosts: BlogPost[] = [
     "date": "20 April 2023",
     "readTime": "3 min read",
     "image": "/blog/residential-steel-construction.jpg",
-    "excerpt": "Auzie Steel offers end-to-end steel frame solutions for all needs of the residential steel construction sector. We use a world-class manufacturing process to build a durable Light...",
+    "excerpt": "AUZIE STEEL provides end-to-end residential steel framing solutions—from ceiling beams and wall frames to roof trusses—engineered for lasting structural stability.",
     "blocks": [
       {
         "type": "p",
-        "text": "Auzie Steel offers end-to-end steel frame solutions for all needs of the residential steel construction sector. We use a world-class manufacturing process to build a durable Light Weight Steel (LGS) frame from Auzie Steel."
+        "text": "AUZIE STEEL offers end-to-end steel frame solutions for all needs of the residential steel construction sector. We use a precision manufacturing process to build durable Light Gauge Steel (LGS) frames."
       },
       {
         "type": "p",
@@ -305,7 +305,7 @@ export const blogPosts: BlogPost[] = [
         "type": "list",
         "tag": "ul",
         "items": [
-          "We are the leading manufacturer of customizable steel frames for the local building industry, based in residential steel construction Adelaide we rely on the latest technologies to produce housing frames made from light gauge steel."
+          "We are a leading manufacturer of customisable steel frames for the local building industry. We manufacture light gauge steel frames for residential projects across Adelaide using the latest CAD/BIM and roll-forming technologies."
         ]
       }
     ],
@@ -318,7 +318,7 @@ export const blogPosts: BlogPost[] = [
     "date": "20 April 2023",
     "readTime": "3 min read",
     "image": "/blog/residential-steel-truss.jpg",
-    "excerpt": "Our residential steel truss is lightweight and built to any design using high-end software and equipment. Our residential steel trusses are manufactured at our Adelaide facility us...",
+    "excerpt": "Our residential steel roof trusses are prefabricated in Adelaide using high-tensile Australian steel, offering lightweight handling, wide clear spans, and non-combustible safety.",
     "blocks": [
       {
         "type": "p",
@@ -359,7 +359,7 @@ export const blogPosts: BlogPost[] = [
         "type": "list",
         "tag": "ul",
         "items": [
-          "LIGHTWEIGHT – Metal’s lightweight formula makes transportation and installation a dream. About half the weight of wood, the steel truss lifted and installed with one hand."
+          "Lightweight – Our lightweight steel roof trusses are designed for efficient transport, handling and installation, subject to their size, weight and the site lifting plan."
         ]
       },
       {
@@ -378,7 +378,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "type": "h3",
-        "text": "Why Choose Auzie Steel Frame"
+        "text": "Why Choose AUZIE STEEL Steel Roof Trusses?"
       },
       {
         "type": "p",
@@ -415,7 +415,7 @@ export const blogPosts: BlogPost[] = [
     "date": "31 March 2023",
     "readTime": "3 min read",
     "image": "/blog/steel-joists-in-adelaide.jpg",
-    "excerpt": "Are you planning to build a new home or commercial building in Adelaide? If so, then you should consider using steel joists in your construction. Steel joists are a popular choice...",
+    "excerpt": "Planning a residential or commercial build in Adelaide? Explore how customisable cold-formed steel joists deliver squeak-free, durable, and cost-effective floor systems.",
     "blocks": [
       {
         "type": "h2",

@@ -57,27 +57,6 @@ export default async function BlogPostPage({ params }: Props) {
           =================================================================== */}
       <section className="relative w-full bg-[#FAF9F6] border-b border-[#CBD5E1] pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto space-y-6">
-          {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs font-medium text-slate-500 uppercase tracking-wider">
-            <Link href="/" className="hover:text-[#1E63D8] transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-[#1E63D8] transition-colors">
-              Blog
-            </Link>
-            <span>/</span>
-            <span className="text-[#1E63D8] truncate max-w-[200px] sm:max-w-none">
-              {post.category}
-            </span>
-          </nav>
-
-          {/* Category Pill */}
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 rounded-full bg-[#1E63D8] text-white text-xs font-bold font-label tracking-widest uppercase">
-              {post.category}
-            </span>
-          </div>
 
           {/* Animated Article Title */}
           <SplitAnimatedHeading

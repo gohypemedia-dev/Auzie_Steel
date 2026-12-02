@@ -271,7 +271,7 @@ export default function IntroSection() {
               className="object-cover object-right-bottom select-none"
             />
             {/* Responsive scrim: on mobile, a subtle gradient preserves the vivid blue sky & steel framing while maintaining crisp text readability; on desktop, clean left-only gradient */}
-            <div className="absolute inset-0 bg-white/85 backdrop-blur-[2px] sm:backdrop-blur-none sm:bg-transparent sm:bg-gradient-to-r sm:from-white sm:via-white/85 sm:to-transparent z-[1] w-full md:w-[68%] lg:w-[58%]" />
+            <div className="absolute inset-0 sm:bg-gradient-to-r sm:from-white sm:via-white/85 sm:to-transparent z-[1] w-full md:w-[68%] lg:w-[58%]" />
           </div>
 
           {/* Foreground Information: Left-Aligned with responsive spacing matching Navbar logo */}
@@ -280,7 +280,7 @@ export default function IntroSection() {
             className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16 flex flex-col justify-center my-auto will-change-transform"
           >
             {/* Left Aligned Content Column with clean vertical rhythm */}
-            <div className="max-w-xl xl:max-w-[620px] text-left bg-white/92 backdrop-blur-sm p-5 rounded-2xl shadow-lg sm:bg-transparent sm:backdrop-blur-none sm:p-0 sm:rounded-none sm:shadow-none">
+            <div className="max-w-xl xl:max-w-[620px] text-left mt-24 sm:mt-0 bg-white/88 backdrop-blur-sm p-5 rounded-2xl shadow-lg sm:bg-transparent sm:backdrop-blur-none sm:p-0 sm:rounded-none sm:shadow-none">
               {/* Main Heading: WHO WE ARE */}
               <h2
                 ref={headingRef}

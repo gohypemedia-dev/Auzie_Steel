@@ -4,6 +4,7 @@ import Link from "next/link";
 import AlphaFloorSlider from "@/components/AlphaFloorSlider";
 import AlphaFloorBenefitsCarousel from "@/components/AlphaFloorBenefitsCarousel";
 import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
+import PdfDownloadButton from "@/components/PdfDownloadButton";
 
 export const metadata: Metadata = {
   title: "ALPHA FLOOR | Auzie Steel — Exclusive Distributor SA & NT",
@@ -105,35 +106,35 @@ const brochureCards = [
     subtitle: "Complete technical & structural specification guide for designers and engineers.",
     image: "/who-we-are-building-crisp.jpg",
     alt: "ALPHAFLOOR Architectural Design and Engineering Guide PDF",
-    href: "/contact?doc=architectural-design-guide",
+    href: "/brochures/alpha-floor-architectural-design-guide.pdf",
   },
   {
     title: "Steel Joist & Frame Integration",
     subtitle: "Detailed framing layout, span tables, and joist connection specifications.",
     image: "/alpha-floor-steel-home.jpg",
     alt: "Steel Joist and Framing Integration Manual PDF",
-    href: "/contact?doc=steel-joist-frame-integration",
+    href: "/brochures/alpha-floor-steel-joist-frame-integration.pdf",
   },
   {
     title: "Acoustic & Vibration Test Report",
     subtitle: "Independent laboratory test results for airborne and impact sound transmission.",
     image: "/Galvanized Steel Frames in Modern Factory.png",
     alt: "Acoustic and Vibration Test Report PDF",
-    href: "/contact?doc=acoustic-vibration-test-report",
+    href: "/brochures/alpha-floor-acoustic-vibration-test-report.pdf",
   },
   {
     title: "Installation & Fastening Manual",
     subtitle: "Contractor handling, screw pattern layouts, tongue-and-groove jointing details.",
     image: "/why-choose-durable-main.jpg",
     alt: "Installation and Fastening Manual PDF",
-    href: "/contact?doc=installation-fastening-manual",
+    href: "/brochures/alpha-floor-installation-fastening-manual.pdf",
   },
   {
     title: "Fire Compliance Certificate",
     subtitle: "AS 1530.4 fire resistance level (FRL) and NCC non-combustibility certification.",
     image: "/what-we-do-fabrications.jpg",
     alt: "Fire Compliance Certificate AS 1530.4 PDF",
-    href: "/contact?doc=fire-compliance-certificate",
+    href: "/brochures/alpha-floor-fire-compliance-certificate.pdf",
   },
 ];
 
@@ -178,15 +179,11 @@ export default function AlphaFloorPage() {
 
             {/* CTA */}
             <div className="pt-2 flex flex-wrap gap-4">
-              <Link
-                href="/contact?doc=alpha-floor-brochure"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
-                </svg>
-                Request Brochure
-              </Link>
+              <PdfDownloadButton
+                href="/brochures/alpha-floor-architectural-design-guide.pdf"
+                label="Download Brochure"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5 cursor-pointer"
+              />
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-white/25 backdrop-blur-md hover:-translate-y-0.5"
@@ -333,17 +330,12 @@ export default function AlphaFloorPage() {
 
                   {/* Dedicated Download Brochure Button */}
                   <div className="pt-4 mt-4 border-t border-slate-100">
-                    <a
+                    <PdfDownloadButton
                       href={card.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-[#1E63D8] hover:bg-[#1650B5] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors"
-                    >
-                      <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 15V3M6 9l6 6 6-6M3 20h18" />
-                      </svg>
-                      <span>DOWNLOAD BROCHURE</span>
-                    </a>
+                      label="DOWNLOAD BROCHURE"
+                      iconClassName="w-3.5 h-3.5 flex-shrink-0"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-[#1E63D8] hover:bg-[#1650B5] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer"
+                    />
                   </div>
                 </div>
               </div>
