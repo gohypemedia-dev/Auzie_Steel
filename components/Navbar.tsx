@@ -85,7 +85,8 @@ export default function Navbar() {
                 alt="AUZIE STEEL - LIGHT GAUGE STEEL"
                 width={200}
                 height={117}
-                priority
+                fetchPriority="high"
+                loading="eager"
                 className="h-14 sm:h-16 md:h-[68px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
               />
             </Link>

@@ -225,7 +225,6 @@ export default function IntroSection() {
                   src="/intro-steel-frame.jpg"
                   alt="Auzie Precision Steel Frame Structure"
                   fill
-                  priority
                   sizes="100vw"
                   className="object-cover object-center select-none"
                 />
@@ -247,7 +246,6 @@ export default function IntroSection() {
                   src="/intro-steel-frame.jpg"
                   alt="Auzie Precision Steel Frame Structure"
                   fill
-                  priority
                   sizes="100vw"
                   className="object-cover object-center select-none"
                 />
@@ -266,7 +264,6 @@ export default function IntroSection() {
               src="/who-we-are-clean-hero.jpg"
               alt="Auzie Steel - Precision Light Gauge Steel Framing"
               fill
-              priority
               sizes="100vw"
               className="object-cover object-right-bottom select-none"
             />

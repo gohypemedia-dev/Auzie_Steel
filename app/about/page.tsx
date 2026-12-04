@@ -24,7 +24,8 @@ export default function AboutPage() {
             src="/about-hero-banner.jpg"
             alt="Auzie Steel Adelaide Headquarters & Automated Light Gauge Steel Manufacturing Facility"
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="100vw"
             className="object-cover object-center select-none"
           />
@@ -129,7 +130,6 @@ export default function AboutPage() {
                   src="/auzie-work/roll-forming.webp"
                   alt="Auzie Steel Adelaide manufacturing facility and FrameMac roll-forming equipment"
                   fill
-                  priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />

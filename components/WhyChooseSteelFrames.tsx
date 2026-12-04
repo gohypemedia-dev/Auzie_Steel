@@ -282,7 +282,6 @@ export default function WhyChooseSteelFrames() {
                     alt={item.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 52vw"
-                    priority={idx === 0}
                     quality={90}
                     className="object-cover object-center will-change-transform"
                   />

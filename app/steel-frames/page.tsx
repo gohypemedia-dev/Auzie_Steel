@@ -61,7 +61,8 @@ export default function SteelFramesPage() {
             src="/Untitled Design.png"
             alt="Steel Frames for Domestic Building Projects - Cold Formed and Hot Rolled Framing"
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="100vw"
             className="object-cover object-center sm:object-bottom select-none"
           />
@@ -100,7 +101,6 @@ export default function SteelFramesPage() {
               alt="Bespoke Domestic Steel Frame Homes - Cold Formed and Hot Rolled Manufacturing Showcase"
               width={1727}
               height={613}
-              priority
               className="w-full h-auto block select-none"
               sizes="(max-width: 1280px) 100vw, 1152px"
             />

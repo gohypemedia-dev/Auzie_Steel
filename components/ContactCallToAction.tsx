@@ -39,7 +39,6 @@ export default function ContactCallToAction() {
               src="/call-to-enquire-steel-site.jpg"
               alt="Auzie Steel Precision Framework Construction Site"
               fill
-              priority
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />

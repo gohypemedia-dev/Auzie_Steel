@@ -434,7 +434,6 @@ export default function WhyChooseSteel() {
                       fill
                       className="object-cover"
                       sizes="440px"
-                      priority
                     />
                   </div>
 
@@ -460,7 +459,6 @@ export default function WhyChooseSteel() {
                       fill
                       className="object-cover"
                       sizes="440px"
-                      priority
                     />
                   </div>
 

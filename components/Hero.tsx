@@ -18,13 +18,38 @@ export default function Hero() {
     if (typeof window === "undefined") return;
     gsap.registerPlugin(ScrollTrigger);
 
+    const video = videoRef.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    }).connection;
+    let isVisible = false;
+    const updateVideo = () => {
+      if (!video) return;
+      if (!isVisible || !motion.matches || connection?.saveData) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) {
+        video.src = "/video/steel-hero.mp4";
+      }
+      void video.play().catch(() => {});
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      updateVideo();
+    });
+    if (video) observer.observe(video);
+    motion.addEventListener("change", updateVideo);
+
     const ctx = gsap.context(() => {
+      if (!motion.matches) return;
       // Initial entrance animations on page load
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       tl.fromTo(
         headingRef.current,
-        { opacity: 0, y: 30 },
+        { y: 20 },
         { opacity: 1, y: 0, duration: 0.8, delay: 0.15 }
       )
         .fromTo(
@@ -55,24 +80,14 @@ export default function Hero() {
         });
       }
 
-      // Pause video when offscreen to preserve GPU memory & maximize scroll smoothness
-      const video = videoRef.current;
-      if (video && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) {
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
-          },
-          { threshold: 0.05 }
-        );
-        observer.observe(video);
-      }
     }, containerRef);
 
-    return () => ctx.revert();
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", updateVideo);
+      video?.pause();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -84,12 +99,12 @@ export default function Hero() {
       {/* Background High-Impact Video (Pure 1:1 Sharp Video, No Blur, No Scrim) */}
       <video
         ref={videoRef}
-        src="/video/latest_video.mp4"
-        autoPlay
+        poster="/video/steel-hero.webp"
         loop
         muted
         playsInline
-        preload="auto"
+        preload="none"
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"
       />
 

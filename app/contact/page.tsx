@@ -33,7 +33,8 @@ export default function ContactPage() {
             src="/contact-hero-banner.jpg"
             alt="Contact Auzie Steel - Adelaide Structural Steel Framing Design & Engineering Facility"
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="100vw"
             className="object-cover object-center select-none"
           />

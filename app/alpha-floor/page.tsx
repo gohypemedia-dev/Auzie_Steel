@@ -152,7 +152,8 @@ export default function AlphaFloorPage() {
             src="/alpha-floor-hero-banner.jpg"
             alt="ALPHA FLOOR - Solid Concrete Floor System over Precision Steel Framing"
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="100vw"
             className="object-cover object-center lg:object-[center_right] select-none"
           />

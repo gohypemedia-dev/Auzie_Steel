@@ -26,7 +26,8 @@ export default function BlogPage() {
             src="/blog-hero-banner.jpg"
             alt="The Auzie Steel Knowledge Hub - Structural Steel Engineering Guides & Industry Insights"
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="100vw"
             className="object-cover object-center select-none"
           />
@@ -70,7 +71,6 @@ export default function BlogPage() {
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover group-hover:scale-105 transition-transform duration-500"
-              priority
             />
             <div className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#1E63D8] text-white text-[11px] font-bold font-label tracking-widest uppercase">
               FEATURED GUIDE

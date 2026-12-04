@@ -318,7 +318,6 @@ export default function WhatWeDo() {
                     fill
                     sizes="100vw"
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    priority
                   />
                 </div>
 

@@ -82,7 +82,8 @@ export default async function BlogPostPage({ params }: Props) {
             src={post.image}
             alt={post.title}
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="(max-width: 1024px) 100vw, 896px"
             className="object-cover select-none"
           />
