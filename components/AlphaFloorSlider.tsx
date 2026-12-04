@@ -12,22 +12,22 @@ const slides = [
     caption: "Residential Ground Floor",
   },
   {
-    src: "/alpha-floor-steel-home.jpg",
+    src: "/auzie-work/custom-frame-site.webp",
     alt: "ALPHAFLOOR application — steel frame home with concrete floor panel",
     caption: "Steel Frame Home Build",
   },
   {
-    src: "/Galvanized Steel Frames in Modern Factory.png",
+    src: "/auzie-work/steel-floor-fabrication.webp",
     alt: "ALPHAFLOOR application — floor panel installation",
     caption: "Floor Panel Installation",
   },
   {
-    src: "/why-choose-durable-main.jpg",
+    src: "/auzie-work/residential-frame-site.webp",
     alt: "ALPHAFLOOR application — completed concrete floor system",
     caption: "Completed Floor System",
   },
   {
-    src: "/what-we-do-fabrications.jpg",
+    src: "/auzie-work/fabrication-facility.webp",
     alt: "ALPHAFLOOR application — manufacturing and fabrication",
     caption: "Manufacturing Precision",
   },

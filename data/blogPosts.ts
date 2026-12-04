@@ -24,7 +24,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Steel Framing",
     "date": "20 April 2023",
     "readTime": "3 min read",
-    "image": "/blog/steel-framing-adelaide.jpg",
+    "image": "/auzie-work/steel-framing-work.webp",
     "excerpt": "Discover how light gauge steel framing in Adelaide delivers faster, more durable residential and commercial builds engineered for South Australia’s demanding climate.",
     "blocks": [
       {
@@ -88,7 +88,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Light Gauge Steel",
     "date": "20 April 2023",
     "readTime": "3 min read",
-    "image": "/blog/residential-light-gauge-steel-framing.jpg",
+    "image": "/auzie-work/residential-frame-site.webp",
     "excerpt": "Residential light gauge steel framing uses cold-formed BlueScope TRUECORE® steel to deliver straight, termite-proof, and non-combustible frames ready for rapid site installation.",
     "blocks": [
       {
@@ -163,7 +163,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Steel Fabrication",
     "date": "20 April 2023",
     "readTime": "3 min read",
-    "image": "/blog/steel-fabrication-adelaide.jpg",
+    "image": "/auzie-work/fabrication-facility.webp",
     "excerpt": "Learn how to choose a reliable steel fabricator in Adelaide with computerised CAD/BIM precision, consistent quality, and end-to-end project coordination.",
     "blocks": [
       {
@@ -217,7 +217,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Construction",
     "date": "20 April 2023",
     "readTime": "3 min read",
-    "image": "/blog/residential-steel-construction.jpg",
+    "image": "/auzie-work/residential-steel-construction.webp",
     "excerpt": "AUZIE STEEL provides end-to-end residential steel framing solutions—from ceiling beams and wall frames to roof trusses—engineered for lasting structural stability.",
     "blocks": [
       {
@@ -317,7 +317,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Steel Trusses",
     "date": "20 April 2023",
     "readTime": "3 min read",
-    "image": "/blog/residential-steel-truss.jpg",
+    "image": "/auzie-work/residential-steel-trusses.webp",
     "excerpt": "Our residential steel roof trusses are prefabricated in Adelaide using high-tensile Australian steel, offering lightweight handling, wide clear spans, and non-combustible safety.",
     "blocks": [
       {
@@ -414,7 +414,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Steel Joists",
     "date": "31 March 2023",
     "readTime": "3 min read",
-    "image": "/blog/steel-joists-in-adelaide.jpg",
+    "image": "/auzie-work/steel-floor-joists.webp",
     "excerpt": "Planning a residential or commercial build in Adelaide? Explore how customisable cold-formed steel joists deliver squeak-free, durable, and cost-effective floor systems.",
     "blocks": [
       {

@@ -24,7 +24,7 @@ const items: WhySteelItem[] = [
     title: "Easy to transport",
     description:
       "Light to carry and easy to install and bolt down with our solutions.",
-    imageSrc: "/why-choose-transport-main.jpg",
+    imageSrc: "/auzie-work/frame-transport.webp",
     imageAlt: "Easy to transport sequenced light gauge steel packs",
     tag: "LOGISTICS & SPEED",
     icon: (
@@ -54,7 +54,7 @@ const items: WhySteelItem[] = [
     title: "Creative and custom designs",
     description:
       "Architects and designers have more flexibility with steel frames due to their durability.",
-    imageSrc: "/why-choose-customisable-main.jpg",
+    imageSrc: "/auzie-work/custom-steel-frame.webp",
     imageAlt: "Creative custom architectural steel framing spans",
     tag: "ARCHITECTURAL FLEXIBILITY",
     icon: (
@@ -69,7 +69,7 @@ const items: WhySteelItem[] = [
     title: "Durable",
     description:
       "Steel frames resist the rot, termite damage and warping that can affect timber frames.",
-    imageSrc: "/why-choose-durable-main.jpg",
+    imageSrc: "/auzie-work/residential-frame-site.webp",
     imageAlt: "Durable, termite-proof TRUECORE® steel",
     tag: "PERMANENT DEFENCE",
     icon: (
@@ -84,7 +84,7 @@ const items: WhySteelItem[] = [
     title: "Fire resistant",
     description:
       "There may be cheaper builder's insurance for houses built with cold-formed steel.",
-    imageSrc: "/why-choose-fire-main.jpg",
+    imageSrc: "/auzie-work/steel-roof-inspection.webp",
     imageAlt: "Non-combustible, fire-resistant steel structure",
     tag: "AS 3959 BAL-FZ COMPLIANT",
     icon: (
@@ -100,7 +100,7 @@ const items: WhySteelItem[] = [
     title: "Recyclable",
     description:
       "Steel can be melted down after use and used for something else afterwards.",
-    imageSrc: "/what-we-do-fabrications.jpg",
+    imageSrc: "/auzie-work/fabrication-facility.webp",
     imageAlt: "100% recyclable environmentally sustainable steel",
     tag: "SUSTAINABLE CIRCULAR STEEL",
     icon: (
@@ -429,7 +429,7 @@ export default function WhyChooseSteel() {
                 <div className="absolute top-0 left-0 w-[360px] sm:w-[400px] xl:w-[440px] h-full flex flex-col justify-between overflow-hidden">
                   <div className="relative w-full h-[74%] overflow-hidden bg-slate-100">
                     <Image
-                      src="/why-choose-customisable-main.jpg"
+                      src="/auzie-work/custom-steel-frame.webp"
                       alt="Auzie Steel Light Gauge Framing"
                       fill
                       className="object-cover"
@@ -455,7 +455,7 @@ export default function WhyChooseSteel() {
                 <div className="absolute top-0 -left-[180px] sm:-left-[200px] xl:-left-[220px] w-[360px] sm:w-[400px] xl:w-[440px] h-full flex flex-col justify-between overflow-hidden">
                   <div className="relative w-full h-[74%] overflow-hidden bg-slate-100">
                     <Image
-                      src="/why-choose-customisable-main.jpg"
+                      src="/auzie-work/custom-steel-frame.webp"
                       alt="Auzie Steel Light Gauge Framing"
                       fill
                       className="object-cover"

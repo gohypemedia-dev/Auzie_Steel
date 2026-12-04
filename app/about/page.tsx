@@ -126,7 +126,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <div className="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-xl">
                 <Image
-                  src="/framemac-c89-machine.jpg"
+                  src="/auzie-work/roll-forming.webp"
                   alt="Auzie Steel Adelaide manufacturing facility and FrameMac roll-forming equipment"
                   fill
                   priority
@@ -164,7 +164,7 @@ export default function AboutPage() {
           <div className="group bg-white rounded-[20px] border border-[#CBD5E1] overflow-hidden shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300 flex flex-col justify-between">
             <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
               <Image
-                src="/built-on-trust-manufacturer-hd.jpg"
+                src="/auzie-work/roll-forming.webp"
                 alt="Auzie Steel Adelaide light gauge steel manufacturing factory"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -188,7 +188,7 @@ export default function AboutPage() {
           <div className="group bg-white rounded-[20px] border border-[#CBD5E1] overflow-hidden shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(30,99,216,0.12)] hover:border-[#1E63D8] transition-all duration-300 flex flex-col justify-between">
             <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
               <Image
-                src="/built-on-trust-delivery-hd.jpg"
+                src="/auzie-work/truss-delivery.webp"
                 alt="Auzie Steel team and direct site logistics delivery in South Australia"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

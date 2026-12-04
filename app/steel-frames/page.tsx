@@ -18,7 +18,7 @@ export default function SteelFramesPage() {
       title: "Steel floor joists",
       description:
         "Engineered for high load-bearing capacity and rigidity. Factory-punched service openings eliminate on-site drilling, giving trades fast pass-through for plumbing and electrical services while providing squeak-free underfoot performance.",
-      image: "/why-choose-durable-main.jpg",
+      image: "/auzie-work/residential-frame-site.webp",
       points: [
         "Rigid, squeak-free floor systems",
         "Factory-punched service conduits",
@@ -160,7 +160,7 @@ export default function SteelFramesPage() {
           <div className="lg:col-span-6">
             <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-xl group">
               <Image
-                src="/framemac-c89-machine.jpg"
+                src="/auzie-work/roll-forming.webp"
                 alt="State-of-the-art FrameMac C89 automated roll-forming steel framing machine in Auzie Steel factory"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
