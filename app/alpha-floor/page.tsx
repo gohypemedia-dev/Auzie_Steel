@@ -242,11 +242,12 @@ export default function AlphaFloorPage() {
           <SplitAnimatedHeading
             title={
               <>
-                THE CONCRETE FLOOR SYSTEM{" "}
-                <span className="text-[#1E63D8]">THAT WORKS HARDER</span>
+                Benefits of{" "}
+                <span className="text-[#1E63D8]">ALPHA FLOOR</span>
               </>
             }
             className="max-w-3xl mb-14 mx-auto"
+            titleClassName="normal-case"
           />
 
           {/* 3-Cards Infinite Auto-Play Carousel */}
