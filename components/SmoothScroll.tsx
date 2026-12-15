@@ -23,12 +23,14 @@ export default function SmoothScroll() {
     if (prefersReducedMotion) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // 2. High-Performance Butter-Smooth Lenis configuration
+    // 2. Ultra-Silky Exponential Ease-Out Lenis configuration
     const lenis = new Lenis({
-      lerp: 0.075,
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       wheelMultiplier: 0.9,
-      touchMultiplier: 1.6,
+      touchMultiplier: 1.5,
       smoothWheel: true,
       autoResize: true,
     });
