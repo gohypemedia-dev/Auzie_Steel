@@ -4,7 +4,6 @@ import Link from "next/link";
 import AlphaFloorSlider from "@/components/AlphaFloorSlider";
 import AlphaFloorBenefitsCarousel from "@/components/AlphaFloorBenefitsCarousel";
 import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
-import PdfDownloadButton from "@/components/PdfDownloadButton";
 
 export const metadata: Metadata = {
   title: "ALPHA FLOOR | Auzie Steel — Exclusive Distributor SA & NT",
@@ -100,41 +99,50 @@ const benefits = [
   },
 ];
 
+const downloadPackage = "/AUZIE_Steel_Download_Card_Package/AUZIE_Steel_Download_Card_Package";
+
 const brochureCards = [
   {
     title: "Architectural Design Guide",
-    subtitle: "Complete technical & structural specification guide for designers and engineers.",
+    subtitle: "Technical and structural design information for architects, designers and engineers.",
     image: "/who-we-are-building-crisp.jpg",
-    alt: "ALPHAFLOOR Architectural Design and Engineering Guide PDF",
-    href: "/brochures/alpha-floor-architectural-design-guide.pdf",
+    href: downloadPackage + "/01_Architectural_Design_Guide/01_ALPHAFLOOR_Design_Guide_2025.pdf",
+    label: "DOWNLOAD BROCHURE",
   },
   {
     title: "Steel Joist & Frame Integration",
-    subtitle: "Detailed framing layout, span tables, and joist connection specifications.",
+    subtitle: "Panel load capacities, joist spacing, steel frame connections and construction details.",
     image: "/auzie-work/custom-frame-site.webp",
-    alt: "Steel Joist and Framing Integration Manual PDF",
-    href: "/brochures/alpha-floor-steel-joist-frame-integration.pdf",
+    href: downloadPackage + "/02_Steel_Joist_and_Frame_Integration/02_ALPHAFLOOR_Steel_Joist_and_Frame_Integration_Extract.pdf",
+    label: "DOWNLOAD BROCHURE",
   },
   {
-    title: "Acoustic & Vibration Test Report",
-    subtitle: "Independent laboratory test results for airborne and impact sound transmission.",
+    title: "Acoustic Performance Guide",
+    subtitle: "Manufacturer-published airborne and impact sound insulation performance comparisons.",
     image: "/auzie-work/steel-floor-fabrication.webp",
-    alt: "Acoustic and Vibration Test Report PDF",
-    href: "/brochures/alpha-floor-acoustic-vibration-test-report.pdf",
+    href: downloadPackage + "/03_Acoustic_Performance_Guide/03_ALPHAFLOOR_Acoustic_Performance_Extract.pdf",
+    label: "DOWNLOAD BROCHURE",
   },
   {
     title: "Installation & Fastening Manual",
-    subtitle: "Contractor handling, screw pattern layouts, tongue-and-groove jointing details.",
+    subtitle: "Installation procedures, fastening specifications, panel jointing and construction details.",
     image: "/auzie-work/residential-frame-site.webp",
-    alt: "Installation and Fastening Manual PDF",
-    href: "/brochures/alpha-floor-installation-fastening-manual.pdf",
+    href: downloadPackage + "/04_Installation_and_Fastening_Manual/04_ALPHAFLOOR_Technical_and_Installation_Manual_2026.pdf",
+    label: "DOWNLOAD BROCHURE",
   },
   {
-    title: "Fire Compliance Certificate",
-    subtitle: "AS 1530.4 fire resistance level (FRL) and NCC non-combustibility certification.",
+    title: "Fire & Bushfire Performance",
+    subtitle: "Manufacturer-published information regarding non-combustibility and bushfire attack level (BAL) performance.",
     image: "/auzie-work/fabrication-facility.webp",
-    alt: "Fire Compliance Certificate AS 1530.4 PDF",
-    href: "/brochures/alpha-floor-fire-compliance-certificate.pdf",
+    href: downloadPackage + "/05_Fire_and_Bushfire_Performance/05_ALPHAFLOOR_Fire_and_Bushfire_Performance_Extract.pdf",
+    label: "DOWNLOAD BROCHURE",
+  },
+  {
+    title: "Safety Data Sheet (SDS)",
+    subtitle: "Manufacturer-issued product safety information, including material composition, hazard identification, safe handling, storage, exposure controls and PPE requirements.",
+    image: "/auzie-work/roll-forming.webp",
+    href: downloadPackage + "/06_Safety_Data_Sheet_SDS/XCEM-ALPHAFLOOR-SDS-30032021.pdf",
+    label: "DOWNLOAD SDS",
   },
 ];
 
@@ -180,11 +188,12 @@ export default function AlphaFloorPage() {
 
             {/* CTA */}
             <div className="pt-2 flex flex-wrap gap-4">
-              <PdfDownloadButton
-                href="/brochures/alpha-floor-architectural-design-guide.pdf"
-                label="Download Brochure"
+              <a
+                href="#brochures"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:-translate-y-0.5 cursor-pointer"
-              />
+              >
+                View brochure
+              </a>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all border border-white/25 backdrop-blur-md hover:-translate-y-0.5"
@@ -276,10 +285,7 @@ export default function AlphaFloorPage() {
         </div>
       </section>
 
-      {/* ===================================================================
-          5. DOWNLOAD BROCHURE — 5 INTERACTIVE CARDS
-          =================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#323232] border-b border-[#404040]">
+      <section id="brochures" className="scroll-mt-28 py-20 sm:py-24 bg-[#323232] border-b border-[#404040]">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
           <SplitAnimatedHeading
             title={
@@ -288,30 +294,31 @@ export default function AlphaFloorPage() {
                 <span className="text-[#3B82F6]">FROM HERE</span>
               </>
             }
-            titleClassName="whitespace-nowrap text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] !text-white"
+            titleClassName="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] !text-white"
             className="max-w-5xl mb-12 mx-auto"
           />
 
           {/* 5 Interactive Cards Grid - End to End */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5">
-            {brochureCards.map((card, index) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 lg:gap-5">
+            {brochureCards.map((card) => (
               <div
-                key={index}
+                key={card.title}
                 className="group relative bg-white rounded-lg border border-white/10 hover:border-[#3B82F6] shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
               >
                 {/* Image with Prominent PDF Document Badge */}
                 <div className="relative w-full aspect-[16/11] overflow-hidden bg-slate-100">
                   <Image
                     src={card.image}
-                    alt={card.alt}
+                    alt=""
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
+                    sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 33vw, 17vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* PDF Document Visual Badge */}
                   <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#1E63D8] text-white text-[10px] font-bold tracking-wider uppercase shadow-md">
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM8 13.5A1.5 1.5 0 0 1 9.5 12h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-1zm4.5 0a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1z"/>
+                    <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <path d="M14 2v6h6M8 13h8m-8 4h8" />
                     </svg>
                     <span>PDF</span>
                   </div>
@@ -332,12 +339,17 @@ export default function AlphaFloorPage() {
 
                   {/* Dedicated Download Brochure Button */}
                   <div className="pt-4 mt-4 border-t border-slate-100">
-                    <PdfDownloadButton
+                    <a
                       href={card.href}
-                      label="DOWNLOAD BROCHURE"
-                      iconClassName="w-3.5 h-3.5 flex-shrink-0"
-                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-[#1E63D8] hover:bg-[#1650B5] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer"
-                    />
+                      download
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-[#1E63D8] hover:bg-[#1650B5] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors"
+                    >
+                      <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 15V3m-6 6 6 6 6-6M3 20h18" />
+                      </svg>
+                      {card.label}
+                      <span className="sr-only"> for {card.title}</span>
+                    </a>
                   </div>
                 </div>
               </div>

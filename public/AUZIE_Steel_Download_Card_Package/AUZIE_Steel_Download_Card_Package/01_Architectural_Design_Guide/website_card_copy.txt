@@ -1,0 +1,19 @@
+AUZIE STEEL WEBSITE DOWNLOAD CARD COPY
+====================================
+
+Folder / Card Name:
+01_Architectural_Design_Guide
+
+Card Title:
+Architectural Design Guide
+
+Card Description:
+Technical and structural design information for architects, designers and engineers.
+
+Button Text:
+DOWNLOAD BROCHURE
+
+Notes:
+- This folder contains the PDF file intended for this card.
+- The PNG file in this folder is a MOCKUP ONLY for internal review and should not be uploaded to the website.
+- Keep final website styling consistent with the live AUZIE Steel website.

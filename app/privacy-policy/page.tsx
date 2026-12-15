@@ -1,3 +1,4 @@
+import { contactEmail } from "@/data/contactDetails";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -88,8 +89,8 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 Email:{" "}
-                <a href="mailto:auziesteel@gmail.com" className="text-[#1E63D8] hover:underline font-medium">
-                  auziesteel@gmail.com
+                <a href={`mailto:${contactEmail}`} className="text-[#1E63D8] hover:underline font-medium">
+                  {contactEmail}
                 </a>
               </p>
             </div>

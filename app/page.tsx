@@ -7,7 +7,6 @@ import WhyChooseSteelFrames from "@/components/WhyChooseSteelFrames";
 import WhyChooseSteel from "@/components/WhyChooseSteel";
 import BuiltOnTrust from "@/components/BuiltOnTrust";
 import IndustriesAtWork from "@/components/IndustriesAtWork";
-import TestimonialBlockquote from "@/components/TestimonialBlockquote";
 import ContactCallToAction from "@/components/ContactCallToAction";
 
 export default function Home() {
@@ -39,9 +38,6 @@ export default function Home() {
 
       {/* 7. Industries at Work (6-Industry Cards Grid) */}
       <IndustriesAtWork />
-
-      {/* 8. Full-Width Builder Testimonial Blockquote */}
-      <TestimonialBlockquote />
 
       {/* 9. Call To Action & Contact Section (Split Card Design directly above footer) */}
       <ContactCallToAction />

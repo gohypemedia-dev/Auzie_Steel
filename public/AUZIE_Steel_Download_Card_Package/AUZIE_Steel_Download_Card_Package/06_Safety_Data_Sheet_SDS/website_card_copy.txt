@@ -1,0 +1,19 @@
+AUZIE STEEL WEBSITE DOWNLOAD CARD COPY
+====================================
+
+Folder / Card Name:
+06_Safety_Data_Sheet_SDS
+
+Card Title:
+Safety Data Sheet (SDS)
+
+Card Description:
+Manufacturer-issued product safety information, including material composition, hazard identification, safe handling, storage, exposure controls and PPE requirements.
+
+Button Text:
+DOWNLOAD SDS
+
+Notes:
+- This folder contains the PDF file intended for this card.
+- The PNG file in this folder is a MOCKUP ONLY for internal review and should not be uploaded to the website.
+- Keep final website styling consistent with the live AUZIE Steel website.

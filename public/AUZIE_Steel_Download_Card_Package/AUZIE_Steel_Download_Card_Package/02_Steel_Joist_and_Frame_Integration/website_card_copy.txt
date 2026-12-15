@@ -1,0 +1,19 @@
+AUZIE STEEL WEBSITE DOWNLOAD CARD COPY
+====================================
+
+Folder / Card Name:
+02_Steel_Joist_and_Frame_Integration
+
+Card Title:
+Steel Joist & Frame Integration
+
+Card Description:
+Panel load capacities, joist spacing, steel frame connections and construction details.
+
+Button Text:
+DOWNLOAD BROCHURE
+
+Notes:
+- This folder contains the PDF file intended for this card.
+- The PNG file in this folder is a MOCKUP ONLY for internal review and should not be uploaded to the website.
+- Keep final website styling consistent with the live AUZIE Steel website.

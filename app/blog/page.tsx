@@ -23,7 +23,7 @@ export default function BlogPage() {
         {/* Background Banner Image (Unique to Blog Page) */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/blog-hero-banner.jpg"
+            src="/blog-hero-banner-retouched.jpg"
             alt="The Auzie Steel Knowledge Hub - Structural Steel Engineering Guides & Industry Insights"
             fill
             fetchPriority="high"

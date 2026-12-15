@@ -2,29 +2,69 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { contactEmail, contactEmailDraft } from "@/data/contactDetails";
 
 export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail) {
-      setNewsletterSubmitted(true);
-    }
+    window.location.href = contactEmailDraft(
+      "Newsletter subscription request",
+      `Please subscribe ${newsletterEmail} to Auzie Steel updates. I agree to receive marketing emails from Auzie Steel.`,
+    );
   };
 
   return (
     <footer className="w-full flex flex-col font-sans select-none overflow-visible">
+      <section aria-labelledby="newsletter-heading" className="relative z-10 w-full bg-[#f3f3f3] px-4 text-[#111111] sm:px-6 lg:px-10 xl:px-12 2xl:px-16">
+        <div className="grid items-start gap-4 border-b border-[#b8b6b3] py-10 sm:py-12 xl:grid-cols-[1fr_1fr_1.65fr] xl:gap-8 xl:px-8 xl:py-14 2xl:gap-10 2xl:px-12 2xl:py-16">
+          <h2 id="newsletter-heading" className="text-lg font-extrabold uppercase tracking-[0.14em] xl:mt-3 xl:border-l xl:border-[#111111] xl:pl-5 2xl:text-xl">
+            Join our newsletter
+          </h2>
+          <p className="max-w-md text-base leading-relaxed xl:mt-1 xl:border-l xl:border-[#b8b6b3] xl:pl-7 2xl:pl-9">
+            Get engineering insights and project updates from Auzie Steel.
+          </p>
+          <form onSubmit={handleNewsletterSubmit} className="min-w-0">
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+              <input
+                id="newsletter-email"
+                type="email"
+                autoComplete="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="min-w-0 flex-1 rounded-full border border-[#b8b6b3] bg-transparent px-6 py-4 text-base placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              />
+              <button
+                type="submit"
+                aria-describedby="newsletter-subscribe-help"
+                className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-5 rounded-full bg-[#111111] px-8 py-4 font-bold text-white transition-colors hover:bg-[#333333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              >
+                Subscribe <span aria-hidden="true" className="text-xl leading-none">→</span>
+              </button>
+            </div>
+            <label className="mt-4 flex cursor-pointer items-start gap-2.5 font-sans! text-sm leading-5 normal-case! tracking-normal! sm:text-base">
+              <input type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[#1E63D8]" />
+              <span>I agree to receive marketing emails from Auzie Steel.</span>
+            </label>
+            <p id="newsletter-subscribe-help" className="mt-2 text-xs text-slate-600">
+              Send the draft from your email app to subscribe.
+            </p>
+          </form>
+        </div>
+      </section>
+
       {/* =====================================================================
           MAIN FOOTER: ELECTRIC BLUE (#3168ff)
           ===================================================================== */}
       <section className="relative z-10 w-full bg-[#3168ff] text-white pt-14 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 overflow-hidden">
         {/* Aligned with Navbar Logo Guideline across all breakpoints */}
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16">
-          {/* Top Row: Auzie Steel Brand Header on Left, Newsletter Form on Right */}
-          <div className="mb-10 sm:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 sm:gap-10">
-            {/* Left: Brand Identity */}
+          {/* Auzie Steel brand header */}
+          <div className="mb-10 sm:mb-14">
             <div className="flex flex-col justify-center max-w-lg">
               <Link href="/" className="inline-block group">
                 <span className="text-3xl sm:text-4xl lg:text-[44px] font-sans font-medium tracking-tight text-white uppercase block leading-none">
@@ -38,49 +78,9 @@ export default function Footer() {
                 We are the builder&apos;s choice in steel framing. Precision light gauge steel engineered for residential and commercial builds across Australia.
               </p>
             </div>
-
-            {/* Right: Newsletter Subscription */}
-            <div className="w-full lg:max-w-md xl:max-w-lg">
-              <span className="block text-[11px] font-mono font-bold tracking-widest text-white/80 uppercase mb-1.5">
-                NEWSLETTER
-              </span>
-              <h4 className="text-base sm:text-lg font-sans font-medium text-white tracking-tight leading-snug mb-2.5">
-                Subscribe for engineering insights &amp; project updates.
-              </h4>
-
-              {newsletterSubmitted ? (
-                <div className="px-5 py-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs sm:text-sm font-medium">
-                  ✓ Thank you for subscribing to Auzie Steel updates!
-                </div>
-              ) : (
-                <form
-                  onSubmit={handleNewsletterSubmit}
-                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
-                >
-                  <input
-                    type="email"
-                    required
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    className="flex-1 px-4 sm:px-5 py-3 rounded-full bg-white/15 hover:bg-white/20 focus:bg-white/25 border border-white/30 focus:border-white text-white placeholder:text-white/60 text-xs sm:text-sm outline-none backdrop-blur-sm transition-all"
-                  />
-                  <button
-                    type="submit"
-                    className="px-6 sm:px-7 py-3 rounded-full bg-white text-[#1E63D8] hover:bg-blue-50 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md shrink-0 cursor-pointer active:scale-95"
-                  >
-                    SUBSCRIBE
-                  </button>
-                </form>
-              )}
-
-              <span className="block text-[11px] text-white/65 mt-2">
-                No spam. Unsubscribe anytime.
-              </span>
-            </div>
           </div>
 
-          {/* 5 Clean Columns Grid (Underneath the Brand Header & Newsletter) */}
+          {/* 5 Clean Columns Grid (Underneath the Brand Header) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8 xl:gap-12 pt-2">
             {/* Column 1: Systems */}
             <div className="space-y-3.5">
@@ -165,10 +165,10 @@ export default function Footer() {
                     Email
                   </span>
                   <a
-                    href="mailto:auziesteel@gmail.com"
+                    href={`mailto:${contactEmail}`}
                     className="hover:underline text-white block break-all font-medium"
                   >
-                    auziesteel@gmail.com
+                    {contactEmail}
                   </a>
                 </div>
 
@@ -338,7 +338,7 @@ export default function Footer() {
         </div>
 
         {/* ===================================================================
-            5. DIVIDER & BOTTOM ROW (Exact Copyright, Credits & Social Media)
+            5. DIVIDER & BOTTOM ROW
             =================================================================== */}
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-16">
           <div className="w-full h-px bg-white/20 mb-6 sm:mb-8" />
@@ -353,6 +353,10 @@ export default function Footer() {
 
               <span className="hidden md:inline text-white/40">|</span>
 
+              <span>ABN 70 704 337 637</span>
+              <span>ACN 704 337 637</span>
+              <span>Imagery is illustrative.</span>
+
               {/* Website Credits */}
               <span className="text-white/85">
                 Website by <strong className="text-white font-semibold">Go Hype Media</strong>
@@ -360,22 +364,8 @@ export default function Footer() {
 
               <span className="hidden md:inline text-white/40">|</span>
 
-              {/* Pipe Separated Legal Links */}
+              {/* Contact Link */}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-white/80">
-                <Link
-                  href="/privacy-policy"
-                  className="hover:underline hover:text-white transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                <span className="text-white/40">|</span>
-                <Link
-                  href="/terms-and-conditions"
-                  className="hover:underline hover:text-white transition-colors"
-                >
-                  Terms &amp; Conditions
-                </Link>
-                <span className="text-white/40">|</span>
                 <Link
                   href="/contact"
                   className="hover:underline hover:text-white transition-colors"
@@ -385,47 +375,6 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Right: Circular Social Media Icons (Facebook, Instagram, LinkedIn) */}
-            <div className="flex items-center gap-3 shrink-0 self-start sm:self-auto pt-2 sm:pt-0">
-              {/* Facebook */}
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-8 h-8 rounded-full border border-white/80 hover:bg-white hover:text-[#3168ff] text-white flex items-center justify-center transition-colors shadow-sm"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-                </svg>
-              </a>
-
-              {/* Instagram */}
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-8 h-8 rounded-full border border-white/80 hover:bg-white hover:text-[#3168ff] text-white flex items-center justify-center transition-colors shadow-sm"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                </svg>
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full border border-white/80 hover:bg-white hover:text-[#3168ff] text-white flex items-center justify-center transition-colors shadow-sm"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c-.92 0-1.66-.74-1.66-1.66 0-.92.74-1.66 1.66-1.66.92 0 1.66.74 1.66 1.66 0 .92-.74 1.66-1.66 1.66m1.39 9.74v-8.37H5.07v8.37h2.78z" />
-                </svg>
-              </a>
-            </div>
           </div>
         </div>
       </section>

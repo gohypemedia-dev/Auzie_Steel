@@ -14,7 +14,8 @@ const faqs = [
   },
   {
     q: "What warranty comes with Auzie Steel frames?",
-    a: "Auzie Steel exclusively manufactures from genuine Australian BlueScope TRUECORE® steel. When installed in accordance with BlueScope guidelines, residential structural framing is backed by an eligible warranty of up to 50 years.",
+    a: "Auzie Steel exclusively manufactures from genuine Australian BlueScope TRUECORE® steel. BlueScope offers warranties on eligible residential applications. Coverage and duration depend on the framing system and project eligibility.",
+    warrantyUrl: "https://truecore.com.au/for-your-home/warranty-info",
   },
   {
     q: "Are steel frames certified for bushfire zones (BAL ratings)?",
@@ -72,6 +73,11 @@ export default function FaqsPage() {
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed pl-7 font-normal">
                 {faq.a}
+                {"warrantyUrl" in faq && (
+                  <a href={faq.warrantyUrl} className="mt-2 block font-medium text-[#1E63D8] underline">
+                    View BlueScope TRUECORE? warranty details
+                  </a>
+                )}
               </p>
             </div>
           ))}

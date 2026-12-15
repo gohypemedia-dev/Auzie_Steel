@@ -3,10 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { contactEmailDraft } from "@/data/contactDetails";
 
 export default function ContactCallToAction() {
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [attachedFile, setAttachedFile] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -17,7 +16,14 @@ export default function ContactCallToAction() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    const body = [
+      `Name: ${formData.firstName} ${formData.lastName}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone}`,
+      "",
+      formData.message,
+    ].join("\r\n");
+    window.location.href = contactEmailDraft("Project enquiry", body);
   };
 
   return (
@@ -37,7 +43,7 @@ export default function ContactCallToAction() {
           <div className="lg:col-span-5 relative min-h-[220px] sm:min-h-[340px] lg:min-h-[600px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[#CBD5E1] bg-slate-900 group">
             <Image
               src="/call-to-enquire-steel-site.jpg"
-              alt="Auzie Steel Precision Framework Construction Site"
+              alt="Illustration of a steel framing site"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -88,118 +94,90 @@ export default function ContactCallToAction() {
               {/* Minimalist Contact Form (Matching Reference Input Lines) */}
               <div className="pt-4 border-t border-slate-100">
                 <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
-                  OR SEND A QUICK PROJECT MESSAGE:
+                  For plans or drawings, add them to the email draft before sending.
                 </p>
 
-                {formSubmitted ? (
-                  <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
-                    ✓ Thank you! Your enquiry has been received. Our estimating team will be in touch shortly.
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                          FIRST NAME
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.firstName}
-                          onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                          placeholder="Your first name"
-                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                          LAST NAME
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.lastName}
-                          onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                          placeholder="Your last name"
-                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1">
-                        <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                          EMAIL ADDRESS
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="name@company.com.au"
-                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                          PHONE NUMBER
-                        </label>
-                        <input
-                          type="tel"
-                          required
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="0400 000 000"
-                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                        />
-                      </div>
-                    </div>
-
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
                       <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                        PROJECT MESSAGE / REQUIREMENTS
+                        FIRST NAME
                       </label>
                       <input
                         type="text"
-                        value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Residential framing, Alpha Floor, roof trusses, or timeframe..."
+                        required
+                        value={formData.firstName}
+                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                        placeholder="Your first name"
                         className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
                       />
                     </div>
-
-                    {/* Plan Upload (PDF, DWG, DXF) */}
-                    <label className="block border-2 border-dashed border-[#CBD5E1] hover:border-[#1E63D8] rounded-xl p-4 text-center cursor-pointer transition-colors bg-slate-50/70">
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                        LAST NAME
+                      </label>
                       <input
-                        type="file"
-                        accept=".pdf,.dwg,.dxf"
-                        className="hidden"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          setAttachedFile(file ? file.name : null);
-                        }}
+                        type="text"
+                        required
+                        value={formData.lastName}
+                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                        placeholder="Your last name"
+                        className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
                       />
-                      <svg className="w-6 h-6 mx-auto text-slate-400 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                      </svg>
-                      <span className="text-xs font-semibold text-[#0F1114] block">
-                        {attachedFile ? `Attached: ${attachedFile}` : "Attach Architectural Plans (PDF, DWG, DXF)"}
-                      </span>
-                      <span className="text-[11px] text-slate-500 block mt-0.5">
-                        Click to browse or drag files here (maximum 50 MB)
-                      </span>
-                    </label>
-
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white font-bold font-label text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
-                      >
-                        <span>SUBMIT MESSAGE</span>
-                      </button>
                     </div>
-                  </form>
-                )}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                        EMAIL ADDRESS
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="name@company.com.au"
+                        className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                        PHONE NUMBER
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="0400 000 000"
+                        className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                      PROJECT MESSAGE / REQUIREMENTS
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Residential framing, Alpha Floor, roof trusses, or timeframe..."
+                      className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
+                    />
+                  </div>
+
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white font-bold font-label text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                    >
+                      <span>OPEN EMAIL DRAFT</span>
+                    </button>
+                  </div>
+                </form>
               </div>
 
             </div>

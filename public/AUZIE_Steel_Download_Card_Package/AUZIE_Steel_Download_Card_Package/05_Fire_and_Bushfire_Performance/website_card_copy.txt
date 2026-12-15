@@ -1,0 +1,19 @@
+AUZIE STEEL WEBSITE DOWNLOAD CARD COPY
+====================================
+
+Folder / Card Name:
+05_Fire_and_Bushfire_Performance
+
+Card Title:
+Fire & Bushfire Performance
+
+Card Description:
+Manufacturer-published information regarding non-combustibility and bushfire attack level (BAL) performance.
+
+Button Text:
+DOWNLOAD BROCHURE
+
+Notes:
+- This folder contains the PDF file intended for this card.
+- The PNG file in this folder is a MOCKUP ONLY for internal review and should not be uploaded to the website.
+- Keep final website styling consistent with the live AUZIE Steel website.

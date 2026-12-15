@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { contactEmail, contactEmailDraft } from "@/data/contactDetails";
 import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -18,7 +17,15 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    const body = [
+      `Name: ${formData.firstName} ${formData.lastName}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone}`,
+      `Framing system: ${formData.projectType}`,
+      "",
+      formData.message,
+    ].join("\r\n");
+    window.location.href = contactEmailDraft("Framing estimate request", body);
   };
 
   return (
@@ -55,7 +62,7 @@ export default function ContactPage() {
                 </>
               }
               titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px] font-sans font-medium tracking-tight text-white uppercase leading-[1.14] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
-              subtitle="Speak directly with our Adelaide structural engineering team, upload your plans for an obligation-free framing estimate, or visit our manufacturing facility."
+              subtitle="Speak directly with our Adelaide structural engineering team, email your plans for an obligation-free framing estimate, or visit our manufacturing facility."
               subtitleClassName="text-xs sm:text-sm md:text-base font-normal text-white tracking-wide leading-relaxed max-w-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mt-3 sm:mt-4"
             />
           </div>
@@ -95,7 +102,7 @@ export default function ContactPage() {
                     <a href="tel:+61434287537" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors">
                       +61 434 287 537
                     </a>
-                    <span className="text-xs text-slate-500 block mt-0.5">Mon–Fri, 7 am to 5 pm (Adelaide time)</span>
+                    <span className="text-xs text-slate-500 block mt-0.5">9am-5pm</span>
                   </div>
                 </div>
 
@@ -107,8 +114,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-xs font-semibold uppercase text-slate-500 block">Email Quotes &amp; Plans</span>
-                    <a href="mailto:auziesteel@gmail.com" className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors block">
-                      auziesteel@gmail.com
+                    <a href={`mailto:${contactEmail}`} className="text-base font-bold text-[#0F1114] hover:text-[#1E63D8] transition-colors block">
+                      {contactEmail}
                     </a>
                     <span className="text-xs text-slate-500 block mt-0.5">Rapid 24–48 hour turnaround</span>
                   </div>
@@ -150,7 +157,7 @@ export default function ContactPage() {
             <div className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-slate-100 border border-[#CBD5E1] shadow-sm">
               <Image
                 src="/who-we-are-building-crisp.jpg"
-                alt="Auzie Steel Adelaide Office and Operations"
+                alt="Illustration of a steel fabrication facility"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
@@ -161,143 +168,110 @@ export default function ContactPage() {
           {/* Right Column: High-Conversion Quote & Plan Submission Form */}
           <div className="lg:col-span-7">
             <div className="bg-white rounded-[16px] border border-[#CBD5E1] p-7 sm:p-10 md:p-12 shadow-[0_4px_24px_rgba(15,17,20,0.04)]">
-              {submitted ? (
-                <div className="text-center py-12 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 border border-emerald-300 flex items-center justify-center mx-auto text-2xl font-bold">
-                    ✓
-                  </div>
-                  <h3 className="text-2xl font-sans font-medium uppercase text-[#0F1114]">
-                    PLANS RECEIVED
-                  </h3>
-                  <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
-                    Thank you! Our estimating team has received your project details. We will review your plans and contact you within 24 hours.
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-sans font-medium uppercase tracking-tight text-[#0F1114]">
+                    REQUEST A FRAMING ESTIMATE
+                  </h2>
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                    Fill in the form to open an email draft. Attach your plans in your email app before sending.
                   </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-4 px-6 py-2.5 rounded-full bg-[#EEF0F2] text-xs font-bold font-label uppercase text-[#0F1114] hover:bg-slate-200 transition-colors"
-                  >
-                    SEND ANOTHER INQUIRY
-                  </button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-sans font-medium uppercase tracking-tight text-[#0F1114]">
-                      REQUEST A FRAMING ESTIMATE
-                    </h2>
-                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
-                      Fill in the form below and attach your plans for a fast, millimetre-accurate quote.
-                    </p>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                        First Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.firstName}
-                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                        placeholder="John"
-                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                        Last Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.lastName}
-                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                        placeholder="Smith"
-                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="john@builder.com.au"
-                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                        Phone Number *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="0400 000 000"
-                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                      />
-                    </div>
-                  </div>
-
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                      Project Framing System *
+                      First Name *
                     </label>
-                    <select
-                      value={formData.projectType}
-                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                    >
-                      <option value="Steel Frames">Prefabricated Wall Frames &amp; Roof Trusses</option>
-                      <option value="Alpha Floor">Alpha Floor Joist System</option>
-                      <option value="Full Package">Complete Frame + Alpha Floor Package</option>
-                      <option value="Custom BIM">Custom CAD/BIM Detailing Only</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                      Project Description &amp; Site Location
-                    </label>
-                    <textarea
-                      rows={4}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Single storey or double storey, site suburb, anticipated start date..."
-                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white resize-none"
+                    <input
+                      type="text"
+                      required
+                      value={formData.firstName}
+                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                      placeholder="John"
+                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
                     />
                   </div>
-
-                  {/* Plan Upload Drag & Drop Area */}
-                  <div className="border-2 border-dashed border-[#CBD5E1] hover:border-[#1E63D8] rounded-xl p-5 text-center cursor-pointer transition-colors bg-slate-50/70">
-                    <svg className="w-8 h-8 mx-auto text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                    </svg>
-                    <span className="text-xs sm:text-sm font-semibold text-[#0F1114] block">
-                      Attach Architectural Plans (PDF, DWG, DXF)
-                    </span>
-                    <span className="text-xs text-slate-500 block mt-0.5">
-                      Click to browse or drag files here (maximum 50&nbsp;MB)
-                    </span>
+                  <div>
+                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                      Last Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.lastName}
+                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                      placeholder="Smith"
+                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                    />
                   </div>
+                </div>
 
-                  <button
-                    type="submit"
-                    className="w-full py-4 rounded-xl bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="john@builder.com.au"
+                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="0400 000 000"
+                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                    Project Framing System *
+                  </label>
+                  <select
+                    value={formData.projectType}
+                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                    className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
                   >
-                    Send
-                  </button>
-                </form>
-              )}
+                    <option value="Steel Frames">Prefabricated Wall Frames &amp; Roof Trusses</option>
+                    <option value="Alpha Floor">Alpha Floor Joist System</option>
+                    <option value="Full Package">Complete Frame + Alpha Floor Package</option>
+                    <option value="Custom BIM">Custom CAD/BIM Detailing Only</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                    Project Description &amp; Site Location
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Single storey or double storey, site suburb, anticipated start date..."
+                    className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full py-4 rounded-xl bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors"
+                >
+                  Open email draft
+                </button>
+              </form>
             </div>
           </div>
         </div>
