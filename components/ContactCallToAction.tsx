@@ -3,9 +3,18 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { contactEmailDraft } from "@/data/contactDetails";
+import { contactEmailDraft, gmailContactDraft } from "@/data/contactDetails";
+
+const enquiryErrors: Record<string, string> = {
+  "enquiry-first-name": "Enter your first name.",
+  "enquiry-last-name": "Enter your last name.",
+  "enquiry-email": "Enter a valid email address.",
+  "enquiry-phone": "Enter your phone number.",
+};
 
 export default function ContactCallToAction() {
+  const [invalidField, setInvalidField] = useState("");
+  const [gmailDraftUrl, setGmailDraftUrl] = useState("");
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -14,8 +23,15 @@ export default function ContactCallToAction() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const invalidInput = e.currentTarget.querySelector<HTMLInputElement>("input:invalid");
+    if (invalidInput) {
+      setInvalidField(invalidInput.id);
+      invalidInput.focus();
+      return;
+    }
+    setInvalidField("");
     const body = [
       `Name: ${formData.firstName} ${formData.lastName}`,
       `Email: ${formData.email}`,
@@ -23,6 +39,7 @@ export default function ContactCallToAction() {
       "",
       formData.message,
     ].join("\r\n");
+    setGmailDraftUrl(gmailContactDraft("Project enquiry", body));
     window.location.href = contactEmailDraft("Project enquiry", body);
   };
 
@@ -94,16 +111,26 @@ export default function ContactCallToAction() {
               {/* Minimalist Contact Form (Matching Reference Input Lines) */}
               <div className="pt-4 border-t border-slate-100">
                 <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
-                  For plans or drawings, add them to the email draft before sending.
+                  Email us your project details. You can attach plans or drawings in your email app.
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form
+                  noValidate
+                  onSubmit={handleSubmit} onChange={() => setGmailDraftUrl("")}
+                  onInput={(event) => {
+                    if ((event.target as HTMLInputElement).id === invalidField) setInvalidField("");
+                  }}
+                  className="space-y-4"
+                >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                      <label htmlFor="enquiry-first-name" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
                         FIRST NAME
                       </label>
                       <input
+                        id="enquiry-first-name"
+                        aria-invalid={invalidField === "enquiry-first-name"}
+                        aria-describedby={invalidField === "enquiry-first-name" ? "enquiry-first-name-error" : undefined}
                         type="text"
                         required
                         value={formData.firstName}
@@ -111,12 +138,20 @@ export default function ContactCallToAction() {
                         placeholder="Your first name"
                         className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
                       />
+                      {invalidField === "enquiry-first-name" && (
+                        <p id="enquiry-first-name-error" role="alert" className="text-xs text-red-700">
+                          {enquiryErrors[invalidField]}
+                        </p>
+                      )}
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                      <label htmlFor="enquiry-last-name" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
                         LAST NAME
                       </label>
                       <input
+                        id="enquiry-last-name"
+                        aria-invalid={invalidField === "enquiry-last-name"}
+                        aria-describedby={invalidField === "enquiry-last-name" ? "enquiry-last-name-error" : undefined}
                         type="text"
                         required
                         value={formData.lastName}
@@ -124,15 +159,23 @@ export default function ContactCallToAction() {
                         placeholder="Your last name"
                         className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
                       />
+                      {invalidField === "enquiry-last-name" && (
+                        <p id="enquiry-last-name-error" role="alert" className="text-xs text-red-700">
+                          {enquiryErrors[invalidField]}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                      <label htmlFor="enquiry-email" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
                         EMAIL ADDRESS
                       </label>
                       <input
+                        id="enquiry-email"
+                        aria-invalid={invalidField === "enquiry-email"}
+                        aria-describedby={invalidField === "enquiry-email" ? "enquiry-email-error" : undefined}
                         type="email"
                         required
                         value={formData.email}
@@ -140,12 +183,20 @@ export default function ContactCallToAction() {
                         placeholder="name@company.com.au"
                         className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
                       />
+                      {invalidField === "enquiry-email" && (
+                        <p id="enquiry-email-error" role="alert" className="text-xs text-red-700">
+                          {enquiryErrors[invalidField]}
+                        </p>
+                      )}
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                      <label htmlFor="enquiry-phone" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
                         PHONE NUMBER
                       </label>
                       <input
+                        id="enquiry-phone"
+                        aria-invalid={invalidField === "enquiry-phone"}
+                        aria-describedby={invalidField === "enquiry-phone" ? "enquiry-phone-error" : undefined}
                         type="tel"
                         required
                         value={formData.phone}
@@ -153,14 +204,20 @@ export default function ContactCallToAction() {
                         placeholder="0400 000 000"
                         className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
                       />
+                      {invalidField === "enquiry-phone" && (
+                        <p id="enquiry-phone-error" role="alert" className="text-xs text-red-700">
+                          {enquiryErrors[invalidField]}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                    <label htmlFor="enquiry-message" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
                       PROJECT MESSAGE / REQUIREMENTS
                     </label>
                     <input
+                      id="enquiry-message"
                       type="text"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -174,9 +231,18 @@ export default function ContactCallToAction() {
                       type="submit"
                       className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white font-bold font-label text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                     >
-                      <span>OPEN EMAIL DRAFT</span>
+                      <span>EMAIL ENQUIRY</span>
                     </button>
                   </div>
+                  {gmailDraftUrl && (
+                    <p role="status" className="text-sm leading-relaxed text-slate-700">
+                      Send the draft from your email app. If it did not open,{" "}
+                      <a href={gmailDraftUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1E63D8] underline">
+                        open the draft in Gmail
+                      </a>
+                      {" "}and click Send.
+                    </p>
+                  )}
                 </form>
               </div>
 

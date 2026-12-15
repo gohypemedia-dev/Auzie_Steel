@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { contactEmail, contactEmailDraft } from "@/data/contactDetails";
+import { contactEmail, contactEmailDraft, gmailContactDraft } from "@/data/contactDetails";
 import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
 
 export default function ContactPage() {
+  const [gmailDraftUrl, setGmailDraftUrl] = useState("");
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -25,6 +26,7 @@ export default function ContactPage() {
       "",
       formData.message,
     ].join("\r\n");
+    setGmailDraftUrl(gmailContactDraft("Framing estimate request", body));
     window.location.href = contactEmailDraft("Framing estimate request", body);
   };
 
@@ -168,7 +170,7 @@ export default function ContactPage() {
           {/* Right Column: High-Conversion Quote & Plan Submission Form */}
           <div className="lg:col-span-7">
             <div className="bg-white rounded-[16px] border border-[#CBD5E1] p-7 sm:p-10 md:p-12 shadow-[0_4px_24px_rgba(15,17,20,0.04)]">
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} onChange={() => setGmailDraftUrl("")} className="space-y-6">
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-sans font-medium uppercase tracking-tight text-[#0F1114]">
                     REQUEST A FRAMING ESTIMATE
@@ -271,6 +273,15 @@ export default function ContactPage() {
                 >
                   Open email draft
                 </button>
+                {gmailDraftUrl && (
+                  <p role="status" className="text-sm leading-relaxed text-slate-700">
+                    Send the draft from your email app. If it did not open,{" "}
+                    <a href={gmailDraftUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1E63D8] underline">
+                      open the draft in Gmail
+                    </a>
+                    {" "}and click Send.
+                  </p>
+                )}
               </form>
             </div>
           </div>
