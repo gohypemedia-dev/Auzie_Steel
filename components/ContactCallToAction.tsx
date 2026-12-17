@@ -3,7 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { contactEmailDraft, gmailContactDraft } from "@/data/contactDetails";
+import { useEmailSubmission } from "./useEmailSubmission";
+
+const emptyEnquiry = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  message: "",
+};
 
 const enquiryErrors: Record<string, string> = {
   "enquiry-first-name": "Enter your first name.",
@@ -14,17 +22,13 @@ const enquiryErrors: Record<string, string> = {
 
 export default function ContactCallToAction() {
   const [invalidField, setInvalidField] = useState("");
-  const [gmailDraftUrl, setGmailDraftUrl] = useState("");
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
+  const { isSending, status, setStatus, submit } = useEmailSubmission();
+  const [formData, setFormData] = useState(emptyEnquiry);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSending) return;
+    setStatus(undefined);
     const invalidInput = e.currentTarget.querySelector<HTMLInputElement>("input:invalid");
     if (invalidInput) {
       setInvalidField(invalidInput.id);
@@ -32,15 +36,9 @@ export default function ContactCallToAction() {
       return;
     }
     setInvalidField("");
-    const body = [
-      `Name: ${formData.firstName} ${formData.lastName}`,
-      `Email: ${formData.email}`,
-      `Phone: ${formData.phone}`,
-      "",
-      formData.message,
-    ].join("\r\n");
-    setGmailDraftUrl(gmailContactDraft("Project enquiry", body));
-    window.location.href = contactEmailDraft("Project enquiry", body);
+    if (await submit(formData, "Thanks! Your enquiry has been submitted.")) {
+      setFormData(emptyEnquiry);
+    }
   };
 
   return (
@@ -111,136 +109,140 @@ export default function ContactCallToAction() {
               {/* Minimalist Contact Form (Matching Reference Input Lines) */}
               <div className="pt-4 border-t border-slate-100">
                 <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
-                  Email us your project details. You can attach plans or drawings in your email app.
+                  Send us your project details.
                 </p>
 
                 <form
                   noValidate
-                  onSubmit={handleSubmit} onChange={() => setGmailDraftUrl("")}
+                  onSubmit={handleSubmit}
+                  onChange={() => setStatus(undefined)}
                   onInput={(event) => {
                     if ((event.target as HTMLInputElement).id === invalidField) setInvalidField("");
                   }}
                   className="space-y-4"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <fieldset disabled={isSending} className="min-w-0 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1">
+                        <label htmlFor="enquiry-first-name" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                          FIRST NAME
+                        </label>
+                        <input
+                          id="enquiry-first-name"
+                          maxLength={100}
+                          aria-invalid={invalidField === "enquiry-first-name"}
+                          aria-describedby={invalidField === "enquiry-first-name" ? "enquiry-first-name-error" : undefined}
+                          type="text"
+                          required
+                          value={formData.firstName}
+                          onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                          placeholder="Your first name"
+                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
+                        />
+                        {invalidField === "enquiry-first-name" && (
+                          <p id="enquiry-first-name-error" role="alert" className="text-xs text-red-700">
+                            {enquiryErrors[invalidField]}
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-1">
+                        <label htmlFor="enquiry-last-name" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                          LAST NAME
+                        </label>
+                        <input
+                          id="enquiry-last-name"
+                          maxLength={100}
+                          aria-invalid={invalidField === "enquiry-last-name"}
+                          aria-describedby={invalidField === "enquiry-last-name" ? "enquiry-last-name-error" : undefined}
+                          type="text"
+                          required
+                          value={formData.lastName}
+                          onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                          placeholder="Your last name"
+                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
+                        />
+                        {invalidField === "enquiry-last-name" && (
+                          <p id="enquiry-last-name-error" role="alert" className="text-xs text-red-700">
+                            {enquiryErrors[invalidField]}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1">
+                        <label htmlFor="enquiry-email" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                          EMAIL ADDRESS
+                        </label>
+                        <input
+                          id="enquiry-email"
+                          maxLength={254}
+                          aria-invalid={invalidField === "enquiry-email"}
+                          aria-describedby={invalidField === "enquiry-email" ? "enquiry-email-error" : undefined}
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="name@company.com.au"
+                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
+                        />
+                        {invalidField === "enquiry-email" && (
+                          <p id="enquiry-email-error" role="alert" className="text-xs text-red-700">
+                            {enquiryErrors[invalidField]}
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-1">
+                        <label htmlFor="enquiry-phone" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                          PHONE NUMBER
+                        </label>
+                        <input
+                          id="enquiry-phone"
+                          maxLength={50}
+                          aria-invalid={invalidField === "enquiry-phone"}
+                          aria-describedby={invalidField === "enquiry-phone" ? "enquiry-phone-error" : undefined}
+                          type="tel"
+                          required
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          placeholder="0400 000 000"
+                          className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
+                        />
+                        {invalidField === "enquiry-phone" && (
+                          <p id="enquiry-phone-error" role="alert" className="text-xs text-red-700">
+                            {enquiryErrors[invalidField]}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
                     <div className="space-y-1">
-                      <label htmlFor="enquiry-first-name" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                        FIRST NAME
+                      <label htmlFor="enquiry-message" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
+                        PROJECT MESSAGE / REQUIREMENTS
                       </label>
                       <input
-                        id="enquiry-first-name"
-                        aria-invalid={invalidField === "enquiry-first-name"}
-                        aria-describedby={invalidField === "enquiry-first-name" ? "enquiry-first-name-error" : undefined}
+                        id="enquiry-message"
+                        maxLength={5000}
                         type="text"
-                        required
-                        value={formData.firstName}
-                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                        placeholder="Your first name"
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Residential framing, Alpha Floor, roof trusses, or timeframe..."
                         className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
                       />
-                      {invalidField === "enquiry-first-name" && (
-                        <p id="enquiry-first-name-error" role="alert" className="text-xs text-red-700">
-                          {enquiryErrors[invalidField]}
-                        </p>
-                      )}
                     </div>
-                    <div className="space-y-1">
-                      <label htmlFor="enquiry-last-name" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                        LAST NAME
-                      </label>
-                      <input
-                        id="enquiry-last-name"
-                        aria-invalid={invalidField === "enquiry-last-name"}
-                        aria-describedby={invalidField === "enquiry-last-name" ? "enquiry-last-name-error" : undefined}
-                        type="text"
-                        required
-                        value={formData.lastName}
-                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                        placeholder="Your last name"
-                        className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                      />
-                      {invalidField === "enquiry-last-name" && (
-                        <p id="enquiry-last-name-error" role="alert" className="text-xs text-red-700">
-                          {enquiryErrors[invalidField]}
-                        </p>
-                      )}
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label htmlFor="enquiry-email" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                        EMAIL ADDRESS
-                      </label>
-                      <input
-                        id="enquiry-email"
-                        aria-invalid={invalidField === "enquiry-email"}
-                        aria-describedby={invalidField === "enquiry-email" ? "enquiry-email-error" : undefined}
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="name@company.com.au"
-                        className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                      />
-                      {invalidField === "enquiry-email" && (
-                        <p id="enquiry-email-error" role="alert" className="text-xs text-red-700">
-                          {enquiryErrors[invalidField]}
-                        </p>
-                      )}
+                    <div className="pt-2">
+                      <button
+                        type="submit"
+                        className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white font-bold font-label text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer disabled:cursor-wait disabled:opacity-60"
+                      >
+                        <span>{isSending ? "SENDING…" : "EMAIL ENQUIRY"}</span>
+                      </button>
                     </div>
-                    <div className="space-y-1">
-                      <label htmlFor="enquiry-phone" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                        PHONE NUMBER
-                      </label>
-                      <input
-                        id="enquiry-phone"
-                        aria-invalid={invalidField === "enquiry-phone"}
-                        aria-describedby={invalidField === "enquiry-phone" ? "enquiry-phone-error" : undefined}
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="0400 000 000"
-                        className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                      />
-                      {invalidField === "enquiry-phone" && (
-                        <p id="enquiry-phone-error" role="alert" className="text-xs text-red-700">
-                          {enquiryErrors[invalidField]}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label htmlFor="enquiry-message" className="text-[11px] font-mono font-semibold uppercase text-slate-500">
-                      PROJECT MESSAGE / REQUIREMENTS
-                    </label>
-                    <input
-                      id="enquiry-message"
-                      type="text"
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Residential framing, Alpha Floor, roof trusses, or timeframe..."
-                      className="w-full pb-2 pt-1 border-b border-slate-300 focus:border-[#0F1114] outline-none text-sm text-[#0F1114] placeholder:text-slate-400 bg-transparent transition-colors"
-                    />
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1E63D8] hover:bg-[#1650B5] text-white font-bold font-label text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
-                    >
-                      <span>EMAIL ENQUIRY</span>
-                    </button>
-                  </div>
-                  {gmailDraftUrl && (
-                    <p role="status" className="text-sm leading-relaxed text-slate-700">
-                      Send the draft from your email app. If it did not open,{" "}
-                      <a href={gmailDraftUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1E63D8] underline">
-                        open the draft in Gmail
-                      </a>
-                      {" "}and click Send.
+                  </fieldset>
+                  {status && (
+                    <p role={status.error ? "alert" : "status"} className={status.error ? "text-sm text-red-700" : "text-sm text-green-800"}>
+                      {status.message}
                     </p>
                   )}
                 </form>

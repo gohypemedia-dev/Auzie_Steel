@@ -2,32 +2,28 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { contactEmail, contactEmailDraft, gmailContactDraft } from "@/data/contactDetails";
+import { contactEmail } from "@/data/contactDetails";
 import SplitAnimatedHeading from "@/components/SplitAnimatedHeading";
+import { useEmailSubmission } from "@/components/useEmailSubmission";
+
+const emptyEstimate = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  projectType: "Steel Frames",
+  message: "",
+};
 
 export default function ContactPage() {
-  const [gmailDraftUrl, setGmailDraftUrl] = useState("");
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    projectType: "Steel Frames",
-    message: "",
-  });
+  const { isSending, status, setStatus, submit } = useEmailSubmission();
+  const [formData, setFormData] = useState(emptyEstimate);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const body = [
-      `Name: ${formData.firstName} ${formData.lastName}`,
-      `Email: ${formData.email}`,
-      `Phone: ${formData.phone}`,
-      `Framing system: ${formData.projectType}`,
-      "",
-      formData.message,
-    ].join("\r\n");
-    setGmailDraftUrl(gmailContactDraft("Framing estimate request", body));
-    window.location.href = contactEmailDraft("Framing estimate request", body);
+    if (await submit({ ...formData, kind: "estimate" }, "Thanks! Your estimate request has been submitted.")) {
+      setFormData(emptyEstimate);
+    }
   };
 
   return (
@@ -170,116 +166,119 @@ export default function ContactPage() {
           {/* Right Column: High-Conversion Quote & Plan Submission Form */}
           <div className="lg:col-span-7">
             <div className="bg-white rounded-[16px] border border-[#CBD5E1] p-7 sm:p-10 md:p-12 shadow-[0_4px_24px_rgba(15,17,20,0.04)]">
-              <form onSubmit={handleSubmit} onChange={() => setGmailDraftUrl("")} className="space-y-6">
+              <form onSubmit={handleSubmit} onChange={() => setStatus(undefined)} className="space-y-6">
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-sans font-medium uppercase tracking-tight text-[#0F1114]">
                     REQUEST A FRAMING ESTIMATE
                   </h2>
                   <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
-                    Fill in the form to open an email draft. Attach your plans in your email app before sending.
+                    Submit your project details to request an estimate.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                      First Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.firstName}
-                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      placeholder="John"
-                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                    />
+                <fieldset disabled={isSending} className="min-w-0 space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                        First Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.firstName}
+                        maxLength={100}
+                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                        placeholder="John"
+                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                        Last Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.lastName}
+                        maxLength={100}
+                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                        placeholder="Smith"
+                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                      />
+                    </div>
                   </div>
-                  <div>
-                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                      Last Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.lastName}
-                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      placeholder="Smith"
-                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                    />
-                  </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="john@builder.com.au"
-                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                        Email Address *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        maxLength={254}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="john@builder.com.au"
+                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        maxLength={50}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="0400 000 000"
+                        className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                      />
+                    </div>
                   </div>
-                  <div>
-                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                      Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="0400 000 000"
-                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
-                    />
-                  </div>
-                </div>
 
-                <div>
-                  <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                    Project Framing System *
-                  </label>
-                  <select
-                    value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                  <div>
+                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                      Project Framing System *
+                    </label>
+                    <select
+                      value={formData.projectType}
+                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white"
+                    >
+                      <option value="Steel Frames">Prefabricated Wall Frames &amp; Roof Trusses</option>
+                      <option value="Alpha Floor">Alpha Floor Joist System</option>
+                      <option value="Full Package">Complete Frame + Alpha Floor Package</option>
+                      <option value="Custom BIM">Custom CAD/BIM Detailing Only</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
+                      Project Description &amp; Site Location
+                    </label>
+                    <textarea
+                      rows={4}
+                      maxLength={5000}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Single storey or double storey, site suburb, anticipated start date..."
+                      className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-4 rounded-xl bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors disabled:cursor-wait disabled:opacity-60"
                   >
-                    <option value="Steel Frames">Prefabricated Wall Frames &amp; Roof Trusses</option>
-                    <option value="Alpha Floor">Alpha Floor Joist System</option>
-                    <option value="Full Package">Complete Frame + Alpha Floor Package</option>
-                    <option value="Custom BIM">Custom CAD/BIM Detailing Only</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="text-xs font-bold font-label uppercase text-slate-700 block mb-1.5">
-                    Project Description &amp; Site Location
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Single storey or double storey, site suburb, anticipated start date..."
-                    className="w-full px-4 py-3 rounded-lg border border-[#CBD5E1] text-sm text-[#0F1114] placeholder:text-slate-400 focus:outline-none focus:border-[#1E63D8] focus:ring-1 focus:ring-[#1E63D8] transition-all bg-white resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-4 rounded-xl bg-[#1E63D8] hover:bg-[#1650B5] text-white text-xs sm:text-sm font-bold font-label tracking-wider uppercase transition-colors"
-                >
-                  Open email draft
-                </button>
-                {gmailDraftUrl && (
-                  <p role="status" className="text-sm leading-relaxed text-slate-700">
-                    Send the draft from your email app. If it did not open,{" "}
-                    <a href={gmailDraftUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1E63D8] underline">
-                      open the draft in Gmail
-                    </a>
-                    {" "}and click Send.
+                    {isSending ? "Sending…" : "Request estimate"}
+                  </button>
+                </fieldset>
+                {status && (
+                  <p role={status.error ? "alert" : "status"} className={status.error ? "text-sm text-red-700" : "text-sm text-green-800"}>
+                    {status.message}
                   </p>
                 )}
               </form>

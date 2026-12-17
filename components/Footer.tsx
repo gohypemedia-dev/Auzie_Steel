@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { contactEmail, contactEmailDraft } from "@/data/contactDetails";
+import { contactEmail } from "@/data/contactDetails";
+import { useEmailSubmission } from "./useEmailSubmission";
 
 export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
+  const { isSending, status, setStatus, submit } = useEmailSubmission();
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    window.location.href = contactEmailDraft(
-      "Newsletter subscription request",
-      `Please subscribe ${newsletterEmail} to Auzie Steel updates. I agree to receive marketing emails from Auzie Steel.`,
-    );
+    const form = e.currentTarget;
+    const consent = new FormData(form).has("consent");
+    if (await submit({ kind: "newsletter", email: newsletterEmail, consent }, "Thanks! Your subscription request has been submitted.")) {
+      setNewsletterEmail("");
+      form.reset();
+    }
   };
 
   return (
@@ -25,13 +29,15 @@ export default function Footer() {
           <p className="max-w-md text-base leading-relaxed xl:mt-1 xl:border-l xl:border-[#b8b6b3] xl:pl-7 2xl:pl-9">
             Get engineering insights and project updates from Auzie Steel.
           </p>
-          <form onSubmit={handleNewsletterSubmit} className="min-w-0">
+          <form onSubmit={handleNewsletterSubmit} onChange={() => setStatus(undefined)} className="min-w-0">
             <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
               <label htmlFor="newsletter-email" className="sr-only">Email address</label>
               <input
                 id="newsletter-email"
                 type="email"
                 autoComplete="email"
+                maxLength={254}
+                disabled={isSending}
                 required
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
@@ -40,19 +46,21 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                aria-describedby="newsletter-subscribe-help"
+                disabled={isSending}
                 className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-5 rounded-full bg-[#111111] px-8 py-4 font-bold text-white transition-colors hover:bg-[#333333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
-                Subscribe <span aria-hidden="true" className="text-xl leading-none">→</span>
+                {isSending ? "Sending…" : "Subscribe"} <span aria-hidden="true" className="text-xl leading-none">→</span>
               </button>
             </div>
             <label className="mt-4 flex cursor-pointer items-start gap-2.5 font-sans! text-sm leading-5 normal-case! tracking-normal! sm:text-base">
-              <input type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[#1E63D8]" />
+              <input type="checkbox" name="consent" required disabled={isSending} className="mt-0.5 size-4 shrink-0 accent-[#1E63D8]" />
               <span>I agree to receive marketing emails from Auzie Steel.</span>
             </label>
-            <p id="newsletter-subscribe-help" className="mt-2 text-xs text-slate-600">
-              Send the draft from your email app to subscribe.
-            </p>
+            {status && (
+              <p role={status.error ? "alert" : "status"} className={status.error ? "mt-2 text-sm text-red-700" : "mt-2 text-sm text-green-800"}>
+                {status.message}
+              </p>
+            )}
           </form>
         </div>
       </section>
