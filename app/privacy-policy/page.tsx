@@ -1,110 +1,75 @@
-import { contactEmail } from "@/data/contactDetails";
+import { privacyPolicy } from "@/data/privacyPolicy";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Auzie Steel",
   description:
-    "Privacy Policy for Auzie Steel outlining how we collect, use, and protect personal information in accordance with Australian privacy principles.",
+    "How Auzie Steel collects, uses, stores, and shares personal information, and how to access or correct it or make a complaint.",
 };
+
+const textLink = "font-semibold text-[#1E63D8] underline underline-offset-4 hover:text-[#0F1114]";
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#FAF9F6] text-[#0F1114] min-h-screen pt-28 pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#1E63D8] block mb-3">
-            Legal &amp; Compliance
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-[#0F1114] uppercase">
-            Privacy Policy
+    <div className="min-h-screen bg-[#FAF9F6] pb-20 pt-28 text-[#0F1114]">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <header className="mb-8">
+          <h1 className="font-sans text-3xl font-medium uppercase tracking-tight sm:text-4xl lg:text-5xl">
+            Auzie Steel Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-slate-500">
-            Last updated: December 2026
+          <p className="mt-3 text-sm text-slate-600">
+            Last updated: <time dateTime="2026-12-17">Dec 17, 2026</time>
           </p>
-        </div>
+          <a href="/privacy%20policy.pdf" download className={`mt-4 inline-block text-sm ${textLink}`}>
+            Download PDF
+          </a>
+        </header>
 
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base shadow-sm">
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              1. Overview
-            </h2>
-            <p>
-              Auzie Steel (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) is committed to protecting the privacy of personal information we collect from clients, builders, architects, suppliers, and website visitors in accordance with the Australian Privacy Principles (APPs) under the <em>Privacy Act 1988</em> (Cth).
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              2. Information We Collect
-            </h2>
-            <p>
-              When you request a quote, submit architectural plans, or contact our team, we may collect personal and project information including:
-            </p>
-            <ul className="list-disc pl-6 space-y-1.5">
-              <li>Your name, company name, email address, and phone number.</li>
-              <li>Site address, project specifications, CAD/architectural drawings, and engineering requirements.</li>
-              <li>Technical website usage data such as browser type, device information, and pages visited.</li>
-            </ul>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              3. How We Use Your Information
-            </h2>
-            <p>
-              We use the information collected solely to:
-            </p>
-            <ul className="list-disc pl-6 space-y-1.5">
-              <li>Prepare accurate steel framing quotes, engineering assessments, and fabrication schedules.</li>
-              <li>Coordinate manufacturing, crane-truck delivery, and customer support.</li>
-              <li>Comply with applicable Australian building standards and legal obligations.</li>
-            </ul>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              4. Data Security &amp; Disclosure
-            </h2>
-            <p>
-              We take reasonable steps to protect your personal information and project files from misuse, loss, or unauthorised access. We do not sell or rent your personal information to third parties. Information may only be shared with trusted engineering partners or logistics providers where required to deliver your project.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              5. Contact Us
-            </h2>
-            <p>
-              If you have any questions about this Privacy Policy or wish to access or update your personal information, please contact us:
-            </p>
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-1">
-              <p className="font-semibold text-[#0F1114]">Auzie Steel</p>
-              <p>23B Humphries Tce, Kilkenny SA 5009, Australia</p>
-              <p>
-                Phone:{" "}
-                <a href="tel:+61434287537" className="text-[#1E63D8] hover:underline font-medium">
-                  +61 434 287 537
+        <nav aria-label="Privacy Policy contents" className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 className="mb-3 text-lg font-semibold">Contents</h2>
+          <ol className="grid list-decimal gap-x-10 gap-y-2 pl-5 text-sm sm:grid-cols-2">
+            {privacyPolicy.map(({ heading }, index) => (
+              <li key={heading}>
+                <a href={`#section-${index + 1}`} className={textLink}>
+                  {heading}
                 </a>
-              </p>
-              <p>
-                Email:{" "}
-                <a href={`mailto:${contactEmail}`} className="text-[#1E63D8] hover:underline font-medium">
-                  {contactEmail}
-                </a>
-              </p>
-            </div>
-          </section>
-        </div>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-        <div className="mt-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E63D8] hover:underline"
-          >
-            ← Back to Home
-          </Link>
-        </div>
+        <article className="space-y-8 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 shadow-sm sm:p-10 sm:text-base">
+          {privacyPolicy.map(({ heading, content }, index) => (
+            <section
+              key={heading}
+              id={`section-${index + 1}`}
+              aria-labelledby={`privacy-heading-${index + 1}`}
+              className="scroll-mt-28 space-y-3"
+            >
+              <h2 id={`privacy-heading-${index + 1}`} className="text-lg font-semibold text-[#0F1114] sm:text-xl">
+                {index + 1}. {heading}
+              </h2>
+              {content.map((block, blockIndex) =>
+                Array.isArray(block) ? (
+                  <ul key={blockIndex} className="list-disc space-y-1.5 pl-6">
+                    {block.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                ) : typeof block === "string" ? (
+                  <p key={blockIndex}>{block}</p>
+                ) : (
+                  <h3 key={blockIndex} className="pt-2 text-base font-semibold text-[#0F1114] sm:text-lg">
+                    {block.heading}
+                  </h3>
+                ),
+              )}
+            </section>
+          ))}
+        </article>
+
+        <Link href="/" className={`mt-8 inline-block text-sm ${textLink}`}>
+          Back to Home
+        </Link>
       </div>
     </div>
   );

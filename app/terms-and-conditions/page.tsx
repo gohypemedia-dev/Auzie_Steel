@@ -1,100 +1,76 @@
-import { contactEmail } from "@/data/contactDetails";
+﻿import { websiteTerms } from "@/data/websiteTerms";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Auzie Steel",
+  title: "Website Terms & Conditions | Auzie Steel",
   description:
-    "Terms and Conditions governing the use of the Auzie Steel website, quotations, and steel framing supply services.",
+    "Auzie Steel's Website Terms and Conditions for website use, quotes, project plans, and newsletter subscriptions.",
 };
+
+const textLink = "font-semibold text-[#1E63D8] underline underline-offset-4 hover:text-[#0F1114]";
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="bg-[#FAF9F6] text-[#0F1114] min-h-screen pt-28 pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#1E63D8] block mb-3">
-            Legal &amp; Compliance
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-[#0F1114] uppercase">
-            Terms &amp; Conditions
+    <div className="min-h-screen bg-[#FAF9F6] pb-20 pt-28 text-[#0F1114]">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <header className="mb-8">
+          <h1 className="font-sans text-3xl font-medium uppercase tracking-tight sm:text-4xl lg:text-5xl">
+            Auzie Steel Website Terms and Conditions
           </h1>
-          <p className="mt-3 text-sm text-slate-500">
-            Last updated: December 2026
+          <p className="mt-3 text-sm text-slate-600">
+            Last updated: <time dateTime="2026-12-17">Dec 17, 2026</time>
           </p>
-        </div>
+          <a href="/terms%20and%20condition.pdf" download className={`mt-4 inline-block text-sm ${textLink}`}>
+            Download PDF
+          </a>
+        </header>
 
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base shadow-sm">
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              1. Acceptance of Terms
-            </h2>
-            <p>
-              By accessing or using the Auzie Steel website, you agree to be bound by these Terms &amp; Conditions and all applicable laws of South Australia and the Commonwealth of Australia.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              2. Quotations &amp; Specifications
-            </h2>
-            <p>
-              All quotations provided by Auzie Steel are based on the architectural plans, engineering details, and site information supplied at the time of enquiry. Quotations remain valid for the period stated on the formal quote document and are subject to final engineering sign-off.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              3. Manufacturing &amp; Delivery
-            </h2>
-            <p>
-              Lead times and delivery schedules are confirmed upon order acceptance and deposit payment. Site access must be clear and safe for crane-truck unloading on the scheduled delivery date.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              4. Intellectual Property
-            </h2>
-            <p>
-              All content on this website, including text, graphics, logos, CAD visuals, and technical documentation, is the property of Auzie Steel or its licensors and may not be reproduced without prior written consent.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-semibold text-[#0F1114]">
-              5. Contact Information
-            </h2>
-            <p>
-              For questions regarding these Terms &amp; Conditions or formal supply agreements, please contact:
-            </p>
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-1">
-              <p className="font-semibold text-[#0F1114]">Auzie Steel</p>
-              <p>23B Humphries Tce, Kilkenny SA 5009, Australia</p>
-              <p>
-                Phone:{" "}
-                <a href="tel:+61434287537" className="text-[#1E63D8] hover:underline font-medium">
-                  +61 434 287 537
+        <nav aria-label="Terms and conditions contents" className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 className="mb-3 text-lg font-semibold">Contents</h2>
+          <ol className="grid list-decimal gap-x-10 gap-y-2 pl-5 text-sm sm:grid-cols-2">
+            {websiteTerms.map(({ heading }, index) => (
+              <li key={heading}>
+                <a href={`#section-${index + 1}`} className={textLink}>
+                  {heading}
                 </a>
-              </p>
-              <p>
-                Email:{" "}
-                <a href={`mailto:${contactEmail}`} className="text-[#1E63D8] hover:underline font-medium">
-                  {contactEmail}
-                </a>
-              </p>
-            </div>
-          </section>
-        </div>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-        <div className="mt-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E63D8] hover:underline"
-          >
-            ← Back to Home
-          </Link>
-        </div>
+        <article className="space-y-8 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 shadow-sm sm:p-10 sm:text-base">
+          {websiteTerms.map(({ heading, content }, index) => (
+            <section
+              key={heading}
+              id={`section-${index + 1}`}
+              aria-labelledby={`terms-heading-${index + 1}`}
+              className="scroll-mt-28 space-y-3"
+            >
+              <h2 id={`terms-heading-${index + 1}`} className="text-lg font-semibold text-[#0F1114] sm:text-xl">
+                {index + 1}. {heading}
+              </h2>
+              {content.map((block, blockIndex) =>
+                Array.isArray(block) ? (
+                  <ul key={blockIndex} className="list-disc space-y-1.5 pl-6">
+                    {block.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                ) : (
+                  <p key={blockIndex}>{block}</p>
+                ),
+              )}
+              {heading === "Privacy" && (
+                <Link href="/privacy-policy" className={textLink}>
+                  Read our Privacy Policy
+                </Link>
+              )}
+            </section>
+          ))}
+        </article>
+
+        <Link href="/" className={`mt-8 inline-block text-sm ${textLink}`}>
+          Back to Home
+        </Link>
       </div>
     </div>
   );

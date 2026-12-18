@@ -380,6 +380,12 @@ export default function Footer() {
                 >
                   Contact Us
                 </Link>
+                <Link href="/terms-and-conditions" className="hover:underline hover:text-white transition-colors">
+                  Terms &amp; Conditions
+                </Link>
+                <Link href="/privacy-policy" className="hover:underline hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
               </div>
             </div>
 
